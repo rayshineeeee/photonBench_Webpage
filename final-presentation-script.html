@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker script · PhotonBench</title><link rel="stylesheet" href="final/report.css">
+<style>
+  table { display: block; overflow-x: auto; }
+  td img { max-width: 100%; height: auto; }
+  pre { overflow-x: auto; }
+</style></head>
+<body><main class="report"><nav aria-label="Project deliverables"><a href="./">Final report</a><a href="final-slides.html?present=1#cover">Final slides</a><a href="gallery/">Experiment gallery</a></nav>
+<h1 id="photonbench-final-presentation-script">PhotonBench final presentation script</h1>
+<p><strong>Run time 4:55.</strong> The technical walkthrough runs from 0:55 to 2:02. The live insertion demo runs from 2:02 to 3:02.</p>
+<p>Start in <a href="final-slides.html?present=1#cover">presentation mode</a> and preload the <a href="gallery/?experiment=insert&amp;scene=insert_0000">insertion case</a> in a second tab. The demo stills are on <a href="final-slides.html?present=1#insertion">slide 4</a>.</p>
+<h2 id="1-photonbench">1. PhotonBench</h2>
+<p><strong>Ray · 0:00 to 0:18</strong></p>
+<blockquote>
+<p>I'm Ray, and I'm presenting with Om, Naima, and Peter. We built PhotonBench to check whether an image editor updates the light when it changes a scene.</p>
+</blockquote>
+<h2 id="2-what-we-tested">2. What we tested</h2>
+<p><strong>Ray · 0:18 to 0:55</strong></p>
+<blockquote>
+<p>Say you ask a model to move a sphere in front of a mirror. The move can look fine even with the reflection still in the old spot. We wanted a way to score that. We also tested where a new sphere casts its shadow, how a recolored panel tints the floor, and what light the model adds after one bounce. Since we built the scenes, we know where the camera and lights go when we render the reference.</p>
+</blockquote>
+<h2 id="3-how-sphere-insertion-works">3. How sphere insertion works</h2>
+<p><strong>Om · 0:55 to 2:02 · Technical walkthrough</strong></p>
+<p>Point to the original render, the prompt, ImageGen's edit, and the shadow overlay.</p>
+<blockquote>
+<p>We started with our Project 3 ray tracer and added a second pass. It traces a ray through each pixel and checks which object blocks the light at the point it hits. That lets us pick out the shadow from one object. For mirrors, we record what a reflected ray hits. For bounced light, we save unclipped color values so we can subtract direct light from the full render.</p>
+<p>Here we render the scene and ask ImageGen to put a green sphere in an empty spot. The model chooses the position and size. We know the camera, and the sphere rests on the floor. We search over floor positions and radii for the sphere whose projected outline best matches the edit. We put that sphere into our 3D scene and render under the original light. The renderer gives us the shadow mask to score against.</p>
+</blockquote>
+<h2 id="4-sphere-insertion">4. Sphere insertion</h2>
+<p><strong>Om · 2:02 to 3:02 · 1:00 demo</strong></p>
+<p><strong>Demo 0:00 to 0:18.</strong> Switch to the preloaded gallery or click <strong>ImageGen edit and prompt</strong> on slide 4. Point to <strong>Input</strong>, then open <strong>Codex ImageGen</strong> under <strong>Model outputs</strong>.</p>
+<blockquote>
+<p>Here's the scene we rendered. Open the ImageGen edit and you can see the new green sphere and the shadow it drew. The recorded prompt also asked for a physically correct floor shadow.</p>
+</blockquote>
+<p><strong>Demo 0:18 to 0:40.</strong> Return to slide 4 and point to the white outline and blue region in the overlay.</p>
+<blockquote>
+<p>The white outline is the sphere we fit to the edit. Blue marks where our renderer expects a shadow but the edit's floor pixels didn't darken enough. We measure darkening relative to the original image and adjust for changes in overall brightness.</p>
+</blockquote>
+<p><strong>Demo 0:40 to 1:00.</strong> Point to the findings and advance at the minute mark.</p>
+<blockquote>
+<p>The sphere fit had 0.98 intersection over union. For the shadows, we divide the area the masks share by the area either one covers. The score was 0.54, and the shadow direction was 5.9 degrees off.</p>
+</blockquote>
+<p><strong>Offline fallback.</strong> Use the first two images on slide 4 to show the original and the edit. The prompt excerpt is on slide 3. Continue with the overlay and findings at the same times.</p>
+<h2 id="5-mirror-reflections">5. Mirror reflections</h2>
+<p><strong>Om · 3:02 to 3:23</strong></p>
+<p>Point to the different reflection positions in the reference and model output.</p>
+<blockquote>
+<p>We check where the sphere landed before we score its reflection. The sphere cleared our placement cutoff at 0.64 overlap. Now look inside the mirror. The reflection scored zero overlap with the target. ImageGen left 95.9 percent of the old reflection in place.</p>
+</blockquote>
+<h2 id="6-color-spill">6. Color spill</h2>
+<p><strong>Naima · 3:23 to 3:49</strong></p>
+<p>In the reference image, point beside the panel and move the pointer out across the floor.</p>
+<blockquote>
+<p>We ask ImageGen to turn the panel blue. Look at the floor next to it. The red tint should fade and a blue tint should appear. We subtract direct light from the full render and compare the tint in three strips of floor. In this edit, the tint closest to the panel was 6.7 degrees off the reference direction and 81 percent as strong.</p>
+</blockquote>
+<h2 id="7-beyond-one-bounce">7. Beyond one bounce</h2>
+<p><strong>Naima · 3:49 to 4:18</strong></p>
+<blockquote>
+<p>We gave the editors renders with zero or one diffuse bounce. For each tile, we measure the brightness change from input to edit and from input to the sixteen-bounce reference. Then we correlate the two patterns. A global adjustment can bring the average colors closer even when it brightens the wrong parts of the room. We report color error separately.</p>
+</blockquote>
+<h2 id="8-findings">8. Findings</h2>
+<p><strong>Peter · 4:18 to 4:37</strong></p>
+<p>Point to the Cornell chart, then to Nano Banana in the table.</p>
+<blockquote>
+<p>Nano Banana led on the one-bounce lighting pattern. The fitted color adjustment had lower color error and a negative correlation. Nano Banana also passed all six shadow checks. A future team could reuse our renderer to measure mirror blur.</p>
+</blockquote>
+<h2 id="9-challenges">9. Challenges</h2>
+<p><strong>Peter · 4:37 to 4:55</strong></p>
+<blockquote>
+<p>We tried a classroom first. Cornell boxes let us change one thing at a time. We chose a metric for where bounced light goes. We accounted for shifts in brightness and color, then checked our thresholds with controlled edits.</p>
+</blockquote>
+<h2 id="rehearsal-references">Rehearsal references</h2>
+<ul>
+<li><a href="results/codex-imagegen-mirror/scores.json">ImageGen reflection scores</a>, <a href="results/mirror-validation/scores.json">mirror validation</a>, and <a href="results/codex-imagegen-insert/scores.json">ImageGen insertion scores</a></li>
+<li><a href="results/indirect-codex-imagegen/scores.json">Panel color-bounce scores</a></li>
+<li><a href="cornell-results.html">Cornell results</a> and <a href="results/cornell/scores.json">machine-readable scores</a></li>
+</ul>
+</main></body></html>

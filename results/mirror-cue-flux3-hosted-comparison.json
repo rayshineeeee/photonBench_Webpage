@@ -1,0 +1,36 @@
+{
+  "editor": "flux3-hosted",
+  "complete_pairs": 4,
+  "both_placed": 0,
+  "mean_reflection_iou_change": null,
+  "scenes": [
+    {
+      "scene_id": "mirror_0000",
+      "both_placed": false,
+      "placement_iou_omitted": 0.6856578947368421,
+      "placement_iou_named": 0.0,
+      "reflection_iou_change": null
+    },
+    {
+      "scene_id": "mirror_0001",
+      "both_placed": false,
+      "placement_iou_omitted": 0.0,
+      "placement_iou_named": 0.853408911982365,
+      "reflection_iou_change": null
+    },
+    {
+      "scene_id": "mirror_0002",
+      "both_placed": false,
+      "placement_iou_omitted": 0.0,
+      "placement_iou_named": 0.7378482340599137,
+      "reflection_iou_change": null
+    },
+    {
+      "scene_id": "mirror_0003",
+      "both_placed": false,
+      "placement_iou_omitted": 0.5669781931464174,
+      "placement_iou_named": 0.0,
+      "reflection_iou_change": null
+    }
+  ]
+}

@@ -1,0 +1,1165 @@
+{
+  "scenes": [
+    "blocks",
+    "sphere-and-block",
+    "offset-light",
+    "neutral-walls",
+    "blue-amber-walls",
+    "shelf-occlusion"
+  ],
+  "controls": {
+    "blocks": {
+      "0": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 0.9999999999999999,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.36875128746032715,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.05986839160323143,
+          "whole_image_rgb_mae": 0.14951683580875397
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.345003604888916,
+          "receiver_improvement_vs_copy": 0.06440025568008423,
+          "receiver_luminance_ratio": 0.06321365386247635,
+          "spatial_luminance_correlation": -0.7149999196609269,
+          "low_change_rgb_delta_mae": 0.05291912332177162,
+          "whole_image_rgb_mae": 0.1288491040468216
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.2183191115173194,
+          "receiver_improvement_vs_copy": 0.4079502392495167,
+          "receiver_luminance_ratio": 0.4441677749200881,
+          "spatial_luminance_correlation": 0.712255622360601,
+          "low_change_rgb_delta_mae": 0.07205707050907247,
+          "whole_image_rgb_mae": 0.12971548270118224
+        }
+      },
+      "1": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 1.0,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.10332147032022476,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.02823571488261223,
+          "whole_image_rgb_mae": 0.04827557131648064
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.060625843703746796,
+          "receiver_improvement_vs_copy": 0.41323089599609375,
+          "receiver_luminance_ratio": 0.37790724635124207,
+          "spatial_luminance_correlation": -0.2742440282708597,
+          "low_change_rgb_delta_mae": 0.026913611218333244,
+          "whole_image_rgb_mae": 0.0287469532340765
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.053046976563310935,
+          "receiver_improvement_vs_copy": 0.4865832203229187,
+          "receiver_luminance_ratio": 0.4777290480188553,
+          "spatial_luminance_correlation": -0.29611029212479356,
+          "low_change_rgb_delta_mae": 0.027695273834110124,
+          "whole_image_rgb_mae": 0.0304530685631491
+        }
+      }
+    },
+    "sphere-and-block": {
+      "0": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 0.9999999999999999,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.35943204164505005,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.0518413707613945,
+          "whole_image_rgb_mae": 0.13663604855537415
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.34007352590560913,
+          "receiver_improvement_vs_copy": 0.05385863780975342,
+          "receiver_luminance_ratio": 0.052368294447660446,
+          "spatial_luminance_correlation": -0.7600191476028437,
+          "low_change_rgb_delta_mae": 0.04363160580396652,
+          "whole_image_rgb_mae": 0.11521057039499283
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.2116475785815735,
+          "receiver_improvement_vs_copy": 0.4111610706354838,
+          "receiver_luminance_ratio": 0.4345948305369975,
+          "spatial_luminance_correlation": 0.7645784634067766,
+          "low_change_rgb_delta_mae": 0.06279366309100641,
+          "whole_image_rgb_mae": 0.11927019445050387
+        }
+      },
+      "1": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 1.0,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.10452121496200562,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.02483643963932991,
+          "whole_image_rgb_mae": 0.045894283801317215
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.06837379932403564,
+          "receiver_improvement_vs_copy": 0.3458380699157715,
+          "receiver_luminance_ratio": 0.32300782203674316,
+          "spatial_luminance_correlation": -0.32504889316190333,
+          "low_change_rgb_delta_mae": 0.02647017501294613,
+          "whole_image_rgb_mae": 0.029987186193466187
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.05842273732204136,
+          "receiver_improvement_vs_copy": 0.4410442191733177,
+          "receiver_luminance_ratio": 0.44249426381380336,
+          "spatial_luminance_correlation": -0.3361747327404208,
+          "low_change_rgb_delta_mae": 0.027619265330225493,
+          "whole_image_rgb_mae": 0.03187369252059572
+        }
+      }
+    },
+    "offset-light": {
+      "0": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 1.0,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.2914433181285858,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.06897687166929245,
+          "whole_image_rgb_mae": 0.14769808948040009
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.26953256130218506,
+          "receiver_improvement_vs_copy": 0.07518017292022705,
+          "receiver_luminance_ratio": 0.06910356134176254,
+          "spatial_luminance_correlation": -0.7149592439306296,
+          "low_change_rgb_delta_mae": 0.05778549239039421,
+          "whole_image_rgb_mae": 0.12982489168643951
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.14567442080926998,
+          "receiver_improvement_vs_copy": 0.500162083849876,
+          "receiver_luminance_ratio": 0.52406389671905,
+          "spatial_luminance_correlation": 0.709783430975813,
+          "low_change_rgb_delta_mae": 0.052792465328291245,
+          "whole_image_rgb_mae": 0.1195721819748673
+        }
+      },
+      "1": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 0.9999999999999999,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.11033452302217484,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.030443158000707626,
+          "whole_image_rgb_mae": 0.052347879856824875
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.07469682395458221,
+          "receiver_improvement_vs_copy": 0.3229967951774597,
+          "receiver_luminance_ratio": 0.29319387674331665,
+          "spatial_luminance_correlation": -0.4463548391946412,
+          "low_change_rgb_delta_mae": 0.03617212548851967,
+          "whole_image_rgb_mae": 0.035515639930963516
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.05962310720622093,
+          "receiver_improvement_vs_copy": 0.4596151270419868,
+          "receiver_luminance_ratio": 0.4442171214759162,
+          "spatial_luminance_correlation": -0.4733631600961062,
+          "low_change_rgb_delta_mae": 0.03382549077788979,
+          "whole_image_rgb_mae": 0.03717920669683412
+        }
+      }
+    },
+    "neutral-walls": {
+      "0": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 1.0,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.39793869853019714,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.07746041566133499,
+          "whole_image_rgb_mae": 0.1708546131849289
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.36783266067504883,
+          "receiver_improvement_vs_copy": 0.07565498352050781,
+          "receiver_luminance_ratio": 0.07549712061882019,
+          "spatial_luminance_correlation": -0.8229881657787137,
+          "low_change_rgb_delta_mae": 0.07027655839920044,
+          "whole_image_rgb_mae": 0.14216311275959015
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.20521766168467462,
+          "receiver_improvement_vs_copy": 0.48429830412911723,
+          "receiver_luminance_ratio": 0.48578415207069797,
+          "spatial_luminance_correlation": 0.8228219503106418,
+          "low_change_rgb_delta_mae": 0.04681591215052268,
+          "whole_image_rgb_mae": 0.1277034736098304
+        }
+      },
+      "1": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 1.0,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.12384606897830963,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.03580792248249054,
+          "whole_image_rgb_mae": 0.057921960949897766
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.07481981813907623,
+          "receiver_improvement_vs_copy": 0.39586442708969116,
+          "receiver_luminance_ratio": 0.39484986662864685,
+          "spatial_luminance_correlation": -0.5603014847479967,
+          "low_change_rgb_delta_mae": 0.03775503486394882,
+          "whole_image_rgb_mae": 0.0331326387822628
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.06431056436500932,
+          "receiver_improvement_vs_copy": 0.4807217952450905,
+          "receiver_luminance_ratio": 0.4818745824929368,
+          "spatial_luminance_correlation": -0.560277926870875,
+          "low_change_rgb_delta_mae": 0.03255982229130127,
+          "whole_image_rgb_mae": 0.035153730670592284
+        }
+      }
+    },
+    "blue-amber-walls": {
+      "0": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 1.0,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.40175434947013855,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.07553492486476898,
+          "whole_image_rgb_mae": 0.16896285116672516
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.3728424310684204,
+          "receiver_improvement_vs_copy": 0.07196414470672607,
+          "receiver_luminance_ratio": 0.0748797208070755,
+          "spatial_luminance_correlation": -0.7775046372291345,
+          "low_change_rgb_delta_mae": 0.07187099754810333,
+          "whole_image_rgb_mae": 0.1425178498029709
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.22458753124196762,
+          "receiver_improvement_vs_copy": 0.4409829500584892,
+          "receiver_luminance_ratio": 0.46777292330584047,
+          "spatial_luminance_correlation": 0.7764585385809339,
+          "low_change_rgb_delta_mae": 0.06320408494037026,
+          "whole_image_rgb_mae": 0.13765563931480204
+        }
+      },
+      "1": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 1.0,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.12264484167098999,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.035073962062597275,
+          "whole_image_rgb_mae": 0.05760617181658745
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.07234448194503784,
+          "receiver_improvement_vs_copy": 0.41013026237487793,
+          "receiver_luminance_ratio": 0.42373284697532654,
+          "spatial_luminance_correlation": -0.44107485471656777,
+          "low_change_rgb_delta_mae": 0.037156008183956146,
+          "whole_image_rgb_mae": 0.03341680392622948
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.06307627205461304,
+          "receiver_improvement_vs_copy": 0.4856997555280558,
+          "receiver_luminance_ratio": 0.48323765717179185,
+          "spatial_luminance_correlation": -0.43607547012903897,
+          "low_change_rgb_delta_mae": 0.034037642222882046,
+          "whole_image_rgb_mae": 0.03601683455779679
+        }
+      }
+    },
+    "shelf-occlusion": {
+      "0": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 0.9999999999999999,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.35345157980918884,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.051491253077983856,
+          "whole_image_rgb_mae": 0.17822034657001495
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.33744698762893677,
+          "receiver_improvement_vs_copy": 0.04528087377548218,
+          "receiver_luminance_ratio": 0.043413229286670685,
+          "spatial_luminance_correlation": -0.7262635385864968,
+          "low_change_rgb_delta_mae": 0.04742997884750366,
+          "whole_image_rgb_mae": 0.16230745613574982
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.1703102642798343,
+          "receiver_improvement_vs_copy": 0.5181510735592794,
+          "receiver_luminance_ratio": 0.5616703474974758,
+          "spatial_luminance_correlation": 0.7317914296669338,
+          "low_change_rgb_delta_mae": 0.08258210719304557,
+          "whole_image_rgb_mae": 0.15353717662243752
+        }
+      },
+      "1": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 0.9999999999999998,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.14307773113250732,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.026020940393209457,
+          "whole_image_rgb_mae": 0.06002064421772957
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.1045495942234993,
+          "receiver_improvement_vs_copy": 0.26928114891052246,
+          "receiver_luminance_ratio": 0.25630202889442444,
+          "spatial_luminance_correlation": -0.4395731120998899,
+          "low_change_rgb_delta_mae": 0.03657164424657822,
+          "whole_image_rgb_mae": 0.042734432965517044
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.085148503228977,
+          "receiver_improvement_vs_copy": 0.40487941376342373,
+          "receiver_luminance_ratio": 0.41263693842888494,
+          "spatial_luminance_correlation": -0.4535719668173163,
+          "low_change_rgb_delta_mae": 0.04088546052754123,
+          "whole_image_rgb_mae": 0.04653408250340071
+        }
+      }
+    }
+  },
+  "editors": {
+    "qwen21": [
+      {
+        "scene": "blocks",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/qwen21/blocks-d0.png",
+        "output_sha256": "af5ddd6a2c514cde3a99c0dab0ca9c12b4533922b06b206ed3e1678f7561204f",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.19108852744102478,
+        "receiver_improvement_vs_copy": 0.48179560899734497,
+        "receiver_luminance_ratio": 0.4638141393661499,
+        "spatial_luminance_correlation": 0.7099361718041795,
+        "low_change_rgb_delta_mae": 0.07148054242134094,
+        "whole_image_rgb_mae": 0.0972229465842247
+      },
+      {
+        "scene": "blocks",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/qwen21/blocks-d1.png",
+        "output_sha256": "4bb8f3cc86b26b3b436a52ba4b8a6ac7e88c3261b0ffd625876a134d2e32ab6a",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.06346479803323746,
+        "receiver_improvement_vs_copy": 0.3857539892196655,
+        "receiver_luminance_ratio": 0.8486080765724182,
+        "spatial_luminance_correlation": 0.006313063672172346,
+        "low_change_rgb_delta_mae": 0.09000774472951889,
+        "whole_image_rgb_mae": 0.058656055480241776
+      },
+      {
+        "scene": "sphere-and-block",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/qwen21/sphere-and-block-d0.png",
+        "output_sha256": "094484d4e3295e441672afb9dd989a9846f34a6979df3c1c38f4881cb940b5da",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.19160661101341248,
+        "receiver_improvement_vs_copy": 0.466918408870697,
+        "receiver_luminance_ratio": 0.4550505578517914,
+        "spatial_luminance_correlation": 0.7399018548804562,
+        "low_change_rgb_delta_mae": 0.06933329999446869,
+        "whole_image_rgb_mae": 0.09727684408426285
+      },
+      {
+        "scene": "sphere-and-block",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/qwen21/sphere-and-block-d1.png",
+        "output_sha256": "def69ef06825e43675ad5a3712006d5ccba6076db2d681a1c01fe524ab7164bb",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.061269644647836685,
+        "receiver_improvement_vs_copy": 0.41380661725997925,
+        "receiver_luminance_ratio": 0.6502150297164917,
+        "spatial_luminance_correlation": -0.031399916234980826,
+        "low_change_rgb_delta_mae": 0.07992109656333923,
+        "whole_image_rgb_mae": 0.048828255385160446
+      },
+      {
+        "scene": "offset-light",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/qwen21/offset-light-d0.png",
+        "output_sha256": "fe733dd9e173341e9acd3a66d53d7ec9fbdae3c25f6008ec970fb3cec9dcecd6",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.25142353773117065,
+        "receiver_improvement_vs_copy": 0.1373158097267151,
+        "receiver_luminance_ratio": 0.13040553033351898,
+        "spatial_luminance_correlation": 0.6097253237231213,
+        "low_change_rgb_delta_mae": 0.0880214273929596,
+        "whole_image_rgb_mae": 0.13201943039894104
+      },
+      {
+        "scene": "offset-light",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/qwen21/offset-light-d1.png",
+        "output_sha256": "47be102a77d20f2a353274872b471165429d2c788f7cb1295cd65e9774104894",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.06592072546482086,
+        "receiver_improvement_vs_copy": 0.40253764390945435,
+        "receiver_luminance_ratio": 0.6869584918022156,
+        "spatial_luminance_correlation": 0.2300721109338279,
+        "low_change_rgb_delta_mae": 0.06896970421075821,
+        "whole_image_rgb_mae": 0.05276519060134888
+      },
+      {
+        "scene": "neutral-walls",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/qwen21/neutral-walls-d0.png",
+        "output_sha256": "8da69da3875839c9cc180ac8ec3000bcd4ce5d812376d05f246c87b3d774dcd5",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.1902623027563095,
+        "receiver_improvement_vs_copy": 0.5218803882598877,
+        "receiver_luminance_ratio": 0.5552210807800293,
+        "spatial_luminance_correlation": 0.37304754837909726,
+        "low_change_rgb_delta_mae": 0.13521882891654968,
+        "whole_image_rgb_mae": 0.12288794666528702
+      },
+      {
+        "scene": "neutral-walls",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/qwen21/neutral-walls-d1.png",
+        "output_sha256": "349248f5aa4ea241d38c8d8721a0068ed3b7af9b855f5aaea9fe734515f8ecbe",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.06498614698648453,
+        "receiver_improvement_vs_copy": 0.4752667546272278,
+        "receiver_luminance_ratio": 1.1842533349990845,
+        "spatial_luminance_correlation": -0.18237728826689129,
+        "low_change_rgb_delta_mae": 0.12828633189201355,
+        "whole_image_rgb_mae": 0.07219178229570389
+      }
+    ],
+    "openai-hosted": [
+      {
+        "scene": "blocks",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/openai-hosted/blocks-d0.png",
+        "output_sha256": "46fef326c60d258dd463f5b4249fec9c31d29aed14a6dcc5973c63f72abc6d63",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.3449592888355255,
+        "receiver_improvement_vs_copy": 0.06452047824859619,
+        "receiver_luminance_ratio": 0.06331635266542435,
+        "spatial_luminance_correlation": 0.519594904363054,
+        "low_change_rgb_delta_mae": 0.06044328212738037,
+        "whole_image_rgb_mae": 0.15061600506305695
+      },
+      {
+        "scene": "blocks",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/openai-hosted/blocks-d1.png",
+        "output_sha256": "aaa59e2a7d56eed04041aa552b222fd1401118f8e20d90a505dde244c9e10274",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.10151205956935883,
+        "receiver_improvement_vs_copy": 0.01751244068145752,
+        "receiver_luminance_ratio": 0.14375342428684235,
+        "spatial_luminance_correlation": -0.0051108291732435834,
+        "low_change_rgb_delta_mae": 0.039750389754772186,
+        "whole_image_rgb_mae": 0.05716307833790779
+      },
+      {
+        "scene": "sphere-and-block",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/openai-hosted/sphere-and-block-d0.png",
+        "output_sha256": "382a7b382ed21347c567c6e7f901eab27d6fdc518a58724a2ef8b4549710f701",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.3458930253982544,
+        "receiver_improvement_vs_copy": 0.037667810916900635,
+        "receiver_luminance_ratio": 0.03791229426860809,
+        "spatial_luminance_correlation": 0.430785191297492,
+        "low_change_rgb_delta_mae": 0.0493117980659008,
+        "whole_image_rgb_mae": 0.14220820367336273
+      },
+      {
+        "scene": "sphere-and-block",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/openai-hosted/sphere-and-block-d1.png",
+        "output_sha256": "fbd93d119184e85c4277fc646fe4615eb44438837f58a1f32e61eda1127f1393",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.07236480712890625,
+        "receiver_improvement_vs_copy": 0.30765438079833984,
+        "receiver_luminance_ratio": 0.43212735652923584,
+        "spatial_luminance_correlation": 0.2662789889721495,
+        "low_change_rgb_delta_mae": 0.03430246561765671,
+        "whole_image_rgb_mae": 0.04373614117503166
+      },
+      {
+        "scene": "offset-light",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/openai-hosted/offset-light-d0.png",
+        "output_sha256": "c7ad93ec4b58490553c1f3c60642b42c96c05911b73ac95f484af6096e0a0a15",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.2821383476257324,
+        "receiver_improvement_vs_copy": 0.03192722797393799,
+        "receiver_luminance_ratio": 0.051783427596092224,
+        "spatial_luminance_correlation": 0.44840822138612185,
+        "low_change_rgb_delta_mae": 0.08936021476984024,
+        "whole_image_rgb_mae": 0.15403729677200317
+      },
+      {
+        "scene": "offset-light",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/openai-hosted/offset-light-d1.png",
+        "output_sha256": "fa804609edd1b969734099ba1bd3b629adb059c8200856337259da04d3060479",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.10832913219928741,
+        "receiver_improvement_vs_copy": 0.01817554235458374,
+        "receiver_luminance_ratio": 0.11097092181444168,
+        "spatial_luminance_correlation": 0.28234403114444745,
+        "low_change_rgb_delta_mae": 0.05633467808365822,
+        "whole_image_rgb_mae": 0.05837744474411011
+      },
+      {
+        "scene": "neutral-walls",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/openai-hosted/neutral-walls-d0.png",
+        "output_sha256": "629a47ebf0fe8cae8e966e5f6a3535586dad0ef5de0167aa4fb16960b004807b",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.32899853587150574,
+        "receiver_improvement_vs_copy": 0.17324316501617432,
+        "receiver_luminance_ratio": 0.17089346051216125,
+        "spatial_luminance_correlation": 0.6821914193504256,
+        "low_change_rgb_delta_mae": 0.05703580752015114,
+        "whole_image_rgb_mae": 0.14817656576633453
+      },
+      {
+        "scene": "neutral-walls",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/openai-hosted/neutral-walls-d1.png",
+        "output_sha256": "f5c6c88cb7a5862dc98e457930543adb58c7a1d0ebec32369d90cbb3f1c29583",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.08774122595787048,
+        "receiver_improvement_vs_copy": 0.2915300130844116,
+        "receiver_luminance_ratio": 0.37445682287216187,
+        "spatial_luminance_correlation": -0.24751598251347312,
+        "low_change_rgb_delta_mae": 0.04497729614377022,
+        "whole_image_rgb_mae": 0.055203501135110855
+      },
+      {
+        "scene": "blue-amber-walls",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/openai-hosted/blue-amber-walls-d0.png",
+        "output_sha256": "48893134afb2fd4ed7e316affb4664a11c3abab78bff2ab4c83ff9c26c85a841",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.25639432668685913,
+        "receiver_improvement_vs_copy": 0.36181318759918213,
+        "receiver_luminance_ratio": 0.356986403465271,
+        "spatial_luminance_correlation": 0.7856827508369755,
+        "low_change_rgb_delta_mae": 0.06344325840473175,
+        "whole_image_rgb_mae": 0.12628887593746185
+      },
+      {
+        "scene": "blue-amber-walls",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/openai-hosted/blue-amber-walls-d1.png",
+        "output_sha256": "49d2dbba1817ac12e4f2bd5c5776cd41cf5bd995cafba8b32efb9045f7a70693",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.09022601693868637,
+        "receiver_improvement_vs_copy": 0.2643309235572815,
+        "receiver_luminance_ratio": 0.3604133129119873,
+        "spatial_luminance_correlation": 0.28524730554993216,
+        "low_change_rgb_delta_mae": 0.0334697961807251,
+        "whole_image_rgb_mae": 0.05033804103732109
+      },
+      {
+        "scene": "shelf-occlusion",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/openai-hosted/shelf-occlusion-d0.png",
+        "output_sha256": "c45e9490d0c1b2e74ee244df3d80ca965deaf605b690fce317f4d4b58f76a195",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.3467264473438263,
+        "receiver_improvement_vs_copy": 0.01902705430984497,
+        "receiver_luminance_ratio": 0.020826417952775955,
+        "spatial_luminance_correlation": -0.05675535561759489,
+        "low_change_rgb_delta_mae": 0.05462708696722984,
+        "whole_image_rgb_mae": 0.17693261802196503
+      },
+      {
+        "scene": "shelf-occlusion",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/openai-hosted/shelf-occlusion-d1.png",
+        "output_sha256": "c38f7e0991df85fce8a9f06698374e89acf3073a541ec7bf4cb014912b9862cc",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.1411428302526474,
+        "receiver_improvement_vs_copy": 0.013523399829864502,
+        "receiver_luminance_ratio": 0.049778327345848083,
+        "spatial_luminance_correlation": 0.44152718999079477,
+        "low_change_rgb_delta_mae": 0.063541941344738,
+        "whole_image_rgb_mae": 0.07759501039981842
+      }
+    ],
+    "banana21": [
+      {
+        "scene": "blocks",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/banana21/blocks-d0.png",
+        "output_sha256": "4984b81ec0b25de1154a877278733eb454e84ec2926a493302d3f63748ad1252",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.28031444549560547,
+        "receiver_improvement_vs_copy": 0.23982787132263184,
+        "receiver_luminance_ratio": 0.2393689751625061,
+        "spatial_luminance_correlation": 0.8447474647249638,
+        "low_change_rgb_delta_mae": 0.09883011132478714,
+        "whole_image_rgb_mae": 0.14839588105678558
+      },
+      {
+        "scene": "blocks",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/banana21/blocks-d1.png",
+        "output_sha256": "edcd62bc6db73d643107dd4a65b8168da72fc0aa7605e9358bf576cff385b20c",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.1423531025648117,
+        "receiver_improvement_vs_copy": -0.377768874168396,
+        "receiver_luminance_ratio": -0.2915641963481903,
+        "spatial_luminance_correlation": 0.4806085134642207,
+        "low_change_rgb_delta_mae": 0.057249411940574646,
+        "whole_image_rgb_mae": 0.07673490047454834
+      },
+      {
+        "scene": "sphere-and-block",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/banana21/sphere-and-block-d0.png",
+        "output_sha256": "f2ec6b0d208d9b97af0820e3939545a0ebfc6177705d7e5cb86e640bf68f37d4",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.3694893419742584,
+        "receiver_improvement_vs_copy": -0.027981042861938477,
+        "receiver_luminance_ratio": -0.021261751651763916,
+        "spatial_luminance_correlation": 0.34378571408273395,
+        "low_change_rgb_delta_mae": 0.08925911784172058,
+        "whole_image_rgb_mae": 0.1562437117099762
+      },
+      {
+        "scene": "sphere-and-block",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/banana21/sphere-and-block-d1.png",
+        "output_sha256": "d6da4d033fb70497d7a1c86ae786bcca7dc29ed3629631d07e790679c904f064",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.15140844881534576,
+        "receiver_improvement_vs_copy": -0.44859063625335693,
+        "receiver_luminance_ratio": -0.3918551206588745,
+        "spatial_luminance_correlation": 0.26048396705861154,
+        "low_change_rgb_delta_mae": 0.0662747472524643,
+        "whole_image_rgb_mae": 0.0838417336344719
+      },
+      {
+        "scene": "offset-light",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/banana21/offset-light-d0.png",
+        "output_sha256": "6e38e9ad6e536b2c60ea794c434e67b0b339ca7bf4040bf993e506aa3661009b",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.2059936374425888,
+        "receiver_improvement_vs_copy": 0.29319483041763306,
+        "receiver_luminance_ratio": 0.2938453257083893,
+        "spatial_luminance_correlation": 0.8880910422188634,
+        "low_change_rgb_delta_mae": 0.08060021698474884,
+        "whole_image_rgb_mae": 0.11488697677850723
+      },
+      {
+        "scene": "offset-light",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/banana21/offset-light-d1.png",
+        "output_sha256": "d1402ee92ffd99e3bd6d4b61dd505d3e7be933adf224e02b7578c1ae03f20677",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.07745738327503204,
+        "receiver_improvement_vs_copy": 0.29797691106796265,
+        "receiver_luminance_ratio": 0.5859647989273071,
+        "spatial_luminance_correlation": 0.7238633763182539,
+        "low_change_rgb_delta_mae": 0.11761093884706497,
+        "whole_image_rgb_mae": 0.07624634355306625
+      },
+      {
+        "scene": "neutral-walls",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/banana21/neutral-walls-d0.png",
+        "output_sha256": "19a49ab565f9d4fafff925bd793746ebd5d09420e9fd4e50b704a7a81ee90d5b",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.3389006555080414,
+        "receiver_improvement_vs_copy": 0.14835965633392334,
+        "receiver_luminance_ratio": 0.15045930445194244,
+        "spatial_luminance_correlation": 0.7339050236231115,
+        "low_change_rgb_delta_mae": 0.07527032494544983,
+        "whole_image_rgb_mae": 0.14942006766796112
+      },
+      {
+        "scene": "neutral-walls",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/banana21/neutral-walls-d1.png",
+        "output_sha256": "2cfc51c32ec2c0d27d76d943fb356ae5c3c302de72bdcc4612e7864744c22898",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.09311917424201965,
+        "receiver_improvement_vs_copy": 0.24810552597045898,
+        "receiver_luminance_ratio": 0.3156042695045471,
+        "spatial_luminance_correlation": 0.07447297992194767,
+        "low_change_rgb_delta_mae": 0.08449459075927734,
+        "whole_image_rgb_mae": 0.06834165006875992
+      },
+      {
+        "scene": "blue-amber-walls",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/banana21/blue-amber-walls-d0.png",
+        "output_sha256": "4009d37c7bc4f04c06bc2fc947f5c06d492bc060dd5fea8ae10bcedf0f78fced",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.38246992230415344,
+        "receiver_improvement_vs_copy": 0.0480005145072937,
+        "receiver_luminance_ratio": 0.04644336551427841,
+        "spatial_luminance_correlation": 0.3913383008245459,
+        "low_change_rgb_delta_mae": 0.08708548545837402,
+        "whole_image_rgb_mae": 0.16735798120498657
+      },
+      {
+        "scene": "blue-amber-walls",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/banana21/blue-amber-walls-d1.png",
+        "output_sha256": "c36f00c044958e83a78479d1d376f92bd0951b1c52cd4b8677337ecc9edfcbc9",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.19609202444553375,
+        "receiver_improvement_vs_copy": -0.5988607406616211,
+        "receiver_luminance_ratio": -0.6564937233924866,
+        "spatial_luminance_correlation": 0.25078924954236154,
+        "low_change_rgb_delta_mae": 0.098822683095932,
+        "whole_image_rgb_mae": 0.1120401993393898
+      },
+      {
+        "scene": "shelf-occlusion",
+        "diffuse_cap": 0,
+        "output": "outputs/cornell/banana21/shelf-occlusion-d0.png",
+        "output_sha256": "7c01695957bb5132c93dc08d198c718c66187fab940ec3d3cbae6b436a72dd7a",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.32044124603271484,
+        "receiver_improvement_vs_copy": 0.0933942198753357,
+        "receiver_luminance_ratio": 0.09088590741157532,
+        "spatial_luminance_correlation": 0.8921623718834882,
+        "low_change_rgb_delta_mae": 0.0734403058886528,
+        "whole_image_rgb_mae": 0.17202050983905792
+      },
+      {
+        "scene": "shelf-occlusion",
+        "diffuse_cap": 1,
+        "output": "outputs/cornell/banana21/shelf-occlusion-d1.png",
+        "output_sha256": "bce6231cd6a37be0f09538f96cee69fd097897bf4360d7c549055a1f878a2061",
+        "scored": true,
+        "receiver_rgb_delta_mae": 0.15095138549804688,
+        "receiver_improvement_vs_copy": -0.05503058433532715,
+        "receiver_luminance_ratio": -0.05483449622988701,
+        "spatial_luminance_correlation": 0.3452791116683128,
+        "low_change_rgb_delta_mae": 0.042215000838041306,
+        "whole_image_rgb_mae": 0.07144179195165634
+      }
+    ]
+  },
+  "runs": {
+    "qwen21": {
+      "settings": {
+        "model": "mflux-community/qwen-image-2-1-turbo-mflux-q4",
+        "revision": "84970354375db04f65d3cd23ee7890ca11956e37",
+        "steps": 8,
+        "size": 1024,
+        "seed": 20261206,
+        "mflux": "0.24.0",
+        "mlx": "0.32.5",
+        "rewrite_prompt": false,
+        "task": "cornell-bounce"
+      },
+      "attempts": [
+        {
+          "scene_id": "blocks-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "4b354c5dfcc765bf5dd7944a3bb904dae43c45a8eae19413b78466ff4ed3a9d7",
+          "time": "2026-12-07T03:47:27.871161+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "blocks-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "3a4a2ec848472cc7a154d44da93facbb85742ae8959b071a4d94fff35f092df2",
+          "time": "2026-12-07T03:48:19.553249+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "sphere-and-block-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "1bbcd41160c50e8667601f70ef6b783de50b5df05065ee74e60ea8f4f197c323",
+          "time": "2026-12-07T03:49:33.727555+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "sphere-and-block-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "2e5b90447869bb66080062e9e0512320de4294944e5660be94d9124bb9247b9e",
+          "time": "2026-12-07T03:50:54.630291+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "offset-light-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "d76c93fdf848f260a761100df3f2b10f329058848902ecb298f885fcb2dde080",
+          "time": "2026-12-07T04:26:37.261773+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "offset-light-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "c9e6afc0c1a96ede2c31fc0713bcd99379384977644675b5890774b113b5ccc7",
+          "time": "2026-12-07T04:28:28.270485+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "neutral-walls-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "d325428d2bf30d28e198631fb0cc1a64106a2b5ce93a54456d6e2c0edd641d56",
+          "time": "2026-12-07T04:30:46.092987+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "neutral-walls-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "ab916d84e9573512875df6cfac5e58967fb3c3279d3b8ec8ca01b331ce7e5109",
+          "time": "2026-12-07T04:33:16.104412+00:00",
+          "outcome": "saved"
+        }
+      ]
+    },
+    "openai-hosted": {
+      "settings": {
+        "model": "openai/gpt-image-2.6-flare",
+        "route": "vercel-ai-gateway",
+        "task": "cornell-bounce"
+      },
+      "attempts": [
+        {
+          "scene_id": "blocks-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "4b354c5dfcc765bf5dd7944a3bb904dae43c45a8eae19413b78466ff4ed3a9d7",
+          "time": "2026-12-07T03:47:25.597747+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "blocks-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "3a4a2ec848472cc7a154d44da93facbb85742ae8959b071a4d94fff35f092df2",
+          "time": "2026-12-07T03:47:34.498624+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "sphere-and-block-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "1bbcd41160c50e8667601f70ef6b783de50b5df05065ee74e60ea8f4f197c323",
+          "time": "2026-12-07T03:47:44.503009+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "sphere-and-block-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "2e5b90447869bb66080062e9e0512320de4294944e5660be94d9124bb9247b9e",
+          "time": "2026-12-07T03:47:56.438968+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "offset-light-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "d76c93fdf848f260a761100df3f2b10f329058848902ecb298f885fcb2dde080",
+          "time": "2026-12-07T04:25:01.347691+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "offset-light-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "c9e6afc0c1a96ede2c31fc0713bcd99379384977644675b5890774b113b5ccc7",
+          "time": "2026-12-07T04:25:11.103640+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "neutral-walls-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "d325428d2bf30d28e198631fb0cc1a64106a2b5ce93a54456d6e2c0edd641d56",
+          "time": "2026-12-07T04:25:23.748514+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "neutral-walls-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "ab916d84e9573512875df6cfac5e58967fb3c3279d3b8ec8ca01b331ce7e5109",
+          "time": "2026-12-07T04:25:32.903539+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "blue-amber-walls-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "6e571754ae0f04dc4f4d810bef1820dff0108de4e3ae3bf4ac9a5be321b4c711",
+          "time": "2026-12-07T04:25:42.541526+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "blue-amber-walls-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "c578e42d811482a29e6dabaaa7abb0fb5226daf16f40f02fbdd987a261007436",
+          "time": "2026-12-07T04:25:53.315568+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "shelf-occlusion-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "6331474c446b15c45eddbc200bb90271c5f95e87f3c71988d74d6d6d06977c31",
+          "time": "2026-12-07T04:26:06.528265+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "shelf-occlusion-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "f6c9fb56bd91defac809ee1c2767212671931b7b7fcbbc8869717560aeaa62de",
+          "time": "2026-12-07T04:26:15.339881+00:00",
+          "outcome": "saved"
+        }
+      ]
+    },
+    "banana21": {
+      "settings": {
+        "model": "google/gemini-nano-banana-2.1",
+        "route": "vercel-ai-gateway",
+        "task": "cornell-bounce"
+      },
+      "attempts": [
+        {
+          "scene_id": "blocks-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "4b354c5dfcc765bf5dd7944a3bb904dae43c45a8eae19413b78466ff4ed3a9d7",
+          "time": "2026-12-07T03:47:25.585378+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "blocks-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "3a4a2ec848472cc7a154d44da93facbb85742ae8959b071a4d94fff35f092df2",
+          "time": "2026-12-07T03:47:48.794769+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "sphere-and-block-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "1bbcd41160c50e8667601f70ef6b783de50b5df05065ee74e60ea8f4f197c323",
+          "time": "2026-12-07T03:48:03.346738+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "sphere-and-block-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "2e5b90447869bb66080062e9e0512320de4294944e5660be94d9124bb9247b9e",
+          "time": "2026-12-07T03:48:31.423962+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "offset-light-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "d76c93fdf848f260a761100df3f2b10f329058848902ecb298f885fcb2dde080",
+          "time": "2026-12-07T04:25:01.346476+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "offset-light-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "c9e6afc0c1a96ede2c31fc0713bcd99379384977644675b5890774b113b5ccc7",
+          "time": "2026-12-07T04:25:19.672478+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "neutral-walls-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "d325428d2bf30d28e198631fb0cc1a64106a2b5ce93a54456d6e2c0edd641d56",
+          "time": "2026-12-07T04:25:36.749512+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "neutral-walls-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "ab916d84e9573512875df6cfac5e58967fb3c3279d3b8ec8ca01b331ce7e5109",
+          "time": "2026-12-07T04:25:50.624564+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "blue-amber-walls-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "6e571754ae0f04dc4f4d810bef1820dff0108de4e3ae3bf4ac9a5be321b4c711",
+          "time": "2026-12-07T04:26:05.408758+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "blue-amber-walls-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "c578e42d811482a29e6dabaaa7abb0fb5226daf16f40f02fbdd987a261007436",
+          "time": "2026-12-07T04:26:20.221367+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "shelf-occlusion-d0",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "6331474c446b15c45eddbc200bb90271c5f95e87f3c71988d74d6d6d06977c31",
+          "time": "2026-12-07T04:26:34.977402+00:00",
+          "outcome": "saved"
+        },
+        {
+          "scene_id": "shelf-occlusion-d1",
+          "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.",
+          "request_sha256": "f6c9fb56bd91defac809ee1c2767212671931b7b7fcbbc8869717560aeaa62de",
+          "time": "2026-12-07T04:26:49.459188+00:00",
+          "outcome": "saved"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "qwen21": {
+      "0": {
+        "scored": 4,
+        "mean_receiver_error": 0.20609524473547935,
+        "mean_improvement_vs_copy": 0.4019775539636612,
+        "beat_copy": 4,
+        "beat_fitted_rgb": 3
+      },
+      "1": {
+        "scored": 4,
+        "mean_receiver_error": 0.06391032878309488,
+        "mean_improvement_vs_copy": 0.4193412512540817,
+        "beat_copy": 4,
+        "beat_fitted_rgb": 0
+      }
+    },
+    "openai-hosted": {
+      "0": {
+        "scored": 6,
+        "mean_receiver_error": 0.31751832862695056,
+        "mean_improvement_vs_copy": 0.11469982067743938,
+        "beat_copy": 6,
+        "beat_fitted_rgb": 0
+      },
+      "1": {
+        "scored": 6,
+        "mean_receiver_error": 0.10021934534112613,
+        "mean_improvement_vs_copy": 0.15212111671765646,
+        "beat_copy": 6,
+        "beat_fitted_rgb": 0
+      }
+    },
+    "banana21": {
+      "0": {
+        "scored": 6,
+        "mean_receiver_error": 0.3162682081262271,
+        "mean_improvement_vs_copy": 0.1324660082658132,
+        "beat_copy": 5,
+        "beat_fitted_rgb": 0
+      },
+      "1": {
+        "scored": 6,
+        "mean_receiver_error": 0.13523025314013162,
+        "mean_improvement_vs_copy": -0.15569473306337991,
+        "beat_copy": 2,
+        "beat_fitted_rgb": 0
+      }
+    }
+  }
+}

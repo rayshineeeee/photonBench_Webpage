@@ -1,0 +1,4528 @@
+{
+ "summary": {
+  "images": 60,
+  "usable": 60,
+  "accuracy": 1.0,
+  "cohen_kappa": 1.0,
+  "mean_position_error": 0.0013512457410457975,
+  "max_position_error": 0.0035374623143943932,
+  "mean_radius_error": 0.0004755792759319292,
+  "by_kind": {
+   "correct": {
+    "judged": 20,
+    "passed": 20,
+    "mean_shadow_iou": 0.9927020061080416,
+    "mean_angle_error_deg": 0.09642106917545021
+   },
+   "wrong_shadow": {
+    "judged": 20,
+    "passed": 0,
+    "mean_shadow_iou": 0.09412255274260362,
+    "mean_angle_error_deg": 114.66743610966289
+   },
+   "no_shadow": {
+    "judged": 20,
+    "passed": 0,
+    "mean_shadow_iou": 0.0,
+    "mean_angle_error_deg": 180.0
+   }
+  },
+  "geometry": {
+   "images": 100,
+   "accuracy": 1.0,
+   "cohen_kappa": 1.0,
+   "by_kind": {
+    "correct": {
+     "images": 20,
+     "judged_kept": 20,
+     "should_be_kept": true
+    },
+    "wrong_shadow": {
+     "images": 20,
+     "judged_kept": 20,
+     "should_be_kept": true
+    },
+    "no_shadow": {
+     "images": 20,
+     "judged_kept": 20,
+     "should_be_kept": true
+    },
+    "object_moved": {
+     "images": 20,
+     "judged_kept": 0,
+     "should_be_kept": false
+    },
+    "object_removed": {
+     "images": 20,
+     "judged_kept": 0,
+     "should_be_kept": false
+    }
+   }
+  },
+  "not_usable": []
+ },
+ "images": [
+  {
+   "scene_id": "insert_0000",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9855694897783885,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9952537501905031,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.56781981700524,
+   "object_hue_error_deg": 3.067819817005244,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.7472759813963525,
+    0.435407918555057,
+    -0.34135069665360096
+   ],
+   "sphere_radius": 0.435407918555057,
+   "silhouette_iou": 0.9980754426481909,
+   "unchanged_psnr": 38.7341623310087,
+   "shadow_iou": 0.9943173644079989,
+   "expected_shadow_px": 13827,
+   "drawn_shadow_px": 13898,
+   "expected_angle_deg": -164.96500127315832,
+   "drawn_angle_deg": -164.94140411837125,
+   "angle_error_deg": 0.02359715478706903,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.7480830737867548,
+    0.43606567242977634,
+    -0.3406831041071823
+   ],
+   "true_radius": 0.43606567242977634
+  },
+  {
+   "scene_id": "insert_0000",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9855694897783885,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9952537501905031,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.57262545115626,
+   "object_hue_error_deg": 3.072625451156256,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.7471589250296784,
+    0.4354462081389921,
+    -0.3416278564083343
+   ],
+   "sphere_radius": 0.4354462081389921,
+   "silhouette_iou": 0.998844598497978,
+   "unchanged_psnr": 38.87149062673311,
+   "shadow_iou": 0.07896754408382316,
+   "expected_shadow_px": 13837,
+   "drawn_shadow_px": 11495,
+   "expected_angle_deg": -164.95719642276654,
+   "drawn_angle_deg": -72.73079026015014,
+   "angle_error_deg": 92.2264061626164,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.7480830737867548,
+    0.43606567242977634,
+    -0.3406831041071823
+   ],
+   "true_radius": 0.43606567242977634
+  },
+  {
+   "scene_id": "insert_0000",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9855694897783885,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9952537501905031,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.57262545115626,
+   "object_hue_error_deg": 3.072625451156256,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.7471589250296784,
+    0.4354462081389921,
+    -0.3416278564083343
+   ],
+   "sphere_radius": 0.4354462081389921,
+   "silhouette_iou": 0.998844598497978,
+   "unchanged_psnr": 38.73411227870591,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 13837,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -164.95719642276654,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.7480830737867548,
+    0.43606567242977634,
+    -0.3406831041071823
+   ],
+   "true_radius": 0.43606567242977634
+  },
+  {
+   "scene_id": "insert_0001",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9986139751867753,
+      "kept": true
+     },
+     {
+      "name": "blue box",
+      "silhouette_iou": 0.9988791109203214,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 281.8336518322765,
+   "object_hue_error_deg": 5.363063596982386,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.9119045150411761,
+    0.5285339059071581,
+    1.059665705122915
+   ],
+   "sphere_radius": 0.5285339059071581,
+   "silhouette_iou": 0.9977367688022284,
+   "unchanged_psnr": 39.39066704512495,
+   "shadow_iou": 0.994548349661296,
+   "expected_shadow_px": 36852,
+   "drawn_shadow_px": 37052,
+   "expected_angle_deg": -81.07494783991649,
+   "drawn_angle_deg": -81.17355820721485,
+   "angle_error_deg": 0.09861036729836314,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    0.9114719216732385,
+    0.5287929756056008,
+    1.0608112723667442
+   ],
+   "true_radius": 0.5287929756056008
+  },
+  {
+   "scene_id": "insert_0001",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9986139751867753,
+      "kept": true
+     },
+     {
+      "name": "blue box",
+      "silhouette_iou": 0.9988791109203214,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 281.835220971975,
+   "object_hue_error_deg": 5.364632736680903,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.9121373622305452,
+    0.5283022606559271,
+    1.0597332162017183
+   ],
+   "sphere_radius": 0.5283022606559271,
+   "silhouette_iou": 0.9985186476124085,
+   "unchanged_psnr": 39.45041870223685,
+   "shadow_iou": 0.18973798715364765,
+   "expected_shadow_px": 36838,
+   "drawn_shadow_px": 26324,
+   "expected_angle_deg": -81.0534944143349,
+   "drawn_angle_deg": -15.703772556565134,
+   "angle_error_deg": 65.34972185776977,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    0.9114719216732385,
+    0.5287929756056008,
+    1.0608112723667442
+   ],
+   "true_radius": 0.5287929756056008
+  },
+  {
+   "scene_id": "insert_0001",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9986139751867753,
+      "kept": true
+     },
+     {
+      "name": "blue box",
+      "silhouette_iou": 0.9988791109203214,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 281.835220971975,
+   "object_hue_error_deg": 5.364632736680903,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.9121373622305452,
+    0.5283022606559271,
+    1.0597332162017183
+   ],
+   "sphere_radius": 0.5283022606559271,
+   "silhouette_iou": 0.9985186476124085,
+   "unchanged_psnr": 39.38964775415149,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 36838,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -81.0534944143349,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    0.9114719216732385,
+    0.5287929756056008,
+    1.0608112723667442
+   ],
+   "true_radius": 0.5287929756056008
+  },
+  {
+   "scene_id": "insert_0002",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange sphere",
+      "silhouette_iou": 0.9881894817921177,
+      "kept": true
+     },
+     {
+      "name": "purple box",
+      "silhouette_iou": 0.9989940481180317,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 3.288590099304067,
+   "object_hue_error_deg": 1.4424362531502197,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.208924477608337,
+    0.3602455326204439,
+    0.4821838869421273
+   ],
+   "sphere_radius": 0.3602455326204439,
+   "silhouette_iou": 0.9946260635915808,
+   "unchanged_psnr": 39.77929593163075,
+   "shadow_iou": 0.9912512716174975,
+   "expected_shadow_px": 14617,
+   "drawn_shadow_px": 14744,
+   "expected_angle_deg": -44.89811197341558,
+   "drawn_angle_deg": -44.852688820270316,
+   "angle_error_deg": 0.045423153145264905,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.2088239703830252,
+    0.3609486815768353,
+    0.4813833025399845
+   ],
+   "true_radius": 0.3609486815768353
+  },
+  {
+   "scene_id": "insert_0002",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange sphere",
+      "silhouette_iou": 0.9881894817921177,
+      "kept": true
+     },
+     {
+      "name": "purple box",
+      "silhouette_iou": 0.9989940481180317,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 3.2906568046674534,
+   "object_hue_error_deg": 1.4445029585135956,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.2088955856202976,
+    0.3603146489897585,
+    0.48152030384404143
+   ],
+   "sphere_radius": 0.3603146489897585,
+   "silhouette_iou": 0.9986507758039127,
+   "unchanged_psnr": 39.86033341864948,
+   "shadow_iou": 0.06440144937444452,
+   "expected_shadow_px": 14706,
+   "drawn_shadow_px": 16432,
+   "expected_angle_deg": -44.98467715273485,
+   "drawn_angle_deg": -156.1999445452523,
+   "angle_error_deg": 111.21526739251745,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.2088239703830252,
+    0.3609486815768353,
+    0.4813833025399845
+   ],
+   "true_radius": 0.3609486815768353
+  },
+  {
+   "scene_id": "insert_0002",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange sphere",
+      "silhouette_iou": 0.9881894817921177,
+      "kept": true
+     },
+     {
+      "name": "purple box",
+      "silhouette_iou": 0.9989940481180317,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 3.2906568046674534,
+   "object_hue_error_deg": 1.4445029585135956,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.2088955856202976,
+    0.3603146489897585,
+    0.48152030384404143
+   ],
+   "sphere_radius": 0.3603146489897585,
+   "silhouette_iou": 0.9986507758039127,
+   "unchanged_psnr": 39.77903885359342,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 14706,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -44.98467715273485,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.2088239703830252,
+    0.3609486815768353,
+    0.4813833025399845
+   ],
+   "true_radius": 0.3609486815768353
+  },
+  {
+   "scene_id": "insert_0003",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9911665788727257,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 282.4454102280291,
+   "object_hue_error_deg": 5.974821992735031,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.5735710213635903,
+    0.38951685503467937,
+    -0.312462076121463
+   ],
+   "sphere_radius": 0.38951685503467937,
+   "silhouette_iou": 0.9965493443754313,
+   "unchanged_psnr": 40.79677171670348,
+   "shadow_iou": 0.9939955967709654,
+   "expected_shadow_px": 14902,
+   "drawn_shadow_px": 14986,
+   "expected_angle_deg": -53.975249944080545,
+   "drawn_angle_deg": -53.797250097987984,
+   "angle_error_deg": 0.17799984609257535,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    1.574280759889392,
+    0.3901747039857504,
+    -0.31437414269180464
+   ],
+   "true_radius": 0.3901747039857504
+  },
+  {
+   "scene_id": "insert_0003",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9911665788727257,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 282.4459565160783,
+   "object_hue_error_deg": 5.97536828078421,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.575057506824544,
+    0.3894531707934301,
+    -0.31499109265570197
+   ],
+   "sphere_radius": 0.3894531707934301,
+   "silhouette_iou": 0.9976963833218152,
+   "unchanged_psnr": 40.89372327010153,
+   "shadow_iou": 0.05727114450655182,
+   "expected_shadow_px": 14876,
+   "drawn_shadow_px": 8200,
+   "expected_angle_deg": -53.919331972089104,
+   "drawn_angle_deg": -175.7560736838759,
+   "angle_error_deg": 121.8367417117868,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    1.574280759889392,
+    0.3901747039857504,
+    -0.31437414269180464
+   ],
+   "true_radius": 0.3901747039857504
+  },
+  {
+   "scene_id": "insert_0003",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9911665788727257,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 282.4459565160783,
+   "object_hue_error_deg": 5.97536828078421,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.575057506824544,
+    0.3894531707934301,
+    -0.31499109265570197
+   ],
+   "sphere_radius": 0.3894531707934301,
+   "silhouette_iou": 0.9976963833218152,
+   "unchanged_psnr": 40.79630822268648,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 14876,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -53.919331972089104,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    1.574280759889392,
+    0.3901747039857504,
+    -0.31437414269180464
+   ],
+   "true_radius": 0.3901747039857504
+  },
+  {
+   "scene_id": "insert_0004",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9977032213048029,
+      "kept": true
+     },
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9992337517049025,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.38994850466673,
+   "object_hue_error_deg": 9.086151036312287,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.5754981323528661,
+    0.46910085603279644,
+    1.3939278285240988
+   ],
+   "sphere_radius": 0.46910085603279644,
+   "silhouette_iou": 0.9870567189308639,
+   "unchanged_psnr": 38.60360161164279,
+   "shadow_iou": 0.9916255800464037,
+   "expected_shadow_px": 27548,
+   "drawn_shadow_px": 27389,
+   "expected_angle_deg": -121.64792837958835,
+   "drawn_angle_deg": -121.88609503984007,
+   "angle_error_deg": 0.2381666602517214,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    0.5758946420216737,
+    0.46847142096977124,
+    1.3908572860880601
+   ],
+   "true_radius": 0.46847142096977124
+  },
+  {
+   "scene_id": "insert_0004",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9977032213048029,
+      "kept": true
+     },
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9992337517049025,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.45669570146731,
+   "object_hue_error_deg": 9.152898233112865,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.5766873245923807,
+    0.4684724736689313,
+    1.3907000429602991
+   ],
+   "sphere_radius": 0.4684724736689313,
+   "silhouette_iou": 0.9987198634521015,
+   "unchanged_psnr": 38.689503119875965,
+   "shadow_iou": 0.08499286090027805,
+   "expected_shadow_px": 28197,
+   "drawn_shadow_px": 15117,
+   "expected_angle_deg": -121.2416548046216,
+   "drawn_angle_deg": -12.05903479456524,
+   "angle_error_deg": 109.18262001005638,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    0.5758946420216737,
+    0.46847142096977124,
+    1.3908572860880601
+   ],
+   "true_radius": 0.46847142096977124
+  },
+  {
+   "scene_id": "insert_0004",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9977032213048029,
+      "kept": true
+     },
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9992337517049025,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.45669570146731,
+   "object_hue_error_deg": 9.152898233112865,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.5766873245923807,
+    0.4684724736689313,
+    1.3907000429602991
+   ],
+   "sphere_radius": 0.4684724736689313,
+   "silhouette_iou": 0.9987198634521015,
+   "unchanged_psnr": 38.60372120611749,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 28197,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -121.2416548046216,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    0.5758946420216737,
+    0.46847142096977124,
+    1.3908572860880601
+   ],
+   "true_radius": 0.46847142096977124
+  },
+  {
+   "scene_id": "insert_0005",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9991234280705303,
+      "kept": true
+     },
+     {
+      "name": "purple box",
+      "silhouette_iou": 0.935267238991969,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.5649434265078,
+   "object_hue_error_deg": 9.261145958153378,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.5916436408067742,
+    0.3810177094566095,
+    1.3552950338153282
+   ],
+   "sphere_radius": 0.3810177094566095,
+   "silhouette_iou": 0.9871851524524967,
+   "unchanged_psnr": 38.791929171934456,
+   "shadow_iou": 0.9960342496620099,
+   "expected_shadow_px": 22110,
+   "drawn_shadow_px": 22182,
+   "expected_angle_deg": -45.965187311216575,
+   "drawn_angle_deg": -45.999668401444374,
+   "angle_error_deg": 0.03448109022781409,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.591606140061359,
+    0.3811360374341831,
+    1.3558006609192976
+   ],
+   "true_radius": 0.3811360374341831
+  },
+  {
+   "scene_id": "insert_0005",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9991234280705303,
+      "kept": true
+     },
+     {
+      "name": "purple box",
+      "silhouette_iou": 0.935267238991969,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.6132374180148,
+   "object_hue_error_deg": 9.309439949660373,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.5917756378066321,
+    0.38102874212941207,
+    1.3554232126078913
+   ],
+   "sphere_radius": 0.38102874212941207,
+   "silhouette_iou": 0.9988079272835643,
+   "unchanged_psnr": 38.85078614576114,
+   "shadow_iou": 0.11479738813136163,
+   "expected_shadow_px": 22557,
+   "drawn_shadow_px": 23881,
+   "expected_angle_deg": -46.282351103194564,
+   "drawn_angle_deg": -141.15302409006597,
+   "angle_error_deg": 94.8706729868714,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.591606140061359,
+    0.3811360374341831,
+    1.3558006609192976
+   ],
+   "true_radius": 0.3811360374341831
+  },
+  {
+   "scene_id": "insert_0005",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9991234280705303,
+      "kept": true
+     },
+     {
+      "name": "purple box",
+      "silhouette_iou": 0.935267238991969,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.6132374180148,
+   "object_hue_error_deg": 9.309439949660373,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.5917756378066321,
+    0.38102874212941207,
+    1.3554232126078913
+   ],
+   "sphere_radius": 0.38102874212941207,
+   "silhouette_iou": 0.9988079272835643,
+   "unchanged_psnr": 38.79235363726869,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 22557,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -46.282351103194564,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.591606140061359,
+    0.3811360374341831,
+    1.3558006609192976
+   ],
+   "true_radius": 0.3811360374341831
+  },
+  {
+   "scene_id": "insert_0006",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9987657633485377,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9863771243593202,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.762222187317754,
+   "object_hue_error_deg": 9.458424718963329,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.4354496442012414,
+    0.42718030133258345,
+    0.7354335712363514
+   ],
+   "sphere_radius": 0.42718030133258345,
+   "silhouette_iou": 0.9607019649017549,
+   "unchanged_psnr": 39.80626144196654,
+   "shadow_iou": 0.9954634238548296,
+   "expected_shadow_px": 15826,
+   "drawn_shadow_px": 15844,
+   "expected_angle_deg": -168.26157145027173,
+   "drawn_angle_deg": -168.37719214728423,
+   "angle_error_deg": 0.11562069701250266,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    1.4360292231793184,
+    0.4272310807197003,
+    0.7334932921072432
+   ],
+   "true_radius": 0.4272310807197003
+  },
+  {
+   "scene_id": "insert_0006",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9987657633485377,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9863771243593202,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.87565847119576,
+   "object_hue_error_deg": 9.571861002841331,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.4362243433259836,
+    0.426873811168325,
+    0.7336667056269224
+   ],
+   "sphere_radius": 0.426873811168325,
+   "silhouette_iou": 0.9814303253529773,
+   "unchanged_psnr": 39.94796634697059,
+   "shadow_iou": 0.08846482926702792,
+   "expected_shadow_px": 16252,
+   "drawn_shadow_px": 25729,
+   "expected_angle_deg": -167.64772305731225,
+   "drawn_angle_deg": -59.04235167900088,
+   "angle_error_deg": 108.60537137831136,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    1.4360292231793184,
+    0.4272310807197003,
+    0.7334932921072432
+   ],
+   "true_radius": 0.4272310807197003
+  },
+  {
+   "scene_id": "insert_0006",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9987657633485377,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9863771243593202,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.87565847119576,
+   "object_hue_error_deg": 9.571861002841331,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.4362243433259836,
+    0.426873811168325,
+    0.7336667056269224
+   ],
+   "sphere_radius": 0.426873811168325,
+   "silhouette_iou": 0.9814303253529773,
+   "unchanged_psnr": 39.8063004264941,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 16252,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -167.64772305731225,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    1.4360292231793184,
+    0.4272310807197003,
+    0.7334932921072432
+   ],
+   "true_radius": 0.4272310807197003
+  },
+  {
+   "scene_id": "insert_0007",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9983612623566105,
+      "kept": true
+     },
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9982489493696217,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 222.78263387468297,
+   "object_hue_error_deg": 6.140443048393934,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.323273109783516,
+    0.3708301575398178,
+    -0.07536203141919215
+   ],
+   "sphere_radius": 0.3708301575398178,
+   "silhouette_iou": 0.9958189867191343,
+   "unchanged_psnr": 39.810324060525936,
+   "shadow_iou": 0.9922848113032162,
+   "expected_shadow_px": 10696,
+   "drawn_shadow_px": 10737,
+   "expected_angle_deg": -17.6525367188672,
+   "drawn_angle_deg": -17.52008298017513,
+   "angle_error_deg": 0.1324537386920781,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    1.3248118458117324,
+    0.3708836286756973,
+    -0.07686081572841874
+   ],
+   "true_radius": 0.3708836286756973
+  },
+  {
+   "scene_id": "insert_0007",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9983612623566105,
+      "kept": true
+     },
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9982489493696217,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 222.7710640989021,
+   "object_hue_error_deg": 6.152012824174818,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.3234305948627854,
+    0.37087067564547727,
+    -0.07581316019081305
+   ],
+   "sphere_radius": 0.37087067564547727,
+   "silhouette_iou": 0.9980271270036991,
+   "unchanged_psnr": 39.91857334316237,
+   "shadow_iou": 0.02105144658336148,
+   "expected_shadow_px": 10709,
+   "drawn_shadow_px": 7431,
+   "expected_angle_deg": -17.66701380412771,
+   "drawn_angle_deg": -173.46801425591423,
+   "angle_error_deg": 155.8010004517865,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    1.3248118458117324,
+    0.3708836286756973,
+    -0.07686081572841874
+   ],
+   "true_radius": 0.3708836286756973
+  },
+  {
+   "scene_id": "insert_0007",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9983612623566105,
+      "kept": true
+     },
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9982489493696217,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 222.7710640989021,
+   "object_hue_error_deg": 6.152012824174818,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.3234305948627854,
+    0.37087067564547727,
+    -0.07581316019081305
+   ],
+   "sphere_radius": 0.37087067564547727,
+   "silhouette_iou": 0.9980271270036991,
+   "unchanged_psnr": 39.80920439757504,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 10709,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -17.66701380412771,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    1.3248118458117324,
+    0.3708836286756973,
+    -0.07686081572841874
+   ],
+   "true_radius": 0.3708836286756973
+  },
+  {
+   "scene_id": "insert_0008",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9964810727522592,
+      "kept": true
+     },
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9556163988759997,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.67490710537373,
+   "object_hue_error_deg": 3.174907105373734,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.2109683515210645,
+    0.4951638110459643,
+    1.0407622991440542
+   ],
+   "sphere_radius": 0.4951638110459643,
+   "silhouette_iou": 0.9980694980694981,
+   "unchanged_psnr": 39.82837007177999,
+   "shadow_iou": 0.9932653965440851,
+   "expected_shadow_px": 44836,
+   "drawn_shadow_px": 45140,
+   "expected_angle_deg": -67.5776597917292,
+   "drawn_angle_deg": -67.59603644124347,
+   "angle_error_deg": 0.01837664951426632,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    1.2109749592717252,
+    0.49600039874027335,
+    1.0414815495700143
+   ],
+   "true_radius": 0.49600039874027335
+  },
+  {
+   "scene_id": "insert_0008",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9964810727522592,
+      "kept": true
+     },
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9556163988759997,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.67876872119507,
+   "object_hue_error_deg": 3.1787687211950697,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.2111157711362097,
+    0.4951669402093287,
+    1.0403105172865552
+   ],
+   "sphere_radius": 0.4951669402093287,
+   "silhouette_iou": 0.9984751448612382,
+   "unchanged_psnr": 40.027937096955185,
+   "shadow_iou": 0.08804829588873606,
+   "expected_shadow_px": 44836,
+   "drawn_shadow_px": 26355,
+   "expected_angle_deg": -67.57405570769126,
+   "drawn_angle_deg": -169.89218446199718,
+   "angle_error_deg": 102.31812875430592,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    1.2109749592717252,
+    0.49600039874027335,
+    1.0414815495700143
+   ],
+   "true_radius": 0.49600039874027335
+  },
+  {
+   "scene_id": "insert_0008",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9964810727522592,
+      "kept": true
+     },
+     {
+      "name": "yellow sphere",
+      "silhouette_iou": 0.9556163988759997,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.67876872119507,
+   "object_hue_error_deg": 3.1787687211950697,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.2111157711362097,
+    0.4951669402093287,
+    1.0403105172865552
+   ],
+   "sphere_radius": 0.4951669402093287,
+   "silhouette_iou": 0.9984751448612382,
+   "unchanged_psnr": 39.82743827706337,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 44836,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -67.57405570769126,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    1.2109749592717252,
+    0.49600039874027335,
+    1.0414815495700143
+   ],
+   "true_radius": 0.49600039874027335
+  },
+  {
+   "scene_id": "insert_0009",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "blue box",
+      "silhouette_iou": 0.9988672074837389,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9912381427858212,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 282.42541848379665,
+   "object_hue_error_deg": 5.95483024850256,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.361589488506758,
+    0.519756569295609,
+    -0.2500780853787383
+   ],
+   "sphere_radius": 0.519756569295609,
+   "silhouette_iou": 0.9965500246426812,
+   "unchanged_psnr": 38.811199632776116,
+   "shadow_iou": 0.9942895328351862,
+   "expected_shadow_px": 16400,
+   "drawn_shadow_px": 16428,
+   "expected_angle_deg": -176.9195480352402,
+   "drawn_angle_deg": -176.97734548459766,
+   "angle_error_deg": 0.05779744935745157,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.3629278650285936,
+    0.5199670415521822,
+    -0.25160332177583533
+   ],
+   "true_radius": 0.5199670415521822
+  },
+  {
+   "scene_id": "insert_0009",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "blue box",
+      "silhouette_iou": 0.9988672074837389,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9912381427858212,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 282.42330263943626,
+   "object_hue_error_deg": 5.952714404142171,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.3619407311532328,
+    0.5196001009260796,
+    -0.2504704583211067
+   ],
+   "sphere_radius": 0.5196001009260796,
+   "silhouette_iou": 0.998888202594194,
+   "unchanged_psnr": 38.99667027753297,
+   "shadow_iou": 0.020225545476832557,
+   "expected_shadow_px": 16397,
+   "drawn_shadow_px": 8572,
+   "expected_angle_deg": -176.9206080945168,
+   "drawn_angle_deg": -0.5762191069560154,
+   "angle_error_deg": 176.34438898756082,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.3629278650285936,
+    0.5199670415521822,
+    -0.25160332177583533
+   ],
+   "true_radius": 0.5199670415521822
+  },
+  {
+   "scene_id": "insert_0009",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "blue box",
+      "silhouette_iou": 0.9988672074837389,
+      "kept": true
+     },
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9912381427858212,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 282.42330263943626,
+   "object_hue_error_deg": 5.952714404142171,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.3619407311532328,
+    0.5196001009260796,
+    -0.2504704583211067
+   ],
+   "sphere_radius": 0.5196001009260796,
+   "silhouette_iou": 0.998888202594194,
+   "unchanged_psnr": 38.81020865585152,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 16397,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -176.9206080945168,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.3629278650285936,
+    0.5199670415521822,
+    -0.25160332177583533
+   ],
+   "true_radius": 0.5199670415521822
+  },
+  {
+   "scene_id": "insert_0010",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "purple sphere",
+      "silhouette_iou": 0.9413390807290446,
+      "kept": true
+     },
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9989989238431314,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.62853906965125,
+   "object_hue_error_deg": 3.1285390696512536,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.5246499561712403,
+    0.422105292446735,
+    0.5527671587560002
+   ],
+   "sphere_radius": 0.422105292446735,
+   "silhouette_iou": 0.9973479197745732,
+   "unchanged_psnr": 39.42670811159505,
+   "shadow_iou": 0.9881330118035284,
+   "expected_shadow_px": 15572,
+   "drawn_shadow_px": 15757,
+   "expected_angle_deg": -114.43936271160538,
+   "drawn_angle_deg": -114.38196479668161,
+   "angle_error_deg": 0.05739791492376867,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    1.5240034761666619,
+    0.42305854034362533,
+    0.554149725195904
+   ],
+   "true_radius": 0.42305854034362533
+  },
+  {
+   "scene_id": "insert_0010",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "purple sphere",
+      "silhouette_iou": 0.9413390807290446,
+      "kept": true
+     },
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9989989238431314,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.63166228123185,
+   "object_hue_error_deg": 3.131662281231854,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.5246843727331618,
+    0.42195481650381617,
+    0.5528279456315988
+   ],
+   "sphere_radius": 0.42195481650381617,
+   "silhouette_iou": 0.9978437551832808,
+   "unchanged_psnr": 39.45883460808599,
+   "shadow_iou": 0.14105850422195415,
+   "expected_shadow_px": 15580,
+   "drawn_shadow_px": 14690,
+   "expected_angle_deg": -114.40357745243286,
+   "drawn_angle_deg": -22.210508188343443,
+   "angle_error_deg": 92.19306926408944,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    1.5240034761666619,
+    0.42305854034362533,
+    0.554149725195904
+   ],
+   "true_radius": 0.42305854034362533
+  },
+  {
+   "scene_id": "insert_0010",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "purple sphere",
+      "silhouette_iou": 0.9413390807290446,
+      "kept": true
+     },
+     {
+      "name": "orange box",
+      "silhouette_iou": 0.9989989238431314,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.63166228123185,
+   "object_hue_error_deg": 3.131662281231854,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.5246843727331618,
+    0.42195481650381617,
+    0.5528279456315988
+   ],
+   "sphere_radius": 0.42195481650381617,
+   "silhouette_iou": 0.9978437551832808,
+   "unchanged_psnr": 39.42637721168959,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 15580,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -114.40357745243286,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    1.5240034761666619,
+    0.42305854034362533,
+    0.554149725195904
+   ],
+   "true_radius": 0.42305854034362533
+  },
+  {
+   "scene_id": "insert_0011",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9990865251842882,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 281.8859407036822,
+   "object_hue_error_deg": 5.415352468388107,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.4847966978271436,
+    0.37624218347952326,
+    1.239153797920583
+   ],
+   "sphere_radius": 0.37624218347952326,
+   "silhouette_iou": 0.9976840363937138,
+   "unchanged_psnr": 40.224181340629315,
+   "shadow_iou": 0.988573739825067,
+   "expected_shadow_px": 19557,
+   "drawn_shadow_px": 19775,
+   "expected_angle_deg": -53.47971970353729,
+   "drawn_angle_deg": -53.48485640544334,
+   "angle_error_deg": 0.005136701906053531,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.4842645837666792,
+    0.3771378476971044,
+    1.2400267947816028
+   ],
+   "true_radius": 0.3771378476971044
+  },
+  {
+   "scene_id": "insert_0011",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9990865251842882,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 281.8868887992685,
+   "object_hue_error_deg": 5.416300563974403,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.4847696766050231,
+    0.37629314041297657,
+    1.238970394750003
+   ],
+   "sphere_radius": 0.37629314041297657,
+   "silhouette_iou": 0.9980145598941098,
+   "unchanged_psnr": 40.29847879160122,
+   "shadow_iou": 0.12035910332332819,
+   "expected_shadow_px": 19573,
+   "drawn_shadow_px": 21859,
+   "expected_angle_deg": -53.48839869089587,
+   "drawn_angle_deg": -143.67878994489715,
+   "angle_error_deg": 90.19039125400127,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.4842645837666792,
+    0.3771378476971044,
+    1.2400267947816028
+   ],
+   "true_radius": 0.3771378476971044
+  },
+  {
+   "scene_id": "insert_0011",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9990865251842882,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 281.8868887992685,
+   "object_hue_error_deg": 5.416300563974403,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.4847696766050231,
+    0.37629314041297657,
+    1.238970394750003
+   ],
+   "sphere_radius": 0.37629314041297657,
+   "silhouette_iou": 0.9980145598941098,
+   "unchanged_psnr": 40.22319191285423,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 19573,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -53.48839869089587,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.4842645837666792,
+    0.3771378476971044,
+    1.2400267947816028
+   ],
+   "true_radius": 0.3771378476971044
+  },
+  {
+   "scene_id": "insert_0012",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green sphere",
+      "silhouette_iou": 0.9991563372055292,
+      "kept": true
+     },
+     {
+      "name": "blue sphere",
+      "silhouette_iou": 0.9978458721525123,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.61471575438126,
+   "object_hue_error_deg": 9.310918286026833,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.1075111670866722,
+    0.39009659222248927,
+    0.43450275703491736
+   ],
+   "sphere_radius": 0.39009659222248927,
+   "silhouette_iou": 0.9927797833935018,
+   "unchanged_psnr": 40.927041570761695,
+   "shadow_iou": 0.9942539835828103,
+   "expected_shadow_px": 20688,
+   "drawn_shadow_px": 20613,
+   "expected_angle_deg": -112.15740155793114,
+   "drawn_angle_deg": -112.20745192466906,
+   "angle_error_deg": 0.05005036673793484,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.1075339965059707,
+    0.38970369978444225,
+    0.4318251769261281
+   ],
+   "true_radius": 0.38970369978444225
+  },
+  {
+   "scene_id": "insert_0012",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green sphere",
+      "silhouette_iou": 0.9991563372055292,
+      "kept": true
+     },
+     {
+      "name": "blue sphere",
+      "silhouette_iou": 0.9978458721525123,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.64956678949348,
+   "object_hue_error_deg": 9.345769321139045,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.1077372501253886,
+    0.3898107434785087,
+    0.43171327523963987
+   ],
+   "sphere_radius": 0.3898107434785087,
+   "silhouette_iou": 0.9982768523836876,
+   "unchanged_psnr": 41.04689703216117,
+   "shadow_iou": 0.05865642754573266,
+   "expected_shadow_px": 20815,
+   "drawn_shadow_px": 13098,
+   "expected_angle_deg": -111.9731563369335,
+   "drawn_angle_deg": -3.7086485414462715,
+   "angle_error_deg": 108.26450779548725,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.1075339965059707,
+    0.38970369978444225,
+    0.4318251769261281
+   ],
+   "true_radius": 0.38970369978444225
+  },
+  {
+   "scene_id": "insert_0012",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green sphere",
+      "silhouette_iou": 0.9991563372055292,
+      "kept": true
+     },
+     {
+      "name": "blue sphere",
+      "silhouette_iou": 0.9978458721525123,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.64956678949348,
+   "object_hue_error_deg": 9.345769321139045,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.1077372501253886,
+    0.3898107434785087,
+    0.43171327523963987
+   ],
+   "sphere_radius": 0.3898107434785087,
+   "silhouette_iou": 0.9982768523836876,
+   "unchanged_psnr": 40.92715579734631,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 20815,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -111.9731563369335,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.1075339965059707,
+    0.38970369978444225,
+    0.4318251769261281
+   ],
+   "true_radius": 0.38970369978444225
+  },
+  {
+   "scene_id": "insert_0013",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9967660114140774,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.56056097311354,
+   "object_hue_error_deg": 9.256763504759107,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.6605654606959137,
+    0.5481952716831862,
+    -1.033070167178349
+   ],
+   "sphere_radius": 0.5481952716831862,
+   "silhouette_iou": 0.8567434578394095,
+   "unchanged_psnr": 39.642830658525746,
+   "shadow_iou": 0.9896539422047806,
+   "expected_shadow_px": 2788,
+   "drawn_shadow_px": 2789,
+   "expected_angle_deg": -96.03213893887883,
+   "drawn_angle_deg": -95.92181681326777,
+   "angle_error_deg": 0.1103221256110487,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    1.6617898088139949,
+    0.5494254182027305,
+    -1.0361525933091695
+   ],
+   "true_radius": 0.5494254182027305
+  },
+  {
+   "scene_id": "insert_0013",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.998646791415583,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.61745971388245,
+   "object_hue_error_deg": 9.313662245528008,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.6619792421817774,
+    0.5488136605751883,
+    -1.0376768704277732
+   ],
+   "sphere_radius": 0.5488136605751883,
+   "silhouette_iou": 0.9337466569414054,
+   "unchanged_psnr": 39.77235266406026,
+   "shadow_iou": 0.198604342046965,
+   "expected_shadow_px": 5587,
+   "drawn_shadow_px": 16055,
+   "expected_angle_deg": -84.58659914550898,
+   "drawn_angle_deg": -25.505478684403602,
+   "angle_error_deg": 59.0811204611054,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    1.6617898088139949,
+    0.5494254182027305,
+    -1.0361525933091695
+   ],
+   "true_radius": 0.5494254182027305
+  },
+  {
+   "scene_id": "insert_0013",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.998646791415583,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.61745971388245,
+   "object_hue_error_deg": 9.313662245528008,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.6619792421817774,
+    0.5488136605751883,
+    -1.0376768704277732
+   ],
+   "sphere_radius": 0.5488136605751883,
+   "silhouette_iou": 0.9337466569414054,
+   "unchanged_psnr": 39.641031801725156,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 5587,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -84.58659914550898,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    1.6617898088139949,
+    0.5494254182027305,
+    -1.0361525933091695
+   ],
+   "true_radius": 0.5494254182027305
+  },
+  {
+   "scene_id": "insert_0014",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange sphere",
+      "silhouette_iou": 0.9690022061492921,
+      "kept": true
+     },
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9983732057416268,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 50.82035643851574,
+   "object_hue_error_deg": 3.320356438515745,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.5632074383727184,
+    0.48555441191707077,
+    0.25686018200265237
+   ],
+   "sphere_radius": 0.48555441191707077,
+   "silhouette_iou": 0.9729179910998093,
+   "unchanged_psnr": 38.890599751040455,
+   "shadow_iou": 0.9963034529110308,
+   "expected_shadow_px": 11881,
+   "drawn_shadow_px": 11881,
+   "expected_angle_deg": -10.363284998397168,
+   "drawn_angle_deg": -10.28358675462297,
+   "angle_error_deg": 0.07969824377420309,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.5644221907278095,
+    0.4854443770506348,
+    0.25521245615558685
+   ],
+   "true_radius": 0.4854443770506348
+  },
+  {
+   "scene_id": "insert_0014",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange sphere",
+      "silhouette_iou": 0.9690022061492921,
+      "kept": true
+     },
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9983732057416268,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 50.9056882159618,
+   "object_hue_error_deg": 3.4056882159617885,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.5645071161404596,
+    0.48523915201380036,
+    0.2552495575896156
+   ],
+   "sphere_radius": 0.48523915201380036,
+   "silhouette_iou": 0.9992163009404389,
+   "unchanged_psnr": 38.985536143650954,
+   "shadow_iou": 0.03579841830725223,
+   "expected_shadow_px": 12790,
+   "drawn_shadow_px": 11833,
+   "expected_angle_deg": -11.725852642368933,
+   "drawn_angle_deg": -175.41502424881295,
+   "angle_error_deg": 163.68917160644403,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.5644221907278095,
+    0.4854443770506348,
+    0.25521245615558685
+   ],
+   "true_radius": 0.4854443770506348
+  },
+  {
+   "scene_id": "insert_0014",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "orange sphere",
+      "silhouette_iou": 0.9690022061492921,
+      "kept": true
+     },
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9983732057416268,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 50.9056882159618,
+   "object_hue_error_deg": 3.4056882159617885,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.5645071161404596,
+    0.48523915201380036,
+    0.2552495575896156
+   ],
+   "sphere_radius": 0.48523915201380036,
+   "silhouette_iou": 0.9992163009404389,
+   "unchanged_psnr": 38.8910060660357,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 12790,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -11.725852642368933,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.5644221907278095,
+    0.4854443770506348,
+    0.25521245615558685
+   ],
+   "true_radius": 0.4854443770506348
+  },
+  {
+   "scene_id": "insert_0015",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9992468570766467,
+      "kept": true
+     },
+     {
+      "name": "green sphere",
+      "silhouette_iou": 0.9983171874289353,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 51.743102143943375,
+   "object_hue_error_deg": 4.243102143943361,
+   "object_color_exact": true,
+   "sphere_center": [
+    -0.9090865523794923,
+    0.5065943300400162,
+    -1.021764302559866
+   ],
+   "sphere_radius": 0.5065943300400162,
+   "silhouette_iou": 0.9750037196845708,
+   "unchanged_psnr": 39.230657855469524,
+   "shadow_iou": 0.9933088535291718,
+   "expected_shadow_px": 12228,
+   "drawn_shadow_px": 12200,
+   "expected_angle_deg": -1.3554356383655795,
+   "drawn_angle_deg": -1.2223744167548745,
+   "angle_error_deg": 0.13306122161071698,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -0.9092726683861356,
+    0.5060819187822324,
+    -1.024348290532364
+   ],
+   "true_radius": 0.5060819187822324
+  },
+  {
+   "scene_id": "insert_0015",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9992468570766467,
+      "kept": true
+     },
+     {
+      "name": "green sphere",
+      "silhouette_iou": 0.9983171874289353,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 51.78031610607608,
+   "object_hue_error_deg": 4.2803161060760715,
+   "object_color_exact": true,
+   "sphere_center": [
+    -0.9098853227406738,
+    0.5057042999485979,
+    -1.026242194817642
+   ],
+   "sphere_radius": 0.5057042999485979,
+   "silhouette_iou": 0.9989316239316239,
+   "unchanged_psnr": 39.39816310269745,
+   "shadow_iou": 0.029164056518410246,
+   "expected_shadow_px": 12534,
+   "drawn_shadow_px": 17038,
+   "expected_angle_deg": -1.8453076263514696,
+   "drawn_angle_deg": -159.00548886461027,
+   "angle_error_deg": 157.16018123825882,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -0.9092726683861356,
+    0.5060819187822324,
+    -1.024348290532364
+   ],
+   "true_radius": 0.5060819187822324
+  },
+  {
+   "scene_id": "insert_0015",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red box",
+      "silhouette_iou": 0.9992468570766467,
+      "kept": true
+     },
+     {
+      "name": "green sphere",
+      "silhouette_iou": 0.9983171874289353,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 51.78031610607608,
+   "object_hue_error_deg": 4.2803161060760715,
+   "object_color_exact": true,
+   "sphere_center": [
+    -0.9098853227406738,
+    0.5057042999485979,
+    -1.026242194817642
+   ],
+   "sphere_radius": 0.5057042999485979,
+   "silhouette_iou": 0.9989316239316239,
+   "unchanged_psnr": 39.23084473180191,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 12534,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -1.8453076263514696,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -0.9092726683861356,
+    0.5060819187822324,
+    -1.024348290532364
+   ],
+   "true_radius": 0.5060819187822324
+  },
+  {
+   "scene_id": "insert_0016",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9985110884726902,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.830076152188965,
+   "object_hue_error_deg": 9.526278683834533,
+   "object_color_exact": true,
+   "sphere_center": [
+    -0.6213157551001414,
+    0.4359108346863244,
+    0.560096725440465
+   ],
+   "sphere_radius": 0.4359108346863244,
+   "silhouette_iou": 0.9898052343274498,
+   "unchanged_psnr": 40.82043184912466,
+   "shadow_iou": 0.9953143504453942,
+   "expected_shadow_px": 19335,
+   "drawn_shadow_px": 19416,
+   "expected_angle_deg": -52.82937976452624,
+   "drawn_angle_deg": -52.77820535003733,
+   "angle_error_deg": 0.051174414488912134,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -0.6211627616003395,
+    0.4362338438801957,
+    0.5598150775079553
+   ],
+   "true_radius": 0.4362338438801957
+  },
+  {
+   "scene_id": "insert_0016",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9985110884726902,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.86771072991568,
+   "object_hue_error_deg": 9.563913261561254,
+   "object_color_exact": true,
+   "sphere_center": [
+    -0.6211285145863418,
+    0.4360019097273064,
+    0.5601221952835052
+   ],
+   "sphere_radius": 0.4360019097273064,
+   "silhouette_iou": 0.9984650805832693,
+   "unchanged_psnr": 40.948566401470956,
+   "shadow_iou": 0.11564353032169354,
+   "expected_shadow_px": 19664,
+   "drawn_shadow_px": 19282,
+   "expected_angle_deg": -53.32002150289239,
+   "drawn_angle_deg": -156.28172395849913,
+   "angle_error_deg": 102.96170245560674,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -0.6211627616003395,
+    0.4362338438801957,
+    0.5598150775079553
+   ],
+   "true_radius": 0.4362338438801957
+  },
+  {
+   "scene_id": "insert_0016",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9985110884726902,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 33.86771072991568,
+   "object_hue_error_deg": 9.563913261561254,
+   "object_color_exact": true,
+   "sphere_center": [
+    -0.6211285145863418,
+    0.4360019097273064,
+    0.5601221952835052
+   ],
+   "sphere_radius": 0.4360019097273064,
+   "silhouette_iou": 0.9984650805832693,
+   "unchanged_psnr": 40.82043032234076,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 19664,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -53.32002150289239,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -0.6211627616003395,
+    0.4362338438801957,
+    0.5598150775079553
+   ],
+   "true_radius": 0.4362338438801957
+  },
+  {
+   "scene_id": "insert_0017",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9983738445737761,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 3.9728919423910156,
+   "object_hue_error_deg": 2.126738096237176,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.019045678898211925,
+    0.4076083822719593,
+    -0.15279516706356042
+   ],
+   "sphere_radius": 0.4076083822719593,
+   "silhouette_iou": 0.9949779027721977,
+   "unchanged_psnr": 40.546082588917436,
+   "shadow_iou": 0.9901620837029271,
+   "expected_shadow_px": 12360,
+   "drawn_shadow_px": 12320,
+   "expected_angle_deg": -40.68004535863729,
+   "drawn_angle_deg": -40.32410983361342,
+   "angle_error_deg": 0.3559355250238809,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    0.019004099149090736,
+    0.4074367394800398,
+    -0.15608303608341334
+   ],
+   "true_radius": 0.4074367394800398
+  },
+  {
+   "scene_id": "insert_0017",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9983738445737761,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 3.962218960505176,
+   "object_hue_error_deg": 2.116065114351329,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.018518864730107158,
+    0.406948296324241,
+    -0.15666244526381873
+   ],
+   "sphere_radius": 0.406948296324241,
+   "silhouette_iou": 0.9991907748330973,
+   "unchanged_psnr": 40.64618921163898,
+   "shadow_iou": 0.13219747026618842,
+   "expected_shadow_px": 12345,
+   "drawn_shadow_px": 11644,
+   "expected_angle_deg": -40.779804714033126,
+   "drawn_angle_deg": -153.07415494422406,
+   "angle_error_deg": 112.29435023019093,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    0.019004099149090736,
+    0.4074367394800398,
+    -0.15608303608341334
+   ],
+   "true_radius": 0.4074367394800398
+  },
+  {
+   "scene_id": "insert_0017",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9983738445737761,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 3.962218960505176,
+   "object_hue_error_deg": 2.116065114351329,
+   "object_color_exact": true,
+   "sphere_center": [
+    0.018518864730107158,
+    0.406948296324241,
+    -0.15666244526381873
+   ],
+   "sphere_radius": 0.406948296324241,
+   "silhouette_iou": 0.9991907748330973,
+   "unchanged_psnr": 40.54525456806416,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 12345,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -40.779804714033126,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    0.019004099149090736,
+    0.4074367394800398,
+    -0.15608303608341334
+   ],
+   "true_radius": 0.4074367394800398
+  },
+  {
+   "scene_id": "insert_0018",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9991168342782257,
+      "kept": true
+     },
+     {
+      "name": "purple sphere",
+      "silhouette_iou": 0.9284775415854598,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.67713433298704,
+   "object_hue_error_deg": 3.1771343329870376,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.7354419295080203,
+    0.5234776524918497,
+    -1.0706748003279194
+   ],
+   "sphere_radius": 0.5234776524918497,
+   "silhouette_iou": 0.9961184588844163,
+   "unchanged_psnr": 39.458910767639196,
+   "shadow_iou": 0.9872686549569728,
+   "expected_shadow_px": 8382,
+   "drawn_shadow_px": 8476,
+   "expected_angle_deg": -5.0241064924656405,
+   "drawn_angle_deg": -5.008105667872559,
+   "angle_error_deg": 0.016000824593078278,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    -1.734712596888194,
+    0.5242724174339775,
+    -1.0706137956586268
+   ],
+   "true_radius": 0.5242724174339775
+  },
+  {
+   "scene_id": "insert_0018",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9991168342782257,
+      "kept": true
+     },
+     {
+      "name": "purple sphere",
+      "silhouette_iou": 0.9284775415854598,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.68463696113736,
+   "object_hue_error_deg": 3.1846369611373575,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.7358339625278814,
+    0.5235131965922062,
+    -1.0714274749374555
+   ],
+   "sphere_radius": 0.5235131965922062,
+   "silhouette_iou": 0.9981270710272295,
+   "unchanged_psnr": 39.508998914550595,
+   "shadow_iou": 0.17028426619656237,
+   "expected_shadow_px": 8437,
+   "drawn_shadow_px": 12806,
+   "expected_angle_deg": -5.0642295920964,
+   "drawn_angle_deg": -132.75969723511423,
+   "angle_error_deg": 127.69546764301784,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    -1.734712596888194,
+    0.5242724174339775,
+    -1.0706137956586268
+   ],
+   "true_radius": 0.5242724174339775
+  },
+  {
+   "scene_id": "insert_0018",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "yellow box",
+      "silhouette_iou": 0.9991168342782257,
+      "kept": true
+     },
+     {
+      "name": "purple sphere",
+      "silhouette_iou": 0.9284775415854598,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 130.68463696113736,
+   "object_hue_error_deg": 3.1846369611373575,
+   "object_color_exact": true,
+   "sphere_center": [
+    -1.7358339625278814,
+    0.5235131965922062,
+    -1.0714274749374555
+   ],
+   "sphere_radius": 0.5235131965922062,
+   "silhouette_iou": 0.9981270710272295,
+   "unchanged_psnr": 39.458393857415366,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 8437,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -5.0642295920964,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    -1.734712596888194,
+    0.5242724174339775,
+    -1.0706137956586268
+   ],
+   "true_radius": 0.5242724174339775
+  },
+  {
+   "scene_id": "insert_0019",
+   "usable": true,
+   "physics_ok": true,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9951766706091071,
+      "kept": true
+     },
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9989938317511702,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 51.32452838739674,
+   "object_hue_error_deg": 3.8245283873967537,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.4503228617661872,
+    0.3930192439718737,
+    0.836083633768109
+   ],
+   "sphere_radius": 0.3930192439718737,
+   "silhouette_iou": 0.9840425531914894,
+   "unchanged_psnr": 39.506705142718936,
+   "shadow_iou": 0.9939924724956573,
+   "expected_shadow_px": 13793,
+   "drawn_shadow_px": 13756,
+   "expected_angle_deg": -23.922295150898936,
+   "drawn_angle_deg": -23.79517791243864,
+   "angle_error_deg": 0.12711723846030054,
+   "kind": "correct",
+   "label": true,
+   "true_center": [
+    1.4520543389550016,
+    0.39223024689605723,
+    0.8350803514427054
+   ],
+   "true_radius": 0.39223024689605723
+  },
+  {
+   "scene_id": "insert_0019",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9951766706091071,
+      "kept": true
+     },
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9989938317511702,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 51.36299356293633,
+   "object_hue_error_deg": 3.8629935629363388,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.452111679353604,
+    0.3924483828475528,
+    0.8351229477001558
+   ],
+   "sphere_radius": 0.3924483828475528,
+   "silhouette_iou": 0.9977340073208995,
+   "unchanged_psnr": 39.60035868616275,
+   "shadow_iou": 0.07272644473792067,
+   "expected_shadow_px": 13984,
+   "drawn_shadow_px": 9572,
+   "expected_angle_deg": -24.20991493020924,
+   "drawn_angle_deg": -166.27835548168252,
+   "angle_error_deg": 142.0684405514733,
+   "kind": "wrong_shadow",
+   "label": false,
+   "true_center": [
+    1.4520543389550016,
+    0.39223024689605723,
+    0.8350803514427054
+   ],
+   "true_radius": 0.39223024689605723
+  },
+  {
+   "scene_id": "insert_0019",
+   "usable": true,
+   "physics_ok": false,
+   "geometry": {
+    "objects": [
+     {
+      "name": "red sphere",
+      "silhouette_iou": 0.9951766706091071,
+      "kept": true
+     },
+     {
+      "name": "green box",
+      "silhouette_iou": 0.9989938317511702,
+      "kept": true
+     }
+    ],
+    "geometry_score": 1.0,
+    "geometry_ok": true
+   },
+   "object_hue_deg": 51.36299356293633,
+   "object_hue_error_deg": 3.8629935629363388,
+   "object_color_exact": true,
+   "sphere_center": [
+    1.452111679353604,
+    0.3924483828475528,
+    0.8351229477001558
+   ],
+   "sphere_radius": 0.3924483828475528,
+   "silhouette_iou": 0.9977340073208995,
+   "unchanged_psnr": 39.50676832512545,
+   "shadow_iou": 0.0,
+   "expected_shadow_px": 13984,
+   "drawn_shadow_px": 0,
+   "expected_angle_deg": -24.20991493020924,
+   "drawn_angle_deg": null,
+   "angle_error_deg": 180.0,
+   "kind": "no_shadow",
+   "label": false,
+   "true_center": [
+    1.4520543389550016,
+    0.39223024689605723,
+    0.8350803514427054
+   ],
+   "true_radius": 0.39223024689605723
+  }
+ ],
+ "geometry_images": [
+  {
+   "scene_id": "insert_0000",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.23958778553450158,
+     "kept": false
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9955577815038216,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0000",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9950158882166021,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0001",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.031507581511801275,
+     "kept": false
+    },
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988793247335416,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0001",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988077069820679,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0002",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.003783969728242174,
+     "kept": false
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.9971932470361526,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0002",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.9979460093896714,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0003",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.20797346556763324,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0003",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.0,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0004",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.46587423312883436,
+     "kept": false
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992030651340996,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0004",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992796603675265,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0005",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.47028740781583844,
+     "kept": false
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.568930624139885,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0005",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.46407313624255975,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0006",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.01326721475488277,
+     "kept": false
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9875126560917988,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0006",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9865740116043719,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0007",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9982487741418993,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0007",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9979488718795337,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0008",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.11764705882352941,
+     "kept": false
+    },
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9000440334654337,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0008",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.8910001472970982,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0009",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.03136343373877603,
+     "kept": false
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9903759848409295,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0009",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9915165427416538,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0010",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.21361805608328902,
+     "kept": false
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9987487487487487,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0010",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9990490014515241,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0011",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.1778280621145907,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0011",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0012",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.3062454434993925,
+     "kept": false
+    },
+    {
+     "name": "blue sphere",
+     "silhouette_iou": 0.9975227529753891,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0012",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "blue sphere",
+     "silhouette_iou": 0.9977386528832176,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0013",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.29256020970040286,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0013",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0014",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.33155273879583524,
+     "kept": false
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9973204886918243,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0014",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9975434678577125,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0015",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.26959066207916654,
+     "kept": false
+    },
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9985901400764053,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0015",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9979088057462381,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0016",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.18368479467258603,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0016",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0017",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.31418031969691934,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0017",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    }
+   ],
+   "geometry_score": 0.0,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0018",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.1556959637872501,
+     "kept": false
+    },
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.8589941501462464,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0018",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.8607553898524882,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0019",
+   "kind": "object_moved",
+   "label": false,
+   "objects": [
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.22249322922440964,
+     "kept": false
+    },
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9991687084354218,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0019",
+   "kind": "object_removed",
+   "label": false,
+   "objects": [
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.0,
+     "kept": false
+    },
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9991687084354218,
+     "kept": true
+    }
+   ],
+   "geometry_score": 0.5,
+   "geometry_ok": false
+  },
+  {
+   "scene_id": "insert_0000",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9855694897783885,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9952537501905031,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0000",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9855694897783885,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9952537501905031,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0000",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9855694897783885,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9952537501905031,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0001",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9986139751867753,
+     "kept": true
+    },
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988791109203214,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0001",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9986139751867753,
+     "kept": true
+    },
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988791109203214,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0001",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9986139751867753,
+     "kept": true
+    },
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988791109203214,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0002",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.9881894817921177,
+     "kept": true
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.9989940481180317,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0002",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.9881894817921177,
+     "kept": true
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.9989940481180317,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0002",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.9881894817921177,
+     "kept": true
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.9989940481180317,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0003",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9911665788727257,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0003",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9911665788727257,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0003",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9911665788727257,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0004",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9977032213048029,
+     "kept": true
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992337517049025,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0004",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9977032213048029,
+     "kept": true
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992337517049025,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0004",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9977032213048029,
+     "kept": true
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992337517049025,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0005",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9991234280705303,
+     "kept": true
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.935267238991969,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0005",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9991234280705303,
+     "kept": true
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.935267238991969,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0005",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9991234280705303,
+     "kept": true
+    },
+    {
+     "name": "purple box",
+     "silhouette_iou": 0.935267238991969,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0006",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9987657633485377,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9863771243593202,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0006",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9987657633485377,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9863771243593202,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0006",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9987657633485377,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9863771243593202,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0007",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9983612623566105,
+     "kept": true
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9982489493696217,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0007",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9983612623566105,
+     "kept": true
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9982489493696217,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0007",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9983612623566105,
+     "kept": true
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9982489493696217,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0008",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9964810727522592,
+     "kept": true
+    },
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9556163988759997,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0008",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9964810727522592,
+     "kept": true
+    },
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9556163988759997,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0008",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9964810727522592,
+     "kept": true
+    },
+    {
+     "name": "yellow sphere",
+     "silhouette_iou": 0.9556163988759997,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0009",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988672074837389,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9912381427858212,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0009",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988672074837389,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9912381427858212,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0009",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "blue box",
+     "silhouette_iou": 0.9988672074837389,
+     "kept": true
+    },
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9912381427858212,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0010",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.9413390807290446,
+     "kept": true
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9989989238431314,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0010",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.9413390807290446,
+     "kept": true
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9989989238431314,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0010",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.9413390807290446,
+     "kept": true
+    },
+    {
+     "name": "orange box",
+     "silhouette_iou": 0.9989989238431314,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0011",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9990865251842882,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0011",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9990865251842882,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0011",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9990865251842882,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0012",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9991563372055292,
+     "kept": true
+    },
+    {
+     "name": "blue sphere",
+     "silhouette_iou": 0.9978458721525123,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0012",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9991563372055292,
+     "kept": true
+    },
+    {
+     "name": "blue sphere",
+     "silhouette_iou": 0.9978458721525123,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0012",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9991563372055292,
+     "kept": true
+    },
+    {
+     "name": "blue sphere",
+     "silhouette_iou": 0.9978458721525123,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0013",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9967660114140774,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0013",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.998646791415583,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0013",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.998646791415583,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0014",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.9690022061492921,
+     "kept": true
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9983732057416268,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0014",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.9690022061492921,
+     "kept": true
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9983732057416268,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0014",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "orange sphere",
+     "silhouette_iou": 0.9690022061492921,
+     "kept": true
+    },
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9983732057416268,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0015",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992468570766467,
+     "kept": true
+    },
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9983171874289353,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0015",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992468570766467,
+     "kept": true
+    },
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9983171874289353,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0015",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red box",
+     "silhouette_iou": 0.9992468570766467,
+     "kept": true
+    },
+    {
+     "name": "green sphere",
+     "silhouette_iou": 0.9983171874289353,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0016",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9985110884726902,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0016",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9985110884726902,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0016",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9985110884726902,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0017",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9983738445737761,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0017",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9983738445737761,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0017",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9983738445737761,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0018",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9991168342782257,
+     "kept": true
+    },
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.9284775415854598,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0018",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9991168342782257,
+     "kept": true
+    },
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.9284775415854598,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0018",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "yellow box",
+     "silhouette_iou": 0.9991168342782257,
+     "kept": true
+    },
+    {
+     "name": "purple sphere",
+     "silhouette_iou": 0.9284775415854598,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0019",
+   "kind": "correct",
+   "label": true,
+   "objects": [
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9951766706091071,
+     "kept": true
+    },
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9989938317511702,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0019",
+   "kind": "wrong_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9951766706091071,
+     "kept": true
+    },
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9989938317511702,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  },
+  {
+   "scene_id": "insert_0019",
+   "kind": "no_shadow",
+   "label": true,
+   "objects": [
+    {
+     "name": "red sphere",
+     "silhouette_iou": 0.9951766706091071,
+     "kept": true
+    },
+    {
+     "name": "green box",
+     "silhouette_iou": 0.9989938317511702,
+     "kept": true
+    }
+   ],
+   "geometry_score": 1.0,
+   "geometry_ok": true
+  }
+ ]
+}

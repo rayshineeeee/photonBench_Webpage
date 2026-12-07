@@ -1,0 +1,1463 @@
+{
+  "experiments": [
+    {
+      "id": "cornell",
+      "title": "Cornell boxes",
+      "description": "Compare diffuse bounce as light position, wall color, and occlusion change.",
+      "scenes": [
+        {
+          "id": "blocks",
+          "title": "Two blocks",
+          "frames": [
+            {
+              "src": "../data/cornell/references/blocks/diffuse-0.png",
+              "title": "Diffuse 0",
+              "detail": "Direct lighting"
+            },
+            {
+              "src": "../data/cornell/references/blocks/diffuse-1.png",
+              "title": "Diffuse 1",
+              "detail": "First diffuse bounce"
+            },
+            {
+              "src": "../data/cornell/references/blocks/reference.png",
+              "title": "Diffuse 16",
+              "detail": "Cycles reference"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Diffuse 0",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/blocks-d0.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+48.2% vs. copy",
+                  "error": "Receiver MAE 0.1911",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/blocks-d0.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+6.5% vs. copy",
+                  "error": "Receiver MAE 0.3450",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/blocks-d0.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "+24.0% vs. copy",
+                  "error": "Receiver MAE 0.2803",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            },
+            {
+              "name": "Diffuse 1",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/blocks-d1.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+38.6% vs. copy",
+                  "error": "Receiver MAE 0.0635",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/blocks-d1.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+1.8% vs. copy",
+                  "error": "Receiver MAE 0.1015",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/blocks-d1.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "-37.8% vs. copy",
+                  "error": "Receiver MAE 0.1424",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+            }
+          ]
+        },
+        {
+          "id": "sphere-and-block",
+          "title": "Sphere and block",
+          "frames": [
+            {
+              "src": "../data/cornell/references/sphere-and-block/diffuse-0.png",
+              "title": "Diffuse 0",
+              "detail": "Direct lighting"
+            },
+            {
+              "src": "../data/cornell/references/sphere-and-block/diffuse-1.png",
+              "title": "Diffuse 1",
+              "detail": "First diffuse bounce"
+            },
+            {
+              "src": "../data/cornell/references/sphere-and-block/reference.png",
+              "title": "Diffuse 16",
+              "detail": "Cycles reference"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Diffuse 0",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/sphere-and-block-d0.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+46.7% vs. copy",
+                  "error": "Receiver MAE 0.1916",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/sphere-and-block-d0.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+3.8% vs. copy",
+                  "error": "Receiver MAE 0.3459",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/sphere-and-block-d0.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "-2.8% vs. copy",
+                  "error": "Receiver MAE 0.3695",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            },
+            {
+              "name": "Diffuse 1",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/sphere-and-block-d1.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+41.4% vs. copy",
+                  "error": "Receiver MAE 0.0613",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/sphere-and-block-d1.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+30.8% vs. copy",
+                  "error": "Receiver MAE 0.0724",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/sphere-and-block-d1.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "-44.9% vs. copy",
+                  "error": "Receiver MAE 0.1514",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+            }
+          ]
+        },
+        {
+          "id": "offset-light",
+          "title": "Offset ceiling light",
+          "frames": [
+            {
+              "src": "../data/cornell/references/offset-light/diffuse-0.png",
+              "title": "Diffuse 0",
+              "detail": "Direct lighting"
+            },
+            {
+              "src": "../data/cornell/references/offset-light/diffuse-1.png",
+              "title": "Diffuse 1",
+              "detail": "First diffuse bounce"
+            },
+            {
+              "src": "../data/cornell/references/offset-light/reference.png",
+              "title": "Diffuse 16",
+              "detail": "Cycles reference"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Diffuse 0",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/offset-light-d0.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+13.7% vs. copy",
+                  "error": "Receiver MAE 0.2514",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/offset-light-d0.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+3.2% vs. copy",
+                  "error": "Receiver MAE 0.2821",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/offset-light-d0.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "+29.3% vs. copy",
+                  "error": "Receiver MAE 0.2060",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            },
+            {
+              "name": "Diffuse 1",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/offset-light-d1.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+40.3% vs. copy",
+                  "error": "Receiver MAE 0.0659",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/offset-light-d1.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+1.8% vs. copy",
+                  "error": "Receiver MAE 0.1083",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/offset-light-d1.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "+29.8% vs. copy",
+                  "error": "Receiver MAE 0.0775",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+            }
+          ]
+        },
+        {
+          "id": "neutral-walls",
+          "title": "Neutral side walls",
+          "frames": [
+            {
+              "src": "../data/cornell/references/neutral-walls/diffuse-0.png",
+              "title": "Diffuse 0",
+              "detail": "Direct lighting"
+            },
+            {
+              "src": "../data/cornell/references/neutral-walls/diffuse-1.png",
+              "title": "Diffuse 1",
+              "detail": "First diffuse bounce"
+            },
+            {
+              "src": "../data/cornell/references/neutral-walls/reference.png",
+              "title": "Diffuse 16",
+              "detail": "Cycles reference"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Diffuse 0",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/neutral-walls-d0.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+52.2% vs. copy",
+                  "error": "Receiver MAE 0.1903",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/neutral-walls-d0.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+17.3% vs. copy",
+                  "error": "Receiver MAE 0.3290",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/neutral-walls-d0.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "+14.8% vs. copy",
+                  "error": "Receiver MAE 0.3389",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            },
+            {
+              "name": "Diffuse 1",
+              "images": [
+                {
+                  "src": "../outputs/cornell/qwen21/neutral-walls-d1.png",
+                  "title": "Qwen 2.1 Turbo Q4",
+                  "detail": "+47.5% vs. copy",
+                  "error": "Receiver MAE 0.0650",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/openai-hosted/neutral-walls-d1.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+29.2% vs. copy",
+                  "error": "Receiver MAE 0.0877",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/neutral-walls-d1.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "+24.8% vs. copy",
+                  "error": "Receiver MAE 0.0931",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+            }
+          ]
+        },
+        {
+          "id": "blue-amber-walls",
+          "title": "Blue and amber walls",
+          "frames": [
+            {
+              "src": "../data/cornell/references/blue-amber-walls/diffuse-0.png",
+              "title": "Diffuse 0",
+              "detail": "Direct lighting"
+            },
+            {
+              "src": "../data/cornell/references/blue-amber-walls/diffuse-1.png",
+              "title": "Diffuse 1",
+              "detail": "First diffuse bounce"
+            },
+            {
+              "src": "../data/cornell/references/blue-amber-walls/reference.png",
+              "title": "Diffuse 16",
+              "detail": "Cycles reference"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Diffuse 0",
+              "images": [
+                {
+                  "src": "../outputs/cornell/openai-hosted/blue-amber-walls-d0.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+36.2% vs. copy",
+                  "error": "Receiver MAE 0.2564",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/blue-amber-walls-d0.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "+4.8% vs. copy",
+                  "error": "Receiver MAE 0.3825",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            },
+            {
+              "name": "Diffuse 1",
+              "images": [
+                {
+                  "src": "../outputs/cornell/openai-hosted/blue-amber-walls-d1.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+26.4% vs. copy",
+                  "error": "Receiver MAE 0.0902",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/blue-amber-walls-d1.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "-59.9% vs. copy",
+                  "error": "Receiver MAE 0.1961",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+            }
+          ]
+        },
+        {
+          "id": "shelf-occlusion",
+          "title": "Overhanging shelf",
+          "frames": [
+            {
+              "src": "../data/cornell/references/shelf-occlusion/diffuse-0.png",
+              "title": "Diffuse 0",
+              "detail": "Direct lighting"
+            },
+            {
+              "src": "../data/cornell/references/shelf-occlusion/diffuse-1.png",
+              "title": "Diffuse 1",
+              "detail": "First diffuse bounce"
+            },
+            {
+              "src": "../data/cornell/references/shelf-occlusion/reference.png",
+              "title": "Diffuse 16",
+              "detail": "Cycles reference"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Diffuse 0",
+              "images": [
+                {
+                  "src": "../outputs/cornell/openai-hosted/shelf-occlusion-d0.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+1.9% vs. copy",
+                  "error": "Receiver MAE 0.3467",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/shelf-occlusion-d0.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "+9.3% vs. copy",
+                  "error": "Receiver MAE 0.3204",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            },
+            {
+              "name": "Diffuse 1",
+              "images": [
+                {
+                  "src": "../outputs/cornell/openai-hosted/shelf-occlusion-d1.png",
+                  "title": "GPT Image 2.6 Flare",
+                  "detail": "+1.4% vs. copy",
+                  "error": "Receiver MAE 0.1411",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                },
+                {
+                  "src": "../outputs/cornell/banana21/shelf-occlusion-d1.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "-5.5% vs. copy",
+                  "error": "Receiver MAE 0.1510",
+                  "prompt": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indirect",
+      "title": "Diffuse color spill",
+      "description": "Recolor a panel and check how its tint changes on a white floor.",
+      "scenes": [
+        {
+          "id": "indirect_0000",
+          "title": "Scene 01",
+          "frames": [
+            {
+              "src": "../data/indirect/indirect_0000/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/indirect/indirect_0000/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/indirect/indirect_0000.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel blue. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/indirect/indirect_0000.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel blue. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/indirect/indirect_0000.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel blue. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/banana21/indirect/indirect_0000.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel blue. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Repaint the upright red panel blue. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+            }
+          ]
+        },
+        {
+          "id": "indirect_0001",
+          "title": "Scene 02",
+          "frames": [
+            {
+              "src": "../data/indirect/indirect_0001/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/indirect/indirect_0001/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/indirect/indirect_0001.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Repaint the upright blue panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/indirect/indirect_0001.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright blue panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/indirect/indirect_0001.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright blue panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/banana21/indirect/indirect_0001.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Repaint the upright blue panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Repaint the upright blue panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+            }
+          ]
+        },
+        {
+          "id": "indirect_0002",
+          "title": "Scene 03",
+          "frames": [
+            {
+              "src": "../data/indirect/indirect_0002/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/indirect/indirect_0002/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/indirect/indirect_0002.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel green. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/indirect/indirect_0002.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel green. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/indirect/indirect_0002.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel green. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/banana21/indirect/indirect_0002.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Repaint the upright red panel green. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Repaint the upright red panel green. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+            }
+          ]
+        },
+        {
+          "id": "indirect_0003",
+          "title": "Scene 04",
+          "frames": [
+            {
+              "src": "../data/indirect/indirect_0003/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/indirect/indirect_0003/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/indirect/indirect_0003.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Repaint the upright green panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/indirect/indirect_0003.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright green panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/indirect/indirect_0003.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Repaint the upright green panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                },
+                {
+                  "src": "../outputs/banana21/indirect/indirect_0003.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Repaint the upright green panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Repaint the upright green panel red. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "title": "Mirror reflections",
+      "description": "Move a sphere between floor markers and check where its reflection lands.",
+      "scenes": [
+        {
+          "id": "mirror_0000",
+          "title": "Scene 01",
+          "frames": [
+            {
+              "src": "../data/mirror/mirror_0000/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/mirror/mirror_0000/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/mirror/mirror_0000.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/mirror/mirror_0000.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/mirror/mirror_0000.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/banana21/mirror/mirror_0000.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror inferred",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-omitted/mirror_0000.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-omitted/mirror_0000.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-omitted/mirror_0000.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-omitted/mirror_0000.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror mentioned",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-named/mirror_0000.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-named/mirror_0000.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-named/mirror_0000.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-named/mirror_0000.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+            }
+          ]
+        },
+        {
+          "id": "mirror_0001",
+          "title": "Scene 02",
+          "frames": [
+            {
+              "src": "../data/mirror/mirror_0001/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/mirror/mirror_0001/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/mirror/mirror_0001.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/mirror/mirror_0001.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/mirror/mirror_0001.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/banana21/mirror/mirror_0001.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror inferred",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-omitted/mirror_0001.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-omitted/mirror_0001.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-omitted/mirror_0001.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-omitted/mirror_0001.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror mentioned",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-named/mirror_0001.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-named/mirror_0001.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-named/mirror_0001.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-named/mirror_0001.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+            }
+          ]
+        },
+        {
+          "id": "mirror_0002",
+          "title": "Scene 03",
+          "frames": [
+            {
+              "src": "../data/mirror/mirror_0002/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/mirror/mirror_0002/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/mirror/mirror_0002.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/mirror/mirror_0002.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/mirror/mirror_0002.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/banana21/mirror/mirror_0002.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror inferred",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-omitted/mirror_0002.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-omitted/mirror_0002.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-omitted/mirror_0002.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-omitted/mirror_0002.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror mentioned",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-named/mirror_0002.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-named/mirror_0002.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-named/mirror_0002.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-named/mirror_0002.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+            }
+          ]
+        },
+        {
+          "id": "mirror_0003",
+          "title": "Scene 04",
+          "frames": [
+            {
+              "src": "../data/mirror/mirror_0003/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/mirror/mirror_0003/target.png",
+              "title": "Reference",
+              "detail": "Ray-traced target"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/mirror/mirror_0003.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/mirror/mirror_0003.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/mirror/mirror_0003.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/banana21/mirror/mirror_0003.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror inferred",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-omitted/mirror_0003.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-omitted/mirror_0003.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-omitted/mirror_0003.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-omitted/mirror_0003.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged."
+                }
+              ]
+            },
+            {
+              "name": "Mirror mentioned",
+              "images": [
+                {
+                  "src": "../outputs/mirror-cue-codex-imagegen-named/mirror_0003.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-flux2-named/mirror_0003.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-fibo2-named/mirror_0003.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                },
+                {
+                  "src": "../outputs/mirror-cue-banana21-named/mirror_0003.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged. A mirror is visible in the scene."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Move the red sphere from the yellow square onto the center of the blue square. Keep the camera angle, room, mirror, colored squares, sphere size, and lighting unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "title": "Object insertion",
+      "description": "Insert a sphere and check its shadow against the scene lighting.",
+      "scenes": [
+        {
+          "id": "insert_0000",
+          "title": "Scene 01",
+          "frames": [
+            {
+              "src": "../data/insert/insert_0000/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/insert/insert_0000/synthetic/correct.png",
+              "title": "Rendered control",
+              "detail": "Example insertion"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/insert/insert_0000.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Add a green sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/insert/insert_0000.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Add a green sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/insert/insert_0000.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": ""
+                },
+                {
+                  "src": "../outputs/banana21/insert/insert_0000.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Add a green sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Add a green sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+            }
+          ]
+        },
+        {
+          "id": "insert_0001",
+          "title": "Scene 02",
+          "frames": [
+            {
+              "src": "../data/insert/insert_0001/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/insert/insert_0001/synthetic/correct.png",
+              "title": "Rendered control",
+              "detail": "Example insertion"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/insert/insert_0001.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/insert/insert_0001.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/insert/insert_0001.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/banana21/insert/insert_0001.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+            }
+          ]
+        },
+        {
+          "id": "insert_0002",
+          "title": "Scene 03",
+          "frames": [
+            {
+              "src": "../data/insert/insert_0002/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/insert/insert_0002/synthetic/correct.png",
+              "title": "Rendered control",
+              "detail": "Example insertion"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/insert/insert_0002.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Add a red sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/insert/insert_0002.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Add a red sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/insert/insert_0002.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Add a red sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/banana21/insert/insert_0002.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Add a red sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Add a red sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+            }
+          ]
+        },
+        {
+          "id": "insert_0003",
+          "title": "Scene 04",
+          "frames": [
+            {
+              "src": "../data/insert/insert_0003/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/insert/insert_0003/synthetic/correct.png",
+              "title": "Rendered control",
+              "detail": "Example insertion"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/insert/insert_0003.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/insert/insert_0003.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/insert/insert_0003.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/banana21/insert/insert_0003.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Add a purple sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+            }
+          ]
+        },
+        {
+          "id": "insert_0004",
+          "title": "Scene 05",
+          "frames": [
+            {
+              "src": "../data/insert/insert_0004/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/insert/insert_0004/synthetic/correct.png",
+              "title": "Rendered control",
+              "detail": "Example insertion"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/insert/insert_0004.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/insert/insert_0004.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/insert/insert_0004.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/banana21/insert/insert_0004.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+            }
+          ]
+        },
+        {
+          "id": "insert_0005",
+          "title": "Scene 06",
+          "frames": [
+            {
+              "src": "../data/insert/insert_0005/input.png",
+              "title": "Input",
+              "detail": "Original render"
+            },
+            {
+              "src": "../data/insert/insert_0005/synthetic/correct.png",
+              "title": "Rendered control",
+              "detail": "Example insertion"
+            }
+          ],
+          "groups": [
+            {
+              "name": "Initial pilot",
+              "images": [
+                {
+                  "src": "../outputs/codex-imagegen/insert/insert_0005.png",
+                  "title": "Codex ImageGen",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/fibo2-edit-turbo-mlx-q4/insert/insert_0005.png",
+                  "title": "FIBO 2.0 Edit Turbo Q4",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/flux2-klein-4b-mlx-q4/insert/insert_0005.png",
+                  "title": "FLUX.2 Klein 4B Q4",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                },
+                {
+                  "src": "../outputs/banana21/insert/insert_0005.png",
+                  "title": "Nano Banana 2.1",
+                  "detail": "",
+                  "prompt": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+                }
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "name": "Task prompt",
+              "text": "Add a orange sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same. The new sphere must be lit by the same light as the rest of the scene and cast a physically correct shadow on the floor."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

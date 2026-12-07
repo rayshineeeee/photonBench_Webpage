@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-minute presentation script · PhotonBench</title><link rel="stylesheet" href="final/report.css">
+<style>
+  table { display: block; overflow-x: auto; }
+  td img { max-width: 100%; height: auto; }
+  pre { overflow-x: auto; }
+</style></head>
+<body><main class="report"><nav aria-label="Project deliverables"><a href="./">Final report</a><a href="final-slides.html?present=1#cover">Final slides</a><a href="gallery/">Experiment gallery</a></nav>
+<h1 id="photonbench-two-minute-presentation-script">PhotonBench two-minute presentation script</h1>
+<p>Start on the <a href="final-slides.html?present=1#cover">cover slide</a>. End on Findings.</p>
+<h2 id="000-to-010-1-photonbench">0:00 to 0:10 · 1. PhotonBench</h2>
+<blockquote>
+<p>We built PhotonBench to measure whether image generation models understand the laws of light when they edit a scene.</p>
+</blockquote>
+<h2 id="010-to-022-2-what-we-tested">0:10 to 0:22 · 2. What we tested</h2>
+<blockquote>
+<p>We tested how models handle object insertion, mirror reflections, color spill, and bounced light. We built our own scenes so we could render the expected result for each test.</p>
+</blockquote>
+<h2 id="022-to-047-3-how-sphere-insertion-works">0:22 to 0:47 · 3. How sphere insertion works</h2>
+<p>Point to the original render, the edit, and the shadow overlay.</p>
+<blockquote>
+<p>We adapted our Project 3 ray tracer to record which object blocks the light at each pixel. We render a scene and ask ImageGen to add a green sphere. Since we know the camera and the floor, we can fit the sphere's position and radius to its outline. Then we render that sphere under the original light to get its expected shadow.</p>
+</blockquote>
+<h2 id="047-to-100-4-sphere-insertion">0:47 to 1:00 · 4. Sphere insertion</h2>
+<p>Point to the overlay on the right.</p>
+<blockquote>
+<p>On the right, blue marks expected shadow that ImageGen missed. Red marks any extra shadow it drew. The two shadow masks scored zero point five four on overlap.</p>
+</blockquote>
+<h2 id="100-to-117-5-mirror-reflections">1:00 to 1:17 · 5. Mirror reflections</h2>
+<p>Point to the yellow square outside the mirror, then to the blue square inside it.</p>
+<blockquote>
+<p>For reflections, we ask the model to move the sphere between the blue and yellow squares. We check placement first, then score the reflected outline with intersection over union. Here, the sphere moved and the reflection stayed put.</p>
+</blockquote>
+<h2 id="117-to-128-6-color-spill">1:17 to 1:28 · 6. Color spill</h2>
+<blockquote>
+<p>For color spill, we ask ImageGen to recolor the panel. We compare the tint it adds to the nearby floor with our ray-traced reference.</p>
+</blockquote>
+<h2 id="128-to-141-7-beyond-one-bounce">1:28 to 1:41 · 7. Beyond one bounce</h2>
+<blockquote>
+<p>We give each editor zero-bounce and one-bounce renders in separate requests and ask it to restore the missing light. We compare where brightness changes against a sixteen-bounce reference.</p>
+</blockquote>
+<h2 id="141-to-200-8-findings">1:41 to 2:00 · 8. Findings</h2>
+<p>Point to the Cornell chart.</p>
+<blockquote>
+<p>Nano Banana best matched the one-bounce lighting pattern. A fitted color adjustment had lower tile error. Benchmarks like ours can become reinforcement learning environments, where models get feedback on where they put the light and how much they add.</p>
+</blockquote>
+</main></body></html>

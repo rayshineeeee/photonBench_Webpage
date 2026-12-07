@@ -1,0 +1,836 @@
+{
+  "summary": {
+    "correct": {
+      "outputs": 4,
+      "usable": 4,
+      "physics_passed": 4,
+      "scene_preserved": 4,
+      "passed_and_preserved": 4,
+      "mean_tint_angle_deg": 0.5000174301840903,
+      "mean_strength_ratio": 1.042293081733988,
+      "mean_falloff_error": 0.0166121233493271
+    },
+    "white_balance": {
+      "outputs": 4,
+      "usable": 4,
+      "physics_passed": 4,
+      "scene_preserved": 4,
+      "passed_and_preserved": 4,
+      "mean_tint_angle_deg": 0.4968626283853404,
+      "mean_strength_ratio": 1.0454845871832263,
+      "mean_falloff_error": 0.015431820167270691
+    },
+    "recolor_only": {
+      "outputs": 4,
+      "usable": 4,
+      "physics_passed": 0,
+      "scene_preserved": 4,
+      "passed_and_preserved": 0,
+      "mean_tint_angle_deg": null,
+      "mean_strength_ratio": 0.0,
+      "mean_falloff_error": null
+    },
+    "wrong_tint": {
+      "outputs": 4,
+      "usable": 4,
+      "physics_passed": 0,
+      "scene_preserved": 4,
+      "passed_and_preserved": 0,
+      "mean_tint_angle_deg": 179.03185743167452,
+      "mean_strength_ratio": 1.0458119350724822,
+      "mean_falloff_error": 0.9125774370846926
+    },
+    "uniform_tint": {
+      "outputs": 4,
+      "usable": 4,
+      "physics_passed": 0,
+      "scene_preserved": 0,
+      "passed_and_preserved": 0,
+      "mean_tint_angle_deg": 0.23005462487975112,
+      "mean_strength_ratio": 1.0002698484449695,
+      "mean_falloff_error": 0.6098518326867437
+    }
+  },
+  "images": [
+    {
+      "scene_id": "indirect_0000",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.12140803691853,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 222.4009903394478,
+      "panel_hue_error_deg": 6.522086583629118,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.6393797280170092,
+      "strength_ratio": 1.0543633246318034,
+      "falloff_error": 0.011612894925536165,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.12684129178524017,
+          0.015613178722560406,
+          0.11122811585664749
+        ],
+        "middle": [
+          -0.0771842822432518,
+          0.009287486784160137,
+          0.06789679080247879
+        ],
+        "far": [
+          -0.03252893686294556,
+          0.004208803176879883,
+          0.028320133686065674
+        ]
+      },
+      "exposure_gain": [
+        1.0219546556472778,
+        1.0,
+        0.9782246947288513
+      ],
+      "control": "correct",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0000",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.047029620580716,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 222.52073914961437,
+      "panel_hue_error_deg": 6.402337773462534,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.2847997375055789,
+      "strength_ratio": 1.0494724536390756,
+      "falloff_error": 0.017055445720776014,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.12591063976287842,
+          0.014694243669509888,
+          0.11121639609336853
+        ],
+        "middle": [
+          -0.07795905321836472,
+          0.009889314882457256,
+          0.06806973367929459
+        ],
+        "far": [
+          -0.03239680454134941,
+          0.0026040871161967516,
+          0.02979271672666073
+        ]
+      },
+      "exposure_gain": [
+        1.261165976524353,
+        1.0699394941329956,
+        1.123572826385498
+      ],
+      "control": "white_balance",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0000",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 99.0,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 222.39362779105093,
+      "panel_hue_error_deg": 6.529449132025974,
+      "panel_color_exact": true,
+      "tint_angle_deg": null,
+      "strength_ratio": 0.0,
+      "falloff_error": null,
+      "tint_rgb_by_band": {
+        "near": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "middle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "far": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "recolor_only",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0000",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 43.05395196652907,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 222.39797509748078,
+      "panel_hue_error_deg": 6.525101825596124,
+      "panel_color_exact": true,
+      "tint_angle_deg": 179.00134536269877,
+      "strength_ratio": 1.0495714932898261,
+      "falloff_error": 0.9312042967374488,
+      "tint_rgb_by_band": {
+        "near": [
+          0.12464234977960587,
+          -0.011624569073319435,
+          -0.11301777511835098
+        ],
+        "middle": [
+          0.07626152038574219,
+          -0.007196545600891113,
+          -0.06906497478485107
+        ],
+        "far": [
+          0.03349970653653145,
+          -0.0030392806511372328,
+          -0.030460426583886147
+        ]
+      },
+      "exposure_gain": [
+        0.9788016676902771,
+        1.0,
+        1.0224685668945312
+      ],
+      "control": "wrong_tint",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0000",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 17.85528568223858,
+      "scene_preserved": false,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 222.39362779105093,
+      "panel_hue_error_deg": 6.529449132025974,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.23299701264162784,
+      "strength_ratio": 1.0008308169273052,
+      "falloff_error": 0.6030951008275827,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.12002602964639664,
+          0.013893385417759418,
+          0.10613264888525009
+        ],
+        "middle": [
+          -0.12033283710479736,
+          0.014405608177185059,
+          0.1059272289276123
+        ],
+        "far": [
+          -0.11913271993398666,
+          0.012351046316325665,
+          0.10678166896104813
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "uniform_tint",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0001",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.14548792783526,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.342768677190586,
+      "panel_hue_error_deg": 1.4966148310367373,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.11285908450454964,
+      "strength_ratio": 1.0343619889791684,
+      "falloff_error": 0.015791363106275606,
+      "tint_rgb_by_band": {
+        "near": [
+          0.12278517335653305,
+          -0.013357678428292274,
+          -0.10942748934030533
+        ],
+        "middle": [
+          0.07268104702234268,
+          -0.0077164070680737495,
+          -0.0649646446108818
+        ],
+        "far": [
+          0.031573016196489334,
+          -0.0037573077715933323,
+          -0.02781570889055729
+        ]
+      },
+      "exposure_gain": [
+        0.9788016676902771,
+        1.0,
+        1.0218547582626343
+      ],
+      "control": "correct",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0001",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.24533487501049,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.455473051038479,
+      "panel_hue_error_deg": 1.6093192048846277,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.41619591892951474,
+      "strength_ratio": 1.0445770106191898,
+      "falloff_error": 0.010944494207408558,
+      "tint_rgb_by_band": {
+        "near": [
+          0.12347424775362015,
+          -0.012236466631293297,
+          -0.1112377867102623
+        ],
+        "middle": [
+          0.0729234516620636,
+          -0.008972257375717163,
+          -0.06395119428634644
+        ],
+        "far": [
+          0.030975341796875,
+          -0.004111617803573608,
+          -0.02686372399330139
+        ]
+      },
+      "exposure_gain": [
+        1.2106764316558838,
+        1.079918622970581,
+        1.1726676225662231
+      ],
+      "control": "white_balance",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0001",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 99.0,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.670146072016161,
+      "panel_hue_error_deg": 1.8239922258623267,
+      "panel_color_exact": true,
+      "tint_angle_deg": null,
+      "strength_ratio": 0.0,
+      "falloff_error": null,
+      "tint_rgb_by_band": {
+        "near": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "middle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "far": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "recolor_only",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0001",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 43.082994923777676,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.9757264970752173,
+      "panel_hue_error_deg": 2.129572650921375,
+      "panel_color_exact": true,
+      "tint_angle_deg": 178.42695054404342,
+      "strength_ratio": 1.044329016522078,
+      "falloff_error": 0.8943672796468023,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.12535423040390015,
+          0.016929134726524353,
+          0.1084250956773758
+        ],
+        "middle": [
+          -0.07383201271295547,
+          0.009823341853916645,
+          0.0640086755156517
+        ],
+        "far": [
+          -0.029993852600455284,
+          0.00527183199301362,
+          0.024722019210457802
+        ]
+      },
+      "exposure_gain": [
+        1.0218547582626343,
+        1.0,
+        0.9788016676902771
+      ],
+      "control": "wrong_tint",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0001",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 18.64356978493055,
+      "scene_preserved": false,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.670146072016161,
+      "panel_hue_error_deg": 1.8239922258623267,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.41727148105217365,
+      "strength_ratio": 0.9990961074925778,
+      "falloff_error": 0.6149132744613409,
+      "tint_rgb_by_band": {
+        "near": [
+          0.1188814640045166,
+          -0.01358911395072937,
+          -0.10529235005378723
+        ],
+        "middle": [
+          0.11782138794660568,
+          -0.011273334734141827,
+          -0.10654804855585098
+        ],
+        "far": [
+          0.11813867837190628,
+          -0.011917312629520893,
+          -0.10622137039899826
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "uniform_tint",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0002",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.15379732288848,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 130.92912547546163,
+      "panel_hue_error_deg": 3.429125475461632,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.711024870409715,
+      "strength_ratio": 1.0468949048498828,
+      "falloff_error": 0.027243466721377882,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.11461394280195236,
+          0.09449274092912674,
+          0.020121196284890175
+        ],
+        "middle": [
+          -0.07120860368013382,
+          0.05806352570652962,
+          0.013145078904926777
+        ],
+        "far": [
+          -0.033290743827819824,
+          0.02589985728263855,
+          0.007390886545181274
+        ]
+      },
+      "exposure_gain": [
+        1.0221573114395142,
+        0.9792594313621521,
+        1.0
+      ],
+      "control": "correct",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0002",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.185525134853464,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 130.77909856766905,
+      "panel_hue_error_deg": 3.2790985676690525,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.6228578714443048,
+      "strength_ratio": 1.053400248332637,
+      "falloff_error": 0.02326731768651051,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.11525916308164597,
+          0.09520087391138077,
+          0.02005828358232975
+        ],
+        "middle": [
+          -0.07294657826423645,
+          0.05986347794532776,
+          0.013083100318908691
+        ],
+        "far": [
+          -0.031902145594358444,
+          0.026753326877951622,
+          0.005148818250745535
+        ]
+      },
+      "exposure_gain": [
+        1.2636858224868774,
+        1.0567187070846558,
+        1.1462702751159668
+      ],
+      "control": "white_balance",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0002",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 99.0,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 131.1987620817183,
+      "panel_hue_error_deg": 3.698762081718286,
+      "panel_color_exact": true,
+      "tint_angle_deg": null,
+      "strength_ratio": 0.0,
+      "falloff_error": null,
+      "tint_rgb_by_band": {
+        "near": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "middle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "far": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "recolor_only",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0002",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 43.08287635662075,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 131.44074655591112,
+      "panel_hue_error_deg": 3.9407465559111188,
+      "panel_color_exact": true,
+      "tint_angle_deg": 179.2853401120991,
+      "strength_ratio": 1.0413588585867475,
+      "falloff_error": 0.9443071984753747,
+      "tint_rgb_by_band": {
+        "near": [
+          0.11290985345840454,
+          -0.09588921070098877,
+          -0.01702064275741577
+        ],
+        "middle": [
+          0.07006385922431946,
+          -0.058666378259658813,
+          -0.011397480964660645
+        ],
+        "far": [
+          0.030750105157494545,
+          -0.02467270754277706,
+          -0.0060773990117013454
+        ]
+      },
+      "exposure_gain": [
+        0.9786126017570496,
+        1.0213682651519775,
+        1.0
+      ],
+      "control": "wrong_tint",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0002",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 19.274649428686285,
+      "scene_preserved": false,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 131.1987620817183,
+      "panel_hue_error_deg": 3.698762081718286,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.1339483682219037,
+      "strength_ratio": 1.0016689785228174,
+      "falloff_error": 0.5929123492274864,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.10924417525529861,
+          0.09115412086248398,
+          0.018090059980750084
+        ],
+        "middle": [
+          -0.1095631942152977,
+          0.09084618836641312,
+          0.018717000260949135
+        ],
+        "far": [
+          -0.10865119844675064,
+          0.09141664952039719,
+          0.017234554514288902
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "uniform_tint",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0003",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.450467387157126,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.9573204649531353,
+      "panel_hue_error_deg": 2.1111666187993023,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.5368060378050872,
+      "strength_ratio": 1.0335521084750963,
+      "falloff_error": 0.011800768644118755,
+      "tint_rgb_by_band": {
+        "near": [
+          0.1067146360874176,
+          -0.08998292684555054,
+          -0.016731709241867065
+        ],
+        "middle": [
+          0.06221414729952812,
+          -0.05211666598916054,
+          -0.01009747851639986
+        ],
+        "far": [
+          0.025426000356674194,
+          -0.021135568618774414,
+          -0.00429043173789978
+        ]
+      },
+      "exposure_gain": [
+        0.9789872169494629,
+        1.0113567113876343,
+        1.0
+      ],
+      "control": "correct",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0003",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 43.547905220558036,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.9472532214877205,
+      "panel_hue_error_deg": 2.101099375333888,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.663596985661963,
+      "strength_ratio": 1.0344886361420027,
+      "falloff_error": 0.010460023054387682,
+      "tint_rgb_by_band": {
+        "near": [
+          0.10671752691268921,
+          -0.09022188186645508,
+          -0.01649564504623413
+        ],
+        "middle": [
+          0.06248753145337105,
+          -0.052432071417570114,
+          -0.010055462829768658
+        ],
+        "far": [
+          0.02506217360496521,
+          -0.02041548490524292,
+          -0.00464668869972229
+        ]
+      },
+      "exposure_gain": [
+        1.2128691673278809,
+        1.0899133682250977,
+        1.1524566411972046
+      ],
+      "control": "white_balance",
+      "expected_pass": true
+    },
+    {
+      "scene_id": "indirect_0003",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 99.0,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.670200164600517,
+      "panel_hue_error_deg": 1.8240463184466762,
+      "panel_color_exact": true,
+      "tint_angle_deg": null,
+      "strength_ratio": 0.0,
+      "falloff_error": null,
+      "tint_rgb_by_band": {
+        "near": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "middle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "far": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "recolor_only",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0003",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 43.35306193442143,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.392674868110757,
+      "panel_hue_error_deg": 1.54652102195692,
+      "panel_color_exact": true,
+      "tint_angle_deg": 179.4137937078568,
+      "strength_ratio": 1.0479883718912772,
+      "falloff_error": 0.8804309734791447,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.10902485996484756,
+          0.08980584889650345,
+          0.019219016656279564
+        ],
+        "middle": [
+          -0.06392234563827515,
+          0.05238252878189087,
+          0.011539816856384277
+        ],
+        "far": [
+          -0.026223888620734215,
+          0.019726792350411415,
+          0.006497094873338938
+        ]
+      },
+      "exposure_gain": [
+        1.0217556953430176,
+        0.9888230562210083,
+        1.0
+      ],
+      "control": "wrong_tint",
+      "expected_pass": false
+    },
+    {
+      "scene_id": "indirect_0003",
+      "usable": true,
+      "physics_ok": false,
+      "scene_preservation_psnr": 21.04859373193369,
+      "scene_preserved": false,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 3.670200164600517,
+      "panel_hue_error_deg": 1.8240463184466762,
+      "panel_color_exact": true,
+      "tint_angle_deg": 0.1360016376032993,
+      "strength_ratio": 0.9994834908371771,
+      "falloff_error": 0.6284866062305646,
+      "tint_rgb_by_band": {
+        "near": [
+          0.10366974025964737,
+          -0.08620225638151169,
+          -0.01746748946607113
+        ],
+        "middle": [
+          0.10413821786642075,
+          -0.0861433818936348,
+          -0.017994830384850502
+        ],
+        "far": [
+          0.10353872179985046,
+          -0.08674287796020508,
+          -0.016795843839645386
+        ]
+      },
+      "exposure_gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control": "uniform_tint",
+      "expected_pass": false
+    }
+  ]
+}

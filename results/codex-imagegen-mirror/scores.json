@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "expected": 4,
+    "outputs": 4,
+    "missing": [],
+    "placement_ok": 4,
+    "reflection_detected": 4,
+    "mean_scene_preservation_psnr": 33.94135406820912,
+    "mean_reflection_iou": 0.6233078878675735,
+    "mean_reflection_centroid_error_px": 40.361531038256025,
+    "mean_stale_reflection_fraction": 0.23969480776852953
+  },
+  "images": [
+    {
+      "scene_id": "mirror_0000",
+      "placement_iou": 0.6423024775052385,
+      "placement_ok": true,
+      "scene_preservation_psnr": 33.340553654509726,
+      "reflection_iou": 0.0,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 150.44210741608367,
+      "stale_reflection_fraction": 0.9587792310741181
+    },
+    {
+      "scene_id": "mirror_0001",
+      "placement_iou": 0.6158591634065603,
+      "placement_ok": true,
+      "scene_preservation_psnr": 35.02347590202309,
+      "reflection_iou": 0.8902654867256637,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 1.6873931612642779,
+      "stale_reflection_fraction": 0.0
+    },
+    {
+      "scene_id": "mirror_0002",
+      "placement_iou": 0.6347071052953406,
+      "placement_ok": true,
+      "scene_preservation_psnr": 31.984601384893306,
+      "reflection_iou": 0.746572934973638,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 6.493895892516789,
+      "stale_reflection_fraction": 0.0
+    },
+    {
+      "scene_id": "mirror_0003",
+      "placement_iou": 0.6595714080253128,
+      "placement_ok": true,
+      "scene_preservation_psnr": 35.41678533141038,
+      "reflection_iou": 0.8563931297709924,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 2.822727683159384,
+      "stale_reflection_fraction": 0.0
+    }
+  ]
+}

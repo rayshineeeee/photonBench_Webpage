@@ -1,0 +1,96 @@
+{
+  "scene": "shelf-occlusion",
+  "receiver_tiles": 235,
+  "anchor_tiles": 157,
+  "lower_cap": {
+    "relative_mean_luminance_drift": 0.019904663786292076,
+    "relative_tile_mean_absolute_drift": 0.019904663786292076,
+    "receiver_mean_luminance_change": 0.32972288131713867
+  },
+  "resampled": {
+    "relative_mean_luminance_drift": 0.00039862171979621053,
+    "relative_tile_mean_absolute_drift": 0.005758716259151697,
+    "receiver_mean_luminance_change": 0.32972288131713867
+  },
+  "different_samples": true,
+  "validated": true,
+  "reference_sha256": "b863d5dab2fd5db38ec2e46e9eeb7f4702fb72b96d3a3345a8db7522fc3f8842",
+  "inputs": {
+    "0": {
+      "image_sha256": "aeb5d83b91a7c1ce4e2ff0a2cb281c687094ffe6444f4e12b6bd095891900dd3",
+      "task_sha256": "c289f9e348799c55553c905214637525bb54e66edbe5ad6b7a7b2b6e40a9a051",
+      "controls": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 0.9999999999999999,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.35345157980918884,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.051491253077983856,
+          "whole_image_rgb_mae": 0.17822034657001495
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.33744698762893677,
+          "receiver_improvement_vs_copy": 0.04528087377548218,
+          "receiver_luminance_ratio": 0.043413229286670685,
+          "spatial_luminance_correlation": -0.7262635385864968,
+          "low_change_rgb_delta_mae": 0.04742997884750366,
+          "whole_image_rgb_mae": 0.16230745613574982
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.1703102642798343,
+          "receiver_improvement_vs_copy": 0.5181510735592794,
+          "receiver_luminance_ratio": 0.5616703474974758,
+          "spatial_luminance_correlation": 0.7317914296669338,
+          "low_change_rgb_delta_mae": 0.08258210719304557,
+          "whole_image_rgb_mae": 0.15353717662243752
+        }
+      }
+    },
+    "1": {
+      "image_sha256": "6e858a8a3c1ccc05ccf3ad531a75dabd190e779ff424c58406d98cfee1178857",
+      "task_sha256": "2ed338c03d706e076d1aac7f799266661e3e45ac12a21653e8bb0a6696c5097a",
+      "controls": {
+        "reference": {
+          "receiver_rgb_delta_mae": 0.0,
+          "receiver_improvement_vs_copy": 1.0,
+          "receiver_luminance_ratio": 1.0,
+          "spatial_luminance_correlation": 0.9999999999999998,
+          "low_change_rgb_delta_mae": 0.0,
+          "whole_image_rgb_mae": 0.0
+        },
+        "copy": {
+          "receiver_rgb_delta_mae": 0.14307773113250732,
+          "receiver_improvement_vs_copy": 0.0,
+          "receiver_luminance_ratio": 0.0,
+          "spatial_luminance_correlation": null,
+          "low_change_rgb_delta_mae": 0.026020940393209457,
+          "whole_image_rgb_mae": 0.06002064421772957
+        },
+        "global_exposure": {
+          "receiver_rgb_delta_mae": 0.1045495942234993,
+          "receiver_improvement_vs_copy": 0.26928114891052246,
+          "receiver_luminance_ratio": 0.25630202889442444,
+          "spatial_luminance_correlation": -0.4395731120998899,
+          "low_change_rgb_delta_mae": 0.03657164424657822,
+          "whole_image_rgb_mae": 0.042734432965517044
+        },
+        "global_rgb_affine": {
+          "receiver_rgb_delta_mae": 0.085148503228977,
+          "receiver_improvement_vs_copy": 0.40487941376342373,
+          "receiver_luminance_ratio": 0.41263693842888494,
+          "spatial_luminance_correlation": -0.4535719668173163,
+          "low_change_rgb_delta_mae": 0.04088546052754123,
+          "whole_image_rgb_mae": 0.04653408250340071
+        }
+      }
+    }
+  }
+}

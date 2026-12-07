@@ -1,176 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PhotonBench — CS184/284A Final Project Proposal</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhotonBench | CS 184 Final Report</title>
+<link rel="stylesheet" href="final/report.css">
 <style>
-  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 24px; line-height: 1.55; color: #1d1d1f; }
-  h1 { font-size: 2.1em; margin-bottom: 0.1em; }
-  .subtitle { font-size: 1.15em; color: #555; margin-top: 0; }
-  h2 { border-bottom: 2px solid #e5e5e5; padding-bottom: 4px; margin-top: 2em; }
-  h3 { margin-top: 1.4em; }
-  h4 { margin-bottom: 0.3em; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
-  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f5f5f7; }
-  .team { background: #f5f5f7; padding: 12px 16px; border-radius: 8px; }
-  @media print { body { margin: 0; } h2, h3 { page-break-after: avoid; } table { page-break-inside: avoid; } }
+  .paper h3 { font-size: 1.06em; margin: 1em 0 .3em; }
+  .paper ul, .paper ol { margin: .3em 0 .75em; padding-left: 1.35em; }
+  .paper li { margin-bottom: .25em; }
+  .paper .comparison { margin: .65em 0 .55em; }
+  .paper .comparison figcaption { font-weight: 500; }
+  .paper .caption { color: var(--secondary); font-size: .9em; }
+  .paper .compact-links { font-size: .9em; }
+  .showcase { margin: 1em 0 .4em; }
+  .showcase img { border: 1px solid var(--rule); }
+  .pipeline { counter-reset: step; list-style: none; padding-left: 0 !important; }
+  .pipeline li { counter-increment: step; padding-left: 1.9em; position: relative; }
+  .pipeline li::before { content: counter(step); position: absolute; left: 0; top: .05em; width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8em; font-weight: 600; display: grid; place-items: center; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } .comparison { grid-template-columns: 1fr 1fr; } }
+  @page { size: letter; margin: .38in .52in; }
+  @media print {
+    .paper { font-size: 10pt; line-height: 1.26; }
+    .paper h2 { font-size: 14pt; margin-top: .8em; }
+    .paper .page-start > h2:first-child, .paper .page-start > section:first-child > h2:first-child { margin-top: 0; }
+    .paper .shadow-controls img { max-height: 128px; }
+    .showcase, .web-only { display: none; }
+    .paper .page-start { break-before: auto; }
+    .paper figure img { max-height: 120px; width: auto; max-width: 100%; }
+    .paper .comparison img { max-height: 108px; }
+    .paper h3 { margin-top: .7em; break-after: avoid; }
+    .paper .two-col { break-inside: avoid; }
+    .paper .mirror-grid { text-align: center; break-inside: avoid; }
+    .paper .mirror-grid img { max-height: 160px; }
+  }
 </style>
 </head>
 <body>
+<main class="report paper">
+  <header>
+    <p class="course">UC Berkeley CS 184/284A, Fall 2026 &middot; Final project report</p>
+    <h1>PhotonBench</h1>
+    <p class="subtitle">Do image editors obey the laws of light? Measuring light transport in image edits against path-traced ground truth</p>
+    <p class="authors">Om Gole, Naima Hammad, Peter Choi, Ray Sun</p>
+    <nav aria-label="Project deliverables">
+      <a href="https://www.youtube.com/watch?v=l6yzpl_iy54">Final video</a>
+      <a href="final-slides.html">Final slides</a>
+      <a href="final/photonbench-showcase.gif">Showcase animation</a>
+      <a href="gallery/">Experiment gallery</a>
+      <a href="experiment-report.html">Detailed experiment report</a>
+      <a href="output/pdf/PhotonBench-Final-Report.pdf">Report PDF</a>
+      <a href="archive/">Proposal and milestone archive</a>
+      <a href="https://github.com/om-gole/CS184-Final-Project">Code</a>
+    </nav>
+  </header>
 
-<h1>PhotonBench</h1>
-<p class="subtitle">Do Generative Image Models Obey the Laws of Light? A Ground-Truth Rendering Benchmark</p>
+  <figure class="showcase">
+    <img src="final/photonbench-showcase.gif" alt="Animated tour of PhotonBench: a mirror edit that leaves a stale reflection, a scored sphere insertion, a panel recolor with floor color spill, and a Cornell box with missing bounce light">
+    <figcaption>Showcase. One frame per experiment: input, model edit, and our physically rendered reference.</figcaption>
+  </figure>
 
-<div class="team">
-  <strong>Team:</strong> Om Gole, Naima Hammad, Peter Choi, Ray Sun<br>
-  <strong>Proposal webpage:</strong> <a href="https://om-gole.github.io/CS184-Final-Project/">https://om-gole.github.io/CS184-Final-Project/</a>
-</div>
+  <section aria-labelledby="abstract">
+    <h2 id="abstract">Abstract</h2>
+    <p>Generative image editors produce convincing pictures, but a convincing picture can still put a shadow in the wrong place or leave a reflection behind. PhotonBench measures whether an edit updates the light that should follow from a change to a scene. We extended our CS 184 path tracer with a ground-truth pass (object IDs, per-light occlusion, mirror hits, linear RGB) and built a Python harness that renders controlled scenes, sends image-plus-text edits to nine editing pipelines, and scores the outputs region by region against physical references. Four experiments cover cast shadows from a freely placed sphere, planar reflections, color spill after a recolor, and restoring missing bounce light in Blender Cycles Cornell boxes. Every scorer is checked against analytic geometry or labeled control images before any model is scored. Editors often get the object right and the light wrong: one moved a sphere to the correct marker and left 95.9% of its old reflection. Across four shared Cornell scenes with one diffuse bounce, Nano Banana led on spatial correlation (0.385).</p>
+  </section>
 
-<h2>Summary</h2>
-<p>Image generation models have gotten incredibly good at producing realistic-looking images, but how well do they actually understand the physics of light?</p>
-<p>For our project, we want to find out. We'll build a system that generates simple 3D scenes using our CS184 path tracer, giving us both physically accurate renders and ground-truth information about lighting, geometry, shadows, and reflections. We'll then use these scenes to test whether popular image generation and editing models can handle tasks like adding objects, changing light sources, and producing accurate reflections.</p>
-<p>Our end goal is PhotonBench, a benchmark that measures how well these models follow the laws of light. We'll build automated tools to score their outputs, compare performance across models, and put together a gallery of interesting failure cases.</p>
+  <section aria-labelledby="approach">
+    <h2 id="approach">Technical approach</h2>
 
-<h2>Problem Description</h2>
-<p>Modern image generation models can produce images that look almost indistinguishable from real photographs. But looking realistic doesn't necessarily mean following the rules of physics.</p>
-<p>For example, a model might generate a shadow that points in the wrong direction, leave out an object's reflection in a mirror, or render glass without properly distorting what's behind it. These mistakes might be easy to overlook in an ordinary image, but they become much more important when generated images are used for things like robotics training, visual effects, or image editing.</p>
-<p>The challenge is figuring out how to measure these errors objectively. With real photographs, we usually don't know the exact position of the lights or the geometry of the objects in the scene. That makes it difficult to say whether a generated shadow or reflection is physically correct without relying on human judgment.</p>
-<p>Our idea is to use computer graphics to create scenes where we already know the correct answer.</p>
-<p>Since we'll be rendering the scenes ourselves, we'll know exactly where the lights and objects are, what materials they're made of, and how the shadows and reflections should appear. We can then give image models controlled tasks and compare their outputs against what our renderer produces.</p>
-<p>For example, we could take a scene with a sphere and a single light source, ask a model to add another sphere, and check whether the new sphere casts a shadow in the correct direction. Or we could ask a model to move the light source and compare the result against a new render of the same scene with the light moved.</p>
-<p>We plan to approach this in three steps:</p>
-<ol>
-  <li><strong>Generate controlled scenes.</strong> We'll create simple scenes with different objects, materials, lighting setups, and camera positions. By changing one variable at a time, we can isolate what causes models to make mistakes.</li>
-  <li><strong>Test image models.</strong> We'll give models either a rendered image to edit or a text prompt describing a scene, then ask them to produce outputs that should follow specific physical constraints.</li>
-  <li><strong>Measure the results.</strong> We'll use information from our path tracer to build automatic checks for things like shadow direction, reflection placement, and relighting accuracy. We'll also compare these scores against human judgments to see how reliable our metrics are.</li>
-</ol>
+    <h3>Pipeline</h3>
+    <ol class="pipeline">
+      <li><strong>Render the input.</strong> A seeded generator (<code>photonbench/scenes.py</code>) places colored spheres, boxes, panels, or a mirror on a matte floor under a point light and exports COLLADA for the path tracer. The renderer writes the RGB image plus per-pixel depth, normals, object IDs, light visibility, and the ID of the object blocking each light.</li>
+      <li><strong>Send the edit.</strong> <code>run_model.py</code> gives each editor the input image and a text instruction, unmasked, so it is free to change pixels where secondary light effects appear. Each request is fingerprinted by input hash and prompt and logged to <code>attempts.jsonl</code>.</li>
+      <li><strong>Build the reference.</strong> For prescribed edits (move a sphere, recolor a panel) we render the target in advance. For a freely placed sphere we reconstruct the sphere from the output and render the original scene with it added.</li>
+      <li><strong>Gate, then score.</strong> We first check that the requested object edit happened, then measure the shadow, tint, or reflection only in its own region, and report scene preservation separately. “Ignored the instruction” and “drew the wrong light” are different failures.</li>
+    </ol>
 
-<h2>Goals and Deliverables</h2>
+    <h3>Renderer extensions</h3>
+    <p>Our starting point was the Assignment 3 path tracer [1]. We added <code>ground_truth.cpp</code>, a second pass that, for every camera ray, records the hit object and casts a shadow ray to each light, storing which object blocks it. A floor pixel facing the light with a blocked ray belongs to a cast-shadow mask, and the occluder ID lets us isolate the shadow of one specific sphere. We fixed point lights to fall off with inverse-square distance (the starter returned constant radiance), implemented ideal mirror sampling in <code>advanced_bsdf.cpp</code> (a stub in the homework) and made the ground-truth pass follow the reflected ray to record which object each mirror pixel shows, and added an unclipped linear RGB export so a direct-only render can be subtracted from a multi-bounce render. Validation: against a closed-form shadow of a sphere on a plane under a point light, the renderer's mask had <strong>0 mismatches in 86,140 shadow pixels</strong>, and all eight mirror reflection masks matched an independent projection of the virtual (mirrored) sphere pixel for pixel.</p>
+    <figure>
+      <img src="milestone/ground_truth.jpg" alt="A render and its ground-truth channels: shadow mask, object IDs, normals and depth">
+      <figcaption>Figure 1. One render and its ground truth: cast-shadow mask, object IDs, normals, depth.</figcaption>
+    </figure>
 
-<h3>Benchmark Tasks</h3>
-<p>We want to evaluate several aspects of how models handle lighting and geometry.</p>
-<table>
-  <tr><th>Task</th><th>What we ask the model to do</th><th>What we measure</th></tr>
-  <tr><td><strong>Shadow consistency</strong></td><td>Add an object to an existing rendered scene</td><td>Whether the new object's shadow points in the correct direction, measured using angular error and the percentage within 15°</td></tr>
-  <tr><td><strong>Relighting</strong></td><td>Change the position of a light source in a scene</td><td>How closely the result matches our ground-truth render, using shadow-mask IoU, LPIPS, and PSNR</td></tr>
-  <tr><td><strong>Mirror reflections</strong></td><td>Add an object to a scene containing a mirror</td><td>Whether the reflection appears and is positioned correctly</td></tr>
-  <tr><td><strong>Text-to-image physics</strong></td><td>Generate a scene from a prompt specifying objects and lighting</td><td>Whether shadows match the stated light direction and the scene has consistent perspective</td></tr>
-  <tr><td><strong>Refraction and caustics</strong> (stretch)</td><td>Generate or edit scenes containing glass objects</td><td>Whether the background distortion and caustics match the expected behavior</td></tr>
-</table>
-<p>We'll start with shadows, relighting, and text-to-image generation, since these give us a manageable set of tasks with fairly clear ways to measure correctness. If we have time, we'll expand to mirrors and refraction, which are more challenging to evaluate.</p>
+    <h3>Four measurements</h3>
+    <p><strong>Free-placement sphere insertion.</strong> The editor chooses where a sphere goes, so there is no single correct image. Because the camera and floor are known, a resting sphere has only three unknowns (floor <i>x</i>, <i>z</i>, radius). We take the largest changed region near the requested palette hue, initialize from its centroid and area, and optimize the three parameters by tracing camera rays to maximize silhouette IoU (fit must reach 0.80). We then render the original scene with that sphere and compare the drawn shadow, found as floor pixels whose gain-corrected linear luminance falls below 75% of the input, to the expected one: pass at IoU ≥ 0.50 and direction error ≤ 15°. Other objects must keep ≥ 0.60 silhouette IoU.</p>
+    <p><strong>Planar mirrors.</strong> The editor moves a sphere between two colored markers in front of a mirror. Outside the mirror the detected sphere must overlap the target silhouette at ≥ 0.50 IoU; only then do we score reflection IoU, centroid error, and the <em>stale fraction</em>, the share of the old reflection still present.</p>
+    <p><strong>Diffuse color spill.</strong> A colored panel stands beside a white floor and the editor recolors it. Full minus direct-only linear renders give the indirect light at every pixel; the difference between old and new panels predicts the change on the floor. After normalizing white balance on a distant neutral patch and removing equal-channel brightness, we require the near-floor tint to be within 30° of the reference color direction at 0.40–1.60× its strength, with correct falloff in middle and far bands.</p>
+    <p><strong>Bounce restoration in Cornell boxes.</strong> In Blender Cycles [4] we render each view with diffuse bounce caps of 0 and 1 and a reference at 16, holding camera, lights, materials, exposure, and total bounce cap fixed. The editor is asked to restore the indirect light. We compare tile-averaged RGB error with copying the input and with two controls fitted to the reference. One fits global exposure, and the other fits a gain and offset per color channel. For Cornell boxes, our primary score measures spatial correlation in the brightness changes.</p>
 
-<h3>Planned Images and Demo</h3>
-<p>We want the results to be easy to understand visually, not just through numerical scores.</p>
-<p>Our final presentation will include:</p>
-<ul>
-  <li>Side-by-side comparisons of our ground-truth renders and model outputs, with overlays showing where shadows and reflections should appear.</li>
-  <li>A failure gallery highlighting particularly interesting mistakes, like shadows pointing toward lights or objects missing from mirrors.</li>
-  <li>Performance plots showing how model accuracy changes with light angle, scene complexity, and material type.</li>
-  <li>A live demo where we can choose a scene, move a light source, generate a new render, and compare a model's output against the expected result.</li>
-</ul>
+    <h3>How we differ from the references and our proposal</h3>
+    <p>Related benchmarks photograph real light changes [2] or insert light probes into photographs [3], and earlier work tests projective geometry [5] or shadow consistency for forensics [6]. Real photos cannot isolate one physical effect or provide a per-pixel answer for an arbitrary edit; our rendered scenes let us change geometry, color, or bounce depth one at a time and verify the reference itself. Our scoring-by-reconstruction idea for free insertion, which a TA prompted at the milestone, is the main departure: instead of comparing to one answer image, we infer what the model drew and render its consequences. Compared with the proposal, we dropped text-to-image physics, relighting model runs, and refraction, and we scaled down the ~500-scene dataset; in exchange we added mirrors (a stretch goal), color spill, and the bounce-restoration experiments, plus a local interactive gallery (<code>photonbench/gallery.py</code>). The planned 150-output human labeling was not done; we validated scorers on labeled renderer-made controls instead.</p>
 
-<h3>How We'll Measure Quality</h3>
-<p>There are three main things we want to measure.</p>
-<h4>1. Model performance</h4>
-<p>We'll evaluate at least four image generation or editing models, ideally including both commercial APIs and open-weight models. Each model will receive per-task scores, and we'll create an overall leaderboard to compare performance.</p>
-<h4>2. Reliability of our evaluation</h4>
-<p>An important part of this project is making sure our automatic metrics actually reflect physical correctness. We plan to manually review around 150 model outputs and compare our judgments with the automatic scores. We'll measure agreement using classification accuracy and Cohen's κ.</p>
-<h4>3. Correctness of our renderer</h4>
-<p>Since the entire benchmark depends on having reliable ground truth, we'll also validate our renderer's outputs against simple cases where the expected results can be calculated analytically. For example, we can check the shadow cast by a sphere under a point light.</p>
+    <h3>Problems encountered</h3>
+    <ul>
+      <li><strong>No unique answer for free edits.</strong> Comparing a freely placed sphere to a single target image was meaningless. Fix: reconstruct the sphere in 3D and render its shadow.</li>
+      <li><strong>Models shift brightness, color, and alignment.</strong> Our first insertion checker failed on blurred, shifted, dimmed, or JPEG-compressed copies of correct renders. Fix: divide by the input, correct median gain, and test against degraded controls (all 120 insertion control verdicts now match; correct-shadow IoU only drops from 0.993 to 0.954).</li>
+      <li><strong>A color window too narrow.</strong> ImageGen drew a lime sphere 35° from our palette green, and the ±14° hue window rejected it. Fix: match the nearest palette hue within 45°, report hue error separately, and rerun every control to confirm no verdict changed.</li>
+      <li><strong>Mirror-prompt wording.</strong> Our original prompt asked to keep “the mirror” unchanged, which a model may read as “don't touch its pixels.” Fix: a controlled experiment where the two prompts differ by one sentence.</li>
+      <li><strong>Scenes too complex to attribute errors.</strong> When several scene properties change together, errors are hard to attribute. We use Cornell variants that change one factor at a time, such as light position, wall color, or occlusion.</li>
+      <li><strong>API access and compute.</strong> The direct OpenAI image API returned quota errors (HTTP 429), and two hosted Spaces hit GPU limits. We routed hosted models through Vercel AI Gateway, ran open-weight editors locally with pinned 4-bit MLX checkpoints, and cached every result so reruns never re-bill a request.</li>
+    </ul>
 
-<h3>Questions We Want to Answer</h3>
-<p>By the end of the project, we hope to answer a few questions:</p>
-<ol>
-  <li>Which aspects of lighting and geometry do current image models handle well, and where do they struggle?</li>
-  <li>Do models become less physically accurate as we introduce more objects, unusual lighting angles, or complicated materials?</li>
-  <li>Are image editing models better at maintaining physical consistency than models generating images entirely from text?</li>
-  <li>How closely can automatic geometric checks match human judgments of whether an image is physically plausible?</li>
-</ol>
+    <h3 id="lessons-learned">Lessons learned</h3>
+    <ul>
+      <li><strong>Validate the reference before the model.</strong> Analytic checks and labeled controls caught our own bugs long before they could be blamed on an editor.</li>
+      <li><strong>Gate on the object first.</strong> Two mirror failures, “moved the sphere but left the reflection” and “erased the sphere but drew a good reflection”, only separate if placement is checked before reflection.</li>
+      <li><strong>Scene choice.</strong> Cornell boxes let us vary one factor at a time. Moving the light tests whether the editor adapts to its new position. Adding a shelf blocks direct light and gives us a region where we can check for bounced light.</li>
+      <li><strong>Metric choice.</strong> The fitted RGB control lowered average tile error with one image-wide correction. Its spatial correlation was negative on one-bounce inputs. We chose spatial correlation after seeing this result to measure where the editor adds light. We keep RGB error to measure color and brightness accuracy.</li>
+      <li><strong>Pixel metrics hide physics.</strong> At the milestone, PSNR placed a degraded but correct render only 4.8 dB above doing nothing, while shadow IoU and direction kept them far apart.</li>
+      <li><strong>Hosted and local runs of the “same” model are different systems.</strong> Hosted FLUX.3 rewrites prompts with a vision-language model; differences reflect whole pipelines, not weights.</li>
+    </ul>
+  </section>
 
-<h3>(1) What We Plan to Deliver (Baseline)</h3>
-<p>Our baseline goal is to build a working benchmark that can generate scenes, test models, and score their results end-to-end.</p>
-<p>Specifically, we plan to deliver:</p>
-<ul>
-  <li>A procedural scene generator that randomizes object positions, materials, lights, and cameras.</li>
-  <li>Extensions to our CS184 path tracer that output depth maps, surface normals, object IDs, shadow masks, and other ground-truth information.</li>
-  <li>Three working benchmark tasks: shadow consistency, relighting, and text-to-image physics.</li>
-  <li>A dataset of approximately 500 generated scenes.</li>
-  <li>Automatic scoring tools for each task, with a subset of results checked against human labels.</li>
-  <li>An evaluation of at least four models, including a leaderboard, performance plots, and examples of common failures.</li>
-</ul>
+  <div class="page-start">
+  <section aria-labelledby="results">
+    <h2 id="results">Results</h2>
+    <p>We scored nine editing pipelines: FLUX.2 Klein 4B and FIBO 2.0 Edit Turbo, FLUX.3 Klein and Qwen-Image 2.1 Turbo (local, 4-bit MLX); Codex ImageGen; and Nano Banana 2.1, hosted FLUX.3 Klein, FLUX.2 Max, and GPT Image 2.6 Flare (hosted). Every number below is reproducible from the archived PNGs with the commands in the <a href="https://github.com/om-gole/CS184-Final-Project/blob/main/README.md">README</a>.</p>
 
-<h3>(2) What We Hope to Deliver (Stretch)</h3>
-<p>If we finish the core benchmark early, there are several directions we'd like to explore.</p>
-<ul>
-  <li><strong>Mirrors and refraction:</strong> Expand the benchmark to evaluate reflection placement, glass distortion, and caustics.</li>
-  <li><strong>Faster rendering:</strong> Experiment with GPU acceleration or compare our renderer against Mitsuba 3 to generate larger datasets.</li>
-  <li><strong>Video generation:</strong> Test whether models maintain consistent shadows as objects, lights, or cameras move over time.</li>
-  <li><strong>Interactive website:</strong> Build a viewer where people can browse scenes, compare model outputs, and explore failure cases.</li>
-  <li><strong>Improving model outputs:</strong> Experiment with using our ground-truth shadow masks to guide image editing and see whether we can improve physical consistency.</li>
-</ul>
+    <h3>Mirrors: the object moves, the reflection does not</h3>
+    <div class="comparison">
+      <figure><img src="final/mirror-target.jpg" alt="Reference shows the sphere at the target marker in the direct view and mirror"><figcaption>Ray-traced reference</figcaption></figure>
+      <figure><img src="final/mirror-imagegen.jpg" alt="ImageGen moves the direct sphere but leaves its old reflection"><figcaption>ImageGen output</figcaption></figure>
+      <figure><img src="final/mirror-imagegen-overlay.jpg" alt="Red marks the old reflection, blue the missing reflection"><figcaption>Reflection error overlay</figcaption></figure>
+    </div>
+    <p class="caption">Figure 2. Direct placement passed (IoU 0.64), but reflection IoU was 0 and 95.9% of the old reflection remained.</p>
+    <p>All 16 mirror controls behaved as expected (clean targets 0.976 mean IoU; shifted 0.062; erased 0; stale controls kept 97.5% of the old reflection). In the prompt experiment, Nano Banana 2.1 placed the sphere in all 8 requests, and adding “A mirror is visible in the scene.” raised its mean reflection IoU from 0.912 to 0.946. Qwen and FIBO changed by −0.004 and +0.012 on their two scenes placed under both prompts; local FLUX.3 placed none. One Qwen output erased the real sphere yet drew a 0.860-IoU reflection, a failure only visible because we gate on placement first.</p>
+    <figure class="mirror-grid">
+      <img src="output/mirror-cue/hosted-comparison.jpg" alt="Grid of hosted editor outputs for the four mirror scenes under the two prompt conditions">
+      <figcaption>Figure 3. Hosted editors on the four mirror scenes, with the mirror omitted from or named in the prompt.</figcaption>
+    </figure>
 
-<h2>Schedule</h2>
+    <div class="two-col">
+      <div>
+        <h3>Shadows from an inserted sphere</h3>
+        <figure class="shadow-controls">
+          <img src="milestone/insert_scoring.jpg" alt="Controls for an inserted sphere with a correct, misplaced, or missing shadow">
+          <figcaption>Figure 4. Insertion controls. Green: overlap; red: extra shadow; blue: missing shadow; white: fitted sphere. 120/120 control verdicts matched.</figcaption>
+        </figure>
+        <p>ImageGen's lime sphere fit at 0.98 silhouette IoU and its shadow passed (0.54 IoU, 5.9°). FIBO passed the shadow check on 4 of 5 eligible outputs and FLUX.2 Klein on 2 of 4, from six scenes each.</p>
+      </div>
+      <div>
+        <h3>Color spill after a recolor</h3>
+        <div class="comparison" style="grid-template-columns: 1fr 1fr 1fr;">
+          <figure><img src="final/indirect-input.jpg" alt="Red panel with warm spill along the white floor"><figcaption>Input</figcaption></figure>
+          <figure><img src="final/indirect-target.jpg" alt="Ray-traced blue panel casts cooler spill"><figcaption>Reference</figcaption></figure>
+          <figure><img src="final/indirect-imagegen.jpg" alt="ImageGen output with a blue panel and cool tint"><figcaption>ImageGen</figcaption></figure>
+        </div>
+        <p class="caption">Figure 5. Red → blue panel; the floor tint must follow.</p>
+        <p>Correct and white-balanced controls passed; all 12 panel-only, wrong-tint, and uniform-tint controls failed. ImageGen passed 2/2 (near tint 6.7° off at 81% strength), FIBO 4/4, FLUX.2 Klein 3/4 (one tint 1.77× too strong).</p>
+      </div>
+    </div>
+  </section>
+  </div>
 
-<h3>Week 1 (Nov 13–19): Build the rendering pipeline</h3>
-<p>Our first priority is getting the scene generation and ground-truth pipeline working.</p>
-<ul>
-  <li>Extend our path tracer to output depth, normals, object IDs, and shadow masks.</li>
-  <li>Build a procedural scene generator and a simple format for describing scenes.</li>
-  <li>Finalize the benchmark tasks and prompts, and set up access to the models we want to test.</li>
-  <li>Generate our first 100 scenes and build an initial shadow-direction checker.</li>
-</ul>
+  <div class="page-start">
+  <section aria-labelledby="cornell">
+    <h3 id="cornell">Does one rendered bounce help? Cornell boxes</h3>
+    <p>Six matte Cornell boxes (two layouts and four single-factor variants: moved light, gray walls, blue/amber walls, an occluding shelf) were rendered at diffuse caps 0, 1, and 16. Each editor received cap 0 and cap 1 separately with the same prompt.</p>
+    <p>We subtract each input from its edit and from the Diffuse 16 reference. We compute Pearson's <i>r</i> between these luminance changes on matching 16 × 16 tiles, using linearized display RGB. Both input conditions use the same tiles with large or small expected changes beyond one bounce. We average <i>r</i> across scenes and report mean absolute RGB error (MAE) on receiver tiles separately.</p>
+    <div class="comparison">
+      <figure><img src="data/cornell/references/blocks/diffuse-0.png" alt="Cornell two-block scene with direct lighting only"><figcaption>Diffuse 0 input</figcaption></figure>
+      <figure><img src="data/cornell/references/blocks/diffuse-1.png" alt="The first diffuse bounce reveals color spill"><figcaption>Diffuse 1 input</figcaption></figure>
+      <figure><img src="data/cornell/references/blocks/reference.png" alt="Cycles reference with full interreflection"><figcaption>Diffuse 16 reference</figcaption></figure>
+    </div>
+    <div class="scroll-table">
+      <table aria-label="Cornell results across four shared scenes">
+        <thead><tr><th scope="col">Editor or control</th><th scope="col" class="number"><i>r</i> from Diffuse 0</th><th scope="col" class="number"><i>r</i> from Diffuse 1</th><th scope="col" class="number">MAE from Diffuse 1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nano Banana 2.1</th><td class="number">0.703</td><td class="number">0.385</td><td class="number">0.1161</td></tr>
+          <tr><th scope="row">GPT Image 2.6 Flare</th><td class="number">0.520</td><td class="number">0.074</td><td class="number">0.0925</td></tr>
+          <tr><th scope="row">Qwen 2.1 Turbo Q4</th><td class="number">0.608</td><td class="number">0.006</td><td class="number">0.0639</td></tr>
+          <tr><th scope="row">RGB fit using reference</th><td class="number">0.752</td><td class="number">−0.416</td><td class="number">0.0589</td></tr>
+          <tr><th scope="row">Copy input</th><td class="number">Undefined</td><td class="number">Undefined</td><td class="number">0.1105</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The table covers the four shared scenes. Copying produces no change to correlate. From one bounce, Nano Banana led the editors on spatial pattern. Across all six scenes, one rendered bounce reduced MAE in all 16 completed comparisons. In the shelf scene, the reference fills the recess with color from both walls. The edits left it darker. <span class="compact-links"><a href="results/cornell/scores.json">Per-scene scores</a> · <a href="cornell-results.html">Images</a></span></p>
+  </section>
 
-<h3>Week 2 (Nov 20–26): Get the benchmark working end-to-end</h3>
-<p>By the November 22 milestone, we want to have at least one task running from scene generation through model evaluation.</p>
-<ul>
-  <li>Complete the shadow consistency task on at least two models.</li>
-  <li>Prepare the milestone webpage, slides, and one-minute video.</li>
-  <li>Implement the relighting and text-to-image tasks.</li>
-  <li>Expand our dataset to approximately 500 scenes.</li>
-</ul>
+  <section aria-labelledby="discussion">
+    <h3 id="discussion">Takeaways and limits</h3>
+    <p>Editors handle the requested object well and its light effects much less reliably, and the global-adjustment control shows how much of an apparent “relighting” is a color grade. Our scorers rely on constrained scenes (known floor and camera, saturated palette colors, matte receivers), samples are small (often one generation per condition), and some comparisons confound scene geometry with move direction. The post hoc choice of spatial correlation and related Cornell scenes make the rankings exploratory. Run <code>uv run python -m photonbench.gallery</code> to compare inputs, references, and saved model outputs.</p>
+  </section>
 
-<h3>Week 3 (Nov 27–Dec 3): Run experiments and analyze results</h3>
-<p>Once the pipeline is working, we'll focus on evaluating models and understanding where they fail.</p>
-<ul>
-  <li>Run the benchmark across 4–6 models.</li>
-  <li>Manually label around 150 outputs to validate our automatic scoring.</li>
-  <li>Test how results change with different light angles, object counts, and materials.</li>
-  <li>Begin working on stretch goals if the core tasks are complete.</li>
-</ul>
+  <section aria-labelledby="references">
+    <h2 id="references">References</h2>
+    <ol class="references">
+      <li>UC Berkeley CS 184. <a href="https://cs184.eecs.berkeley.edu/fa26/hw/hw3/">Assignment 3: Path Tracer</a>.</li>
+      <li>Küchler et al. <a href="https://tim-kuechler.github.io/3DLP/">Do Image Editing Models Understand Lighting?</a> (2026).</li>
+      <li>Giroux et al. <a href="https://lvsn.github.io/SheddingLight/">Shedding Light</a> (2026).</li>
+      <li>Blender. <a href="https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html">Cycles light paths</a>.</li>
+      <li>Sarkar et al. Shadows Don't Lie and Lines Can't Bend! Generative Models Don't Know Projective Geometry… for Now. CVPR 2024.</li>
+      <li>Kee, O'Brien, Farid. Exposing Photo Manipulation with Inconsistent Shadows. ACM TOG 2013.</li>
+      <li>Goral, Torrance, Greenberg, Battaile. Modeling the Interaction of Light Between Diffuse Surfaces. SIGGRAPH 1984 (the Cornell box).</li>
+      <li>Pharr, Jakob, Humphreys. <a href="https://pbr-book.org/">Physically Based Rendering</a>, 4th ed.</li>
+      <li><a href="https://github.com/filipstrand/mflux">MFLUX</a> (local MLX inference for FLUX, FIBO and Qwen-Image checkpoints).</li>
+    </ol>
+  </section>
 
-<h3>Week 4 (Dec 4–8): Final results and presentation</h3>
-<p>We'll use the final week to finish experiments and present what we learned.</p>
-<ul>
-  <li>Finalize the leaderboard, plots, and failure gallery.</li>
-  <li>Write the final report and produce a 1–2 minute project video by December 6.</li>
-  <li>Prepare our live demo and present the project on December 7–8.</li>
-</ul>
-
-<h2>Resources</h2>
-
-<h3>Starting Point</h3>
-<p>We'll build on the C++ path tracer we implemented for CS184. The renderer already provides the foundation for producing physically based images, so our main graphics work will be extending it to generate the ground-truth information we need.</p>
-<p>We'll build the procedural scene generator, benchmark tasks, scoring tools, and evaluation pipeline ourselves.</p>
-
-<h3>References</h3>
-<ul>
-  <li>Sarkar et al., <em>Shadows Don't Lie and Lines Can't Bend! Generative Models Don't Know Projective Geometry... for Now</em>, CVPR 2024.</li>
-  <li>Motamed et al., <em>Do Generative Video Models Understand Physical Principles?</em> (Physics-IQ), 2025.</li>
-  <li>Kee, O'Brien, and Farid, <em>Exposing Photo Manipulation with Inconsistent Shadows</em>, ACM Transactions on Graphics, 2013.</li>
-  <li>Pharr, Jakob, and Humphreys, <em>Physically Based Rendering: From Theory to Implementation</em>, 4th edition.</li>
-  <li>Kirillov et al., <em>Segment Anything</em>, ICCV 2023.</li>
-  <li>Mitsuba 3 renderer, <a href="https://mitsuba-renderer.org">https://mitsuba-renderer.org</a>.</li>
-</ul>
-
-<h3>Computing Platform</h3>
-<ul>
-  <li><strong>Rendering:</strong> We'll use our C++ path tracer, running on our laptops with multithreading. GPU acceleration is a possible stretch goal.</li>
-  <li><strong>Image models:</strong> We plan to test commercial image generation and editing APIs, such as OpenAI and Google models, along with open-weight models from the FLUX and Stable Diffusion families. For open-weight models, we'll use Google Colab or cloud GPUs.</li>
-  <li><strong>Evaluation:</strong> We'll use Python, NumPy, OpenCV, and PyTorch for image processing and scoring. We may also use Segment Anything to help isolate objects and shadows in model outputs. We'll use matplotlib to generate our plots.</li>
-  <li><strong>Website:</strong> We'll host the project webpage and results on GitHub Pages.</li>
-</ul>
-
+  <section aria-labelledby="contributions">
+    <h2 id="contributions">Contributions</h2>
+    <ul>
+      <li><strong>Om Gole</strong> built the proposal webpage and hosts the project repository and site, and presented the renderer, mirror, and insertion walkthrough.</li>
+      <li><strong>Naima Hammad</strong> contributed to the experiments and presented the color-spill and Cornell-box results.</li>
+      <li><strong>Peter Choi</strong> revised the palette-based color detection, regenerated the affected scores, and ran the live gallery demo.</li>
+      <li><strong>Ray Sun</strong> implemented the renderer extensions, scene generator, benchmark tasks and scorers, the bounce experiments and gallery, and ran the model comparisons.</li>
+    </ul>
+  </section>
+  </div>
+</main>
 </body>
 </html>

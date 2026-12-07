@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #191b1a;
+  --secondary: #575d58;
+  --rule: #d8ddd8;
+  --accent: #265742;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .15em; }
+.report { max-width: 840px; padding: 38px 24px 50px; margin: auto; font-size: 16px; line-height: 1.54; }
+header { padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+.course, .authors, figcaption { color: var(--secondary); }
+.course { margin: 0 0 14px; font-size: .83em; }
+h1 { font-size: clamp(2.5rem, 7vw, 3.9rem); line-height: 1; letter-spacing: -.045em; margin: 0 0 7px; }
+.subtitle { font-size: 1.32em; line-height: 1.25; margin: 0; }
+.authors { margin: 10px 0; }
+nav { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+h2 { border-top: 1px solid var(--rule); padding-top: .48em; margin: 1.2em 0 .34em; font-size: 1.36em; line-height: 1.2; }
+p { margin: 0 0 .65em; }
+figure { margin: .85em 0; }
+figure img { width: 100%; display: block; }
+figcaption { font-size: .86em; margin-top: .4em; }
+.comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: .45em; }
+.comparison figure { margin: 0; }
+.comparison img { aspect-ratio: 1; object-fit: contain; object-position: center; background: #edf0ed; }
+.comparison figcaption { font-weight: 600; }
+.scroll-table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: .55em 0; font-size: .93em; }
+th, td { text-align: left; vertical-align: top; padding: .35em .45em; border-bottom: 1px solid var(--rule); }
+th { color: var(--secondary); font-weight: 600; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+.references { margin: .35em 0 0; padding-left: 1.25em; font-size: .92em; }
+.references li { margin-bottom: .2em; }
+@page { size: letter; margin: .48in .64in; }
+@media print {
+  .report { margin: 0; padding: 0; font-size: 10.4pt; line-height: 1.30; max-width: none; }
+  .report h1 { font-size: 32pt; }
+  .report h2 { margin-top: 1em; }
+  .report header { padding-bottom: 10px; }
+  .course { margin-bottom: 9px; }
+  .page-start { break-before: page; }
+  h2 { break-after: avoid; }
+  figure, .comparison, tr { break-inside: avoid; }
+  .shadow-controls img { width: auto; max-width: 100%; max-height: 194px; }
+  .comparison img { max-height: 144px; }
+  .model-example img { max-height: 120px; }
+  th, td { padding: .22em .35em; }
+  .references { line-height: 1.25; }
+}

@@ -1,0 +1,94 @@
+{
+  "scene_id": "indirect_0000",
+  "task": "indirect",
+  "prompt": "Repaint the upright red panel blue. Keep the panel's shape and position, the matte white floor, camera framing, and the same light source. Return the edited image.",
+  "source_color": "red",
+  "target_color": "blue",
+  "scene": {
+    "scene_id": "indirect_0000",
+    "seed": 1727,
+    "objects": [
+      {
+        "name": "upright panel",
+        "color": "red",
+        "center": [
+          0.0,
+          1.0028092124288164,
+          -1.25
+        ],
+        "size": [
+          3.479595886338925,
+          2.0056184248576328,
+          0.16
+        ],
+        "yaw_deg": 0.0,
+        "kind": "box",
+        "rgb": null,
+        "mirror": false
+      }
+    ],
+    "light": {
+      "azimuth_deg": -14.70886720054077,
+      "elevation_deg": 45.0,
+      "distance": 7.5,
+      "intensity": 125.0,
+      "position": [
+        -1.3465485930275956,
+        5.303300858899106,
+        5.129503571167039
+      ]
+    },
+    "camera": {
+      "azimuth_deg": -3.7477663207341543,
+      "elevation_deg": 34.0,
+      "distance": 6.7,
+      "target": [
+        0.0,
+        0.58,
+        0.52
+      ],
+      "vfov_deg": 44.0,
+      "position": [
+        -0.36306898385581876,
+        4.326592453254004,
+        6.0626731729538275
+      ]
+    },
+    "ambient": 0.14
+  },
+  "render": {
+    "size": 448,
+    "samples_per_pixel": 192,
+    "light_samples": 4,
+    "max_depth": 4,
+    "threads": 6
+  },
+  "display_gain": 0.9017433193064752,
+  "reference_tint_rgb": [
+    [
+      -0.11970952153205872,
+      0.01335239689797163,
+      0.10635711997747421
+    ],
+    [
+      -0.07211320847272873,
+      0.008357571437954903,
+      0.06375563144683838
+    ],
+    [
+      -0.029033418744802475,
+      0.00276631535962224,
+      0.026267103850841522
+    ]
+  ],
+  "reference_strength_by_band": {
+    "near": 0.16068756580352783,
+    "middle": 0.09661751240491867,
+    "far": 0.03924987465143204
+  },
+  "direct_change_by_band": {
+    "near": 1.1190704753971659e-06,
+    "middle": 0.0,
+    "far": 0.0
+  }
+}

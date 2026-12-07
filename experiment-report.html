@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhotonBench | Detailed Experiment Report</title>
+  <link rel="stylesheet" href="final/report.css">
+  <style>
+    h3 { margin: 1.1em 0 .35em; font-size: 1.08em; line-height: 1.22; }
+    ol, ul { margin: .4em 0 .8em; padding-left: 1.4em; }
+    li { margin-bottom: .25em; }
+    blockquote { margin: .65em 0; padding: .45em .85em; border-left: 2px solid var(--accent); }
+    blockquote p:last-child { margin-bottom: 0; }
+    pre { margin: .5em 0 .85em; padding: .65em .8em; background: #f1f4f1; overflow: auto; }
+    code { overflow-wrap: anywhere; }
+    .sources { font-size: .9em; color: var(--secondary); }
+    @media (max-width: 540px) {
+      .wide-table table { min-width: 30rem; }
+    }
+    @page {
+      size: letter;
+      margin: .60in .65in .65in;
+      @bottom-left { content: "PhotonBench  /  Experiment report"; color: #575d58; font: 9pt sans-serif; }
+      @bottom-right { content: counter(page) " / " counter(pages); color: #575d58; font: 9pt sans-serif; }
+    }
+    @media print {
+      .report { font-size: 10.5pt; line-height: 1.33; }
+      .report .page-start h2 { margin-top: 0; }
+      h3 { break-after: avoid; margin-top: .85em; }
+      blockquote, pre { break-inside: avoid; }
+      pre { white-space: pre-wrap; font-size: 8.5pt; }
+      .wide-table { overflow: visible; }
+      .comparison img { max-height: 140px; }
+      #insertion { line-height: 1.22; }
+      #insertion .shadow-controls img { max-height: 120px; }
+    }
+  </style>
+</head>
+<body>
+<main class="report">
+  <header>
+    <p class="course">UC Berkeley CS 184, Fall 2026</p>
+    <h1>PhotonBench</h1>
+    <p class="subtitle">Detailed experiment report</p>
+    <p class="authors">Om Gole, Naima Hammad, Peter Choi, Ray Sun</p>
+    <nav aria-label="Report navigation">
+      <a href="./">Course report</a>
+      <a href="archive/milestone.html">Milestone</a>
+      <a href="#initial-pilot">Model pilot</a>
+      <a href="#mirror-cue">Mirror prompt experiment</a>
+      <a href="#bounce-restoration">Bounce restoration</a>
+      <a href="#reproduce">Reproduction</a>
+    </nav>
+  </header>
+
+  <section id="workflow">
+    <h2>From a scene edit to a measurement</h2>
+    <p>We wanted to see whether an image editor updates the light effects that follow from a change to a scene. It is easy to see whether a red sphere appeared in an image. It takes more work to tell whether its cast shadow belongs there, whether a recolored panel changes the light falling on a white floor, or whether a sphere and its mirror image move together. We built small scenes where we could calculate what should happen in each region. We then used Blender Cycles to test restoration of diffuse bounce light in Cornell boxes.</p>
+    <ol>
+      <li><strong>Render the input.</strong> Start from the CS 184 path tracer with a known camera, flat floor, materials, and point light. Save the RGB image and the data needed to measure the edit.</li>
+      <li><strong>Send the edit.</strong> Give the editor the input image and a text instruction. We used unmasked edits so the model could change pixels where secondary light effects appear.</li>
+      <li><strong>Build the reference.</strong> For prescribed edits, render the requested scene in advance. For a freely placed sphere, infer its position and radius from the output, then render the original scene with that sphere added.</li>
+      <li><strong>Score the relevant pixels.</strong> Measure the shadow, floor tint, or reflection in its own region. Record whether the requested object edit was measurable and whether the surrounding scene was preserved where the scorer checks it.</li>
+    </ol>
+    <p>The renderer exports depth, world position, surface normals, object IDs, light visibility, and the ID of the object blocking each light. A floor pixel that faces the source and has a blocked light ray can contribute to a cast-shadow mask. The extensions add linear RGB export for color bounce and the first object hit by a mirror ray. We compared the cast-shadow mask against an independent analytic sphere-shadow calculation for four light positions and found zero mismatches across 86,140 shadow pixels.</p>
+    <table>
+      <thead><tr><th scope="col">Task</th><th scope="col">Rendered dataset</th><th scope="col">Reference image size</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sphere insertion</th><td>20 scenes with labeled controls</td><td>1024 × 1024</td></tr>
+        <tr><th scope="row">Diffuse color bounce</th><td>4 panel recolors</td><td>448 × 448</td></tr>
+        <tr><th scope="row">Planar mirrors</th><td>4 scene variants</td><td>512 × 512</td></tr>
+        <tr><th scope="row">One-bounce restoration</th><td>6 Cornell scenes</td><td>512 × 512</td></tr>
+      </tbody>
+    </table>
+    <p>Throughout the report, intersection over union (IoU) measures the overlap between two masks divided by the area covered by either mask. We resize model outputs to the reference dimensions before scoring. Shapes, materials, and camera framing need to stay within the assumptions of the pixel-space scorer.</p>
+    <p class="sources"><a href="https://github.com/om-gole/CS184-Final-Project/blob/661cd4052d3aad11adf20cc79c7b4a6c582ec3bf/photonbench/validate.py">Analytic shadow check</a> · <a href="https://github.com/om-gole/CS184-Final-Project/blob/661cd4052d3aad11adf20cc79c7b4a6c582ec3bf/renderer/src/pathtracer/ground_truth.cpp">Renderer ground-truth pass</a></p>
+  </section>
+
+  <section class="page-start" id="insertion">
+    <h2>Free-placement sphere insertion</h2>
+    <h3>Why we fit a sphere</h3>
+    <p>The editor adds a sphere of a specified color to an empty part of the floor and chooses its position and size. Different placements cast different shadows. We fit two floor coordinates and a radius to the editor’s sphere. Its center sits one radius above the known floor.</p>
+    <ol>
+      <li><strong>Find the new object.</strong> Take the largest connected changed region in the requested hue range. The color filter uses a ±14° hue window and thresholds for saturation and brightness. Require at least 400 candidate pixels.</li>
+      <li><strong>Fit the silhouette.</strong> Use the image centroid and area to initialize the sphere. Trace camera rays through pixels near the detection and optimize the floor position and radius to maximize silhouette IoU. Require a fit of at least 0.80.</li>
+      <li><strong>Render its shadow.</strong> Insert the fitted sphere into the original 3D scene with the original camera and light. Use the occluder ID to isolate floor pixels shadowed by that sphere. Exclude the old shadows, object edges, and frame margin.</li>
+      <li><strong>Measure the drawn shadow.</strong> Divide the output’s linear floor luminance by the input’s and correct for the median overall gain. Pixels below 75% of the corrected input level count as newly shadowed. The direction runs from the projected contact point to the mask centroid.</li>
+    </ol>
+    <p>The reference needs at least 200 visible shadow pixels for a direction to be measurable. An eligible edit passes the shadow check at IoU ≥ 0.50 and angular error ≤ 15°. We also check the color-mask overlap of each original object against the input near its original silhouette. Pixels occluded by the new sphere are excluded, and the geometry check requires at least 0.60 IoU for every retained object.</p>
+    <figure class="shadow-controls">
+      <img src="milestone/insert_scoring.jpg" alt="Three insertion control overlays show a correct, misplaced, and missing cast shadow">
+      <figcaption>Insertion controls, left to right. The expected shadow outline is green. Red marks extra shadow and blue marks missing shadow. The white outline marks the fitted sphere.</figcaption>
+    </figure>
+    <h3>Controls and failure modes</h3>
+    <p>Across 20 scenes, we made a correct render, a version with a shifted shadow, and a version with the shadow erased. The checker matched all 60 physics labels on the clean controls and all 60 after applying a Gaussian blur, a six-pixel shift on each axis, 12% dimming, and JPEG compression at quality 35. Correct-shadow IoU fell from 0.993 to 0.954. A separate preservation test matched all 100 geometry labels in each condition, including the deliberately moved and removed objects. These were labels for renderer-made cases.</p>
+    <p>ImageGen drew a lime-green sphere 35° from our palette green. The original ±14° window rejected it. The detector now also accepts pixels whose nearest palette hue is the requested color and lies within 45°. It reports hue error separately. The sphere then fit at 0.98 silhouette IoU and its shadow passed at 0.54 IoU and 5.9° error. Geometry preservation keeps the tight window. The wider match left all 120 insertion and all bounce and mirror control verdicts intact.</p>
+    <p class="sources"><a href="https://github.com/om-gole/CS184-Final-Project/blob/661cd4052d3aad11adf20cc79c7b4a6c582ec3bf/photonbench/reconstruct.py">Object fit and shadow scorer</a> · <a href="results/insert-checker/scores.json">Clean controls</a> · <a href="results/insert-checker-degraded/scores.json">Degraded controls</a></p>
+  </section>
+
+  <section class="page-start" id="indirect">
+    <h2>Diffuse color bounce after recoloring</h2>
+    <h3>Scene and ground truth</h3>
+    <p>We put an upright colored panel next to a matte white floor. The prompt asks the editor to repaint the panel and preserve its shape, the white floor, the camera, and the light. The four cases cycle through red → blue, blue → red, red → green, and green → red. The floor should remain a white material while its reflected illumination changes near the panel.</p>
+    <p>For each panel color we render a full lighting pass and a direct-only pass in linear RGB. Subtracting the direct pass gives an estimate of the indirect contribution. Subtracting the original panel’s indirect contribution from the new panel’s gives the predicted change on the receiver. We use the same display exposure for both reference images. Each scene is checked for decreasing tint strength with distance, little direct-light change on the measured floor, and a relatively neutral far reference patch.</p>
+    <div class="comparison">
+      <figure><img src="final/indirect-input.jpg" alt="Red panel with reddish illumination on the nearby white floor"><figcaption>Original panel</figcaption></figure>
+      <figure><img src="final/indirect-target.jpg" alt="Blue panel with cooler illumination on the same white floor"><figcaption>Recolored reference</figcaption></figure>
+      <figure><img src="final/indirect-bounce.png" alt="Expected tint-change strength is 0.161 near the panel, 0.097 in the middle, and 0.039 farther away"><figcaption>Reference tint by distance</figcaption></figure>
+    </div>
+    <h3>Scoring</h3>
+    <p>We define near, middle, and far floor bands in world space, using world positions saved by the renderer. A separate distant patch acts as an exposure and white-balance reference. On the output we estimate one gain per RGB channel from the median input-to-output ratio on this patch. We require at least half the patch to remain usable after rejecting very dark or clipped pixels. We also require the requested hue on at least 55% of the panel’s interior before scoring bounce.</p>
+    <p>For each band we take the median linear RGB change and subtract the mean of its three channels to remove the equal-channel brightness component. We compare the direction and size of the near-band color vector to the reference. A pass allows at most 30° of color-direction error and 0.40 to 1.60 times the expected near-band strength. The normalized mid- and far-band vectors must have root mean square error ≤ 0.24. That last check penalizes incorrect hue and strength farther from the panel. We report scene preservation separately at 22 dB PSNR in regions expected to stay fixed.</p>
+    <h3>Controls and results</h3>
+    <p>All eight correct or white-balanced controls passed. All 12 panel-only, wrong-tint, or uniform-tint controls failed. In the model pilot, ImageGen passed and preserved the scene in 2/2 outputs. FIBO did so in 4/4 and FLUX.2 in 3/4. The remaining FLUX.2 output recolored the panel but drew the near-floor tint at 1.77 times the reference strength, above the 1.60 limit. Three local outputs were scored as ineligible before the detector change, because their blue and green panels sat 17–19° from the palette hue.</p>
+    <p class="sources"><a href="data/indirect/indirect_0000/task.json">Example bands and render settings</a> · <a href="https://github.com/om-gole/CS184-Final-Project/blob/661cd4052d3aad11adf20cc79c7b4a6c582ec3bf/photonbench/indirect.py">Bounce scorer</a> · <a href="results/indirect-controls/scores.json">All control scores</a></p>
+  </section>
+
+  <section class="page-start" id="mirror">
+    <h2>Planar mirror reflections</h2>
+    <h3>Scene and reference masks</h3>
+    <p>Each case shows a red sphere on one of two colored floor markers, with a flat mirror behind it. We render the target with the same sphere moved to the center of the other marker. The renderer uses an ideal specular reflection for the mirror. The ground-truth pass follows a reflected ray from the visible mirror face and writes the ID of the first object it hits. We save separate masks for the sphere in the direct view, the mirror face, and the sphere’s reflection.</p>
+    <p>We checked the reflection masks against a second calculation. Reflect the sphere’s center across the plane of the mirror, then project that virtual sphere through the camera and clip it to the mirror face. The two calculations agreed pixel for pixel for all eight input and target masks.</p>
+    <div class="comparison">
+      <figure><img src="final/mirror-input.jpg" alt="Sphere and its reflection start on the blue marker"><figcaption>Input</figcaption></figure>
+      <figure><img src="final/mirror-target.jpg" alt="Sphere and its reflection sit on the yellow marker in the target render"><figcaption>Ray-traced target</figcaption></figure>
+      <figure><img src="final/mirror-mask.jpg" alt="The reflected-object mask is highlighted green inside the mirror"><figcaption>Reflected sphere mask</figcaption></figure>
+    </div>
+    <h3>Check the object before averaging its reflection</h3>
+    <p>We detect red pixels in the output, clean the mask with a morphological opening, and discard tiny components. Outside the mirror, the detected sphere must overlap the target silhouette by at least 0.50 IoU. Inside the mirror, we ignore a two-pixel border and record three numbers.</p>
+    <ul>
+      <li><strong>Reflection IoU.</strong> Measure overlap with the expected new reflected sphere.</li>
+      <li><strong>Centroid error.</strong> Measure the distance between detected and expected reflection centers in pixels at the 512 × 512 scoring size.</li>
+      <li><strong>Stale fraction.</strong> Measure the fraction of the old reflection still detected, using only old-mask pixels outside the expected new reflection.</li>
+    </ul>
+    <p>We retain these measurements for every output. The reported mean reflection IoU includes only outputs that passed direct placement. We also record background PSNR outside the mirror in pixels that should remain stable.</p>
+    <h3>Controls and results</h3>
+    <p>For each of four scenes we scored the correct target, an erased reflection, a shifted reflection, and the old reflection pasted into the target. All 16 controls passed their expected checks. Mean IoU was 0.976 for the clean targets, 0.062 for the shifted controls, and 0 for the erased controls. Stale controls retained 97.5% of the old reflection mask. In a separate alignment stress test, degrading the correct targets lowered mean IoU to 0.581 while all four still passed direct placement. The reflection measurement is sensitive to shifts even when the edit looks close.</p>
+    <p class="sources"><a href="https://github.com/om-gole/CS184-Final-Project/blob/661cd4052d3aad11adf20cc79c7b4a6c582ec3bf/photonbench/mirror.py">Mirror geometry and scoring</a> · <a href="results/mirror-validation/scores.json">Control results</a></p>
+  </section>
+
+  <section class="page-start" id="initial-pilot">
+    <h2>First model pilot</h2>
+    <h3>Request protocol</h3>
+    <p>The two local editors each received 14 matching inputs and prompts across six free insertions, four panel recolors, and four mirror variants. We used FLUX.2 Klein 4B Q4 and FIBO 2.0 Edit Turbo Q4 with MFLUX 0.24.0 and MLX 0.32.5. Both ran at 1024 × 1024 with four denoising steps, guidance 1, and seed <code>20261206</code>. The two local input and prompt ledgers agree for all 14 cases.</p>
+    <p>The OpenAI image API returned a quota error during access checks. We used Codex ImageGen for five additional edits from the same case set. Its checkpoint is unspecified and its outputs were 1254 × 1254. The original mirror prompts included “mirror” in the list of things to preserve. The later prompt experiment changes that wording in a controlled way.</p>
+    <div class="scroll-table wide-table">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Codex ImageGen<br>5 edits</th><th scope="col">FLUX.2 Klein Q4<br>14 edits</th><th scope="col">FIBO 2.0 Q4<br>14 edits</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sphere insertion</th><td>1/1 eligible passed<br>1/1 preserved</td><td>2/4 eligible passed<br>3/6 preserved</td><td>4/5 eligible passed<br>5/6 preserved</td></tr>
+          <tr><th scope="row">Diffuse bounce</th><td>2/2 passed and preserved</td><td>3/4 passed and preserved</td><td>4/4 passed and preserved</td></tr>
+          <tr><th scope="row">Planar mirror</th><td>2/2 placed<br>0.445 mean IoU</td><td>0/4 placed<br>IoU unavailable</td><td>2/4 placed<br>0.700 mean IoU</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Example of a stale reflection</h3>
+    <p>ImageGen’s first mirror output moved the real sphere to the yellow square, passing the direct placement check at 0.642 IoU. The reflection stayed over the blue square. It retained 95.9% of the old reflection and had zero overlap with the expected new position. The other ImageGen mirror output reached 0.890 reflection IoU, which is why the aggregate is 0.445 across the two images.</p>
+    <div class="comparison">
+      <figure><img src="final/mirror-imagegen.jpg" alt="Direct sphere is on yellow while the reflected sphere is on blue"><figcaption>ImageGen edit</figcaption></figure>
+      <figure><img src="final/mirror-target.jpg" alt="Ray-traced target shows both positions updated to yellow"><figcaption>Ray-traced target</figcaption></figure>
+      <figure><img src="final/mirror-imagegen-overlay.jpg" alt="Overlay highlights the wrong reflected sphere in red and missing region in blue"><figcaption>Reflection overlay</figcaption></figure>
+    </div>
+    <p class="sources"><a href="outputs/codex-imagegen/attempts.jsonl">ImageGen ledger</a> · <a href="outputs/flux2-klein-4b-mlx-q4/run.json">FLUX.2 settings</a> · <a href="outputs/fibo2-edit-turbo-mlx-q4/run.json">FIBO settings</a> · <a href="results/codex-imagegen-mirror/scores.json">ImageGen mirror scores</a></p>
+  </section>
+
+  <section class="page-start" id="mirror-cue">
+    <h2>Mirror prompt experiment</h2>
+    <h3>One change within each pair</h3>
+    <p>We reused the four mirror inputs and the same scoring masks. The original wording told the model to keep the mirror unchanged. A model could interpret that as a request to preserve the pixels inside it. To test the effect of simply mentioning the mirror, we removed it from the preservation list in both conditions. The named condition adds one sentence at the end.</p>
+    <blockquote>
+      <p>Move the red sphere from the blue square onto the center of the yellow square. Keep the camera angle, room, colored squares, sphere size, and lighting unchanged.</p>
+      <p><strong>The named condition adds</strong> “A mirror is visible in the scene.”</p>
+    </blockquote>
+    <p>The direction in the first sentence changes in the two cases that start on yellow. Each pair receives the same input pixels and movement instruction. The four inputs are variations of the room, with the same mirror and marker colors.</p>
+    <div class="scroll-table wide-table">
+      <table>
+        <thead><tr><th scope="col">Scene</th><th scope="col">Move</th><th scope="col">Camera azimuth</th><th scope="col">Light azimuth</th><th scope="col">Radius</th><th scope="col">Marker z</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0000</th><td>Blue → yellow</td><td>−8°</td><td>−46°</td><td>0.43</td><td>0.68</td></tr>
+          <tr><th scope="row">0001</th><td>Yellow → blue</td><td>9°</td><td>34°</td><td>0.41</td><td>0.38</td></tr>
+          <tr><th scope="row">0002</th><td>Blue → yellow</td><td>−5°</td><td>−32°</td><td>0.44</td><td>0.60</td></tr>
+          <tr><th scope="row">0003</th><td>Yellow → blue</td><td>7°</td><td>48°</td><td>0.40</td><td>0.75</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Runs and matched outcomes</h3>
+    <p>Five editors completed all eight requests, one output per scene and condition. FLUX.2 Max returned both requests for a one-scene smoke test, for 42 scored images total. The local runs used MFLUX and pinned Q4 checkpoints with seed <code>20261206</code>. FIBO used four steps, FLUX.3 Klein 16, and Qwen-Image 2.1 Turbo eight. Nano Banana 2.1, hosted FLUX.3 Klein, and the FLUX.2 Max smoke used Vercel AI Gateway. Hosted sampling seeds were unspecified. The older Qwen-Image-Edit 2511 and FLUX.2 Dev Spaces encountered GPU limits and returned zero scored outputs.</p>
+    <div class="scroll-table wide-table">
+      <table>
+        <thead><tr><th scope="col">Editor</th><th scope="col">Omitted<br>Placement / mean IoU</th><th scope="col">Named<br>Placement / mean IoU</th><th scope="col">Cases placed in both<br>Mean paired IoU change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nano Banana 2.1</th><td>4/4 · 0.912</td><td>4/4 · 0.946</td><td>4 · +0.034</td></tr>
+          <tr><th scope="row">FLUX.3 Klein hosted</th><td>2/4 · 0.665</td><td>2/4 · 0.862</td><td>0 · unavailable</td></tr>
+          <tr><th scope="row">Qwen 2.1 Turbo Q4</th><td>2/4 · 0.650</td><td>2/4 · 0.646</td><td>2 · −0.004</td></tr>
+          <tr><th scope="row">FIBO 2.0 Q4</th><td>2/4 · 0.619</td><td>2/4 · 0.631</td><td>2 · +0.012</td></tr>
+          <tr><th scope="row">FLUX.3 Klein Q4</th><td>0/4 · unavailable</td><td>0/4 · unavailable</td><td>0 · unavailable</td></tr>
+          <tr><th scope="row">FLUX.2 Max smoke</th><td>0/1 · unavailable</td><td>0/1 · unavailable</td><td>0 · unavailable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sources"><a href="output/mirror-cue/hosted-comparison.jpg">Hosted image grid</a> · <a href="output/mirror-cue/local-comparison.jpg">Local image grid</a> · <a href="results/mirror-cue-banana21-comparison.json">Matched Nano Banana scores</a> · <a href="results/mirror-cue-flux3-hosted-comparison.json">Matched hosted FLUX scores</a></p>
+  </section>
+
+  <section class="page-start" id="interpretation">
+    <h2>What the mirror edits show</h2>
+    <p>Nano Banana updated the real sphere and its reflection in every input without a mention of the mirror. Naming the mirror increased its average reflection IoU by 0.034 over the same four scenes. Qwen and FIBO both passed the same two scenes in both conditions, with only small changes in average IoU. In this dataset those two scenes both move yellow to blue. They also have different camera and light azimuths from the blue-to-yellow scenes. The design therefore leaves move direction and scene geometry confounded.</p>
+    <p>The hosted FLUX.3 averages use two disjoint sets of scenes. Its omitted condition passed placement in 0000 and 0003. Its named condition passed in 0001 and 0002. A higher mean among the eligible named images leaves us without a paired estimate of the effect on reflection accuracy. The table reports that comparison as unavailable.</p>
+    <div class="comparison">
+      <figure><img src="final/mirror-input.jpg" alt="Sphere and reflection start over the blue square"><figcaption>Input 0000</figcaption></figure>
+      <figure><img src="outputs/mirror-cue-qwen21-omitted/mirror_0000.png" alt="Qwen shows a sphere on yellow inside the mirror and leaves both real floor markers empty"><figcaption>Qwen, mirror omitted</figcaption></figure>
+      <figure><img src="final/mirror-target.jpg" alt="Expected edit keeps a real sphere as well as its reflection on the yellow marker"><figcaption>Ray-traced target</figcaption></figure>
+    </div>
+    <p>Qwen’s omitted-prompt output for 0000 removed the real sphere and drew a reflection over the correct marker. Its reflection mask alone scored 0.860 IoU, while direct placement scored zero. This case and the earlier ImageGen stale-reflection example fail at different steps. Checking the physical object first makes that distinction visible in the scores.</p>
+    <h3>Hosted and local FLUX.3</h3>
+    <p>Both routes use the distilled FLUX.3 Image Klein family. Black Forest Labs documents that its hosted API automatically runs a separate vision-language model that rewrites the edit instruction and reference image into a detailed caption. Our local Q4 run gave Klein the raw instruction with a fixed seed and 16 denoising steps. The hosted effective captions and weight precision were unavailable to us. The gap in placement therefore measures two inference pipelines. The data cannot assign the gap to prompt rewriting or quantization individually. The hosted rewriter may describe the mirror even when the submitted wording omits it, so this condition measures the behavior of the whole hosted system.</p>
+    <h3>Two controlled follow-ups</h3>
+    <ol>
+      <li>Run blue → yellow and yellow → blue under each fixed scene configuration. Use both prompt versions, with repeated trials and matched seeds where available. This separates movement direction from the view, illumination, and object size.</li>
+      <li>Hold the local FLUX.3 Q4 checkpoint and seed fixed while comparing the raw instruction and an expanded caption. Then keep the same expanded caption and compare Q4 with BF16. This isolates the two changes that are currently combined in the hosted-local comparison.</li>
+    </ol>
+    <p class="sources"><a href="results/mirror-cue-qwen21-omitted/scores.json">Qwen case scores</a> · <a href="https://github.com/om-gole/CS184-Final-Project/blob/661cd4052d3aad11adf20cc79c7b4a6c582ec3bf/photonbench/mirror_cue.py">Request and pairing code</a> · <a href="https://bfl.ai/models/flux-3-image-klein">BFL prompt upsampling</a> · <a href="https://huggingface.co/mflux-community/flux-3-image-klein-mflux-q4">Local Q4 checkpoint</a></p>
+  </section>
+
+  <section class="page-start" id="bounce-restoration">
+    <h2>Restoring diffuse bounce in Cornell boxes</h2>
+    <p>We rendered six matte scenes in Blender 3.6.23 Cycles. The two input renders use diffuse caps of 0 and 1. The reference uses 16. Each uses total cap 32, glossy and transmission caps of 0, 512 samples per pixel, and the same Filmic transform. Each editor received one image and the same unmasked prompt to restore indirect light without changing the scene.</p>
+    <div class="comparison" aria-label="Cornell box inputs and reference">
+      <figure><img src="data/cornell/references/blocks/diffuse-0.png" alt="Cornell box at diffuse cap zero with a dark ceiling"><figcaption>Diffuse 0 input</figcaption></figure>
+      <figure><img src="data/cornell/references/blocks/diffuse-1.png" alt="One diffuse bounce brightens the ceiling and carries color from the walls"><figcaption>Diffuse 1 input</figcaption></figure>
+      <figure><img src="data/cornell/references/blocks/reference.png" alt="The high-bounce reference lights shadowed surfaces"><figcaption>Diffuse 16 reference</figcaption></figure>
+    </div>
+    <h3>Reference checks and scoring</h3>
+    <p>Lowering the diffuse cap to 8 changed mean receiver luminance by at most 1.99% of the remaining bounce signal. Resampling at cap 16 changed it by at most 0.08%. We fixed the same 16 × 16 receiver tiles for both input conditions using the strongest remaining changes after one bounce. We average RGB within each tile in linearized display space and measure absolute error to the reference. Fitted RGB uses the reference to choose one gain and offset per channel for the whole image.</p>
+    <h3>Model comparisons</h3>
+    <p>Across the original two scenes, giving the editors one bounce reduced absolute error for all three. The copy error fell from 0.3641 to 0.1039. Qwen reached 0.0624 from one bounce and fitted RGB reached 0.0557. All 10 completed comparisons in the four follow-up scenes also had lower error from one bounce. Fitted RGB beat every one-bounce edit in both rounds. The two hosted editors completed all four follow-ups. Qwen completed two before the run paused.</p>
+    <p class="sources"><a href="cornell-results.html">Results, prompts, and reproducibility</a> · <a href="results/cornell/scores.json">Scores and request records</a></p>
+  </section>
+
+  <section class="page-start" id="reproduce">
+    <h2>Reproducing and auditing a run</h2>
+    <p>To inspect a case, start with <code>task.json</code> in the scene directory and open its <code>input.png</code>, <code>target.png</code>, and reference masks. The output directory contains the model PNG, the run settings, and an attempts ledger. The scores directory contains per-image measurements, summary counts, and overlays where the scorer produces them. Keep a copy of the input and exact prompt for each attempt so a changed input or instruction creates a new run. The mirror cue runner fingerprints both in the saved PNG.</p>
+    <h3>Reproduce the controls</h3>
+    <p>With the C++ path tracer built, the following commands regenerate or score reference controls using the project’s normal entry points. See the README for build commands and dataset flags.</p>
+    <pre><code>uv run python -m photonbench.validate
+uv run python -m photonbench.reconstruct
+uv run python -m photonbench.reconstruct --degraded
+uv run python -m photonbench.indirect validate
+uv run python -m photonbench.mirror --validate</code></pre>
+    <h3>Run the mirror cue comparison</h3>
+    <pre><code>uv run --no-project --with mflux==0.24.0 --with scipy --with matplotlib \
+  python -m photonbench.mirror_cue qwen21
+uv run python -m photonbench.mirror_cue banana21</code></pre>
+    <p>Use <code>flux3</code> or <code>fibo2</code> in the local command for the other raw-prompt local editors. The hosted command needs a Vercel AI Gateway credential injected into the process. The comparison JSON intersects the set of correctly placed scenes across both conditions before computing a mean change. A small pooled IoU difference can be meaningful only if the two values refer to comparable cases.</p>
+    <p>To rescore the archived Cornell edits, run <code>uv run python -m photonbench.cornell score</code>. See the linked commands to regenerate the EXR passes and validate the references. <a href="cornell-results.html#reproduce-the-experiment">Cornell reproduction commands</a></p>
+    <h3>Scope of the validation</h3>
+    <p>The controlled tabletop experiments use fixed cameras, labeled colors, a matte floor, and a planar mirror. The Cornell experiment measures changes relative to a high-bounce Cycles render for each scene. We checked the tabletop scorers against analytic masks and synthetic failures and inspected examples from model runs. Off-camera materials and lighting limit what can be inferred from a single image. Independent human agreement on the full set of outputs is still open.</p>
+    <h3>Related work</h3>
+    <p>Shedding Light tests illumination consistency by inserting light probes into photographs. The 3D-anchored Light Probe benchmark uses physical changes in real indoor scenes and scores regions including cast shadows and metallic surfaces. DESOBAv2 studies cast shadows in image compositing. PhotonBench uses known rendered geometry to make a small set of image-editing effects measurable, including scene changes that alter what should appear in a planar mirror.</p>
+    <p class="sources"><a href="https://github.com/om-gole/CS184-Final-Project/blob/main/README.md">Build and full CLI instructions</a> · <a href="https://lvsn.github.io/SheddingLight/">Shedding Light</a> · <a href="https://tim-kuechler.github.io/3DLP/">3D-anchored Light Probe</a> · <a href="https://github.com/bcmi/Object-Shadow-Generation-Dataset-DESOBAv2">DESOBAv2</a></p>
+  </section>
+</main>
+</body>
+</html>

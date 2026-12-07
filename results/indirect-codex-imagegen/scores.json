@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "outputs": 4,
+    "usable": 4,
+    "physics_passed": 4,
+    "scene_preserved": 4,
+    "passed_and_preserved": 4,
+    "mean_tint_angle_deg": 14.620215035542461,
+    "mean_strength_ratio": 0.6743794657482259,
+    "mean_falloff_error": 0.14844043076722868,
+    "expected": 4,
+    "missing": []
+  },
+  "images": [
+    {
+      "scene_id": "indirect_0000",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 34.213944695055275,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 216.4414371511538,
+      "panel_hue_error_deg": 12.481639771923113,
+      "panel_color_exact": true,
+      "tint_angle_deg": 6.683240744203684,
+      "strength_ratio": 0.8138655632753262,
+      "falloff_error": 0.08865224790360637,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.10185142606496811,
+          0.023155787959694862,
+          0.0786956325173378
+        ],
+        "middle": [
+          -0.056400079280138016,
+          0.016095053404569626,
+          0.04030502960085869
+        ],
+        "far": [
+          -0.02048555016517639,
+          0.0044359564781188965,
+          0.016049593687057495
+        ]
+      },
+      "exposure_gain": [
+        1.0218547582626343,
+        1.0,
+        0.9685783386230469
+      ]
+    },
+    {
+      "scene_id": "indirect_0001",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 35.26514906318704,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 359.3844297203611,
+      "panel_hue_error_deg": 2.4617241257927844,
+      "panel_color_exact": true,
+      "tint_angle_deg": 21.7407582491404,
+      "strength_ratio": 0.5657847551110148,
+      "falloff_error": 0.17336634210681082,
+      "tint_rgb_by_band": {
+        "near": [
+          0.05104154348373413,
+          0.02051714062690735,
+          -0.07155868411064148
+        ],
+        "middle": [
+          0.028499435633420944,
+          0.012278507463634014,
+          -0.040777940303087234
+        ],
+        "far": [
+          0.014076371677219868,
+          0.0047141509130597115,
+          -0.01879052445292473
+        ]
+      },
+      "exposure_gain": [
+        1.0342950820922852,
+        1.0463197231292725,
+        1.033812165260315
+      ]
+    },
+    {
+      "scene_id": "indirect_0002",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 36.290015276749415,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 110.04360425728689,
+      "panel_hue_error_deg": 17.456395742713113,
+      "panel_color_exact": false,
+      "tint_angle_deg": 10.505690470584282,
+      "strength_ratio": 0.7955816534834459,
+      "falloff_error": 0.1573503581209311,
+      "tint_rgb_by_band": {
+        "near": [
+          -0.09138166159391403,
+          0.060705941170454025,
+          0.030675720423460007
+        ],
+        "middle": [
+          -0.05494699999690056,
+          0.03060491941869259,
+          0.02434208057820797
+        ],
+        "far": [
+          -0.021913737058639526,
+          0.008431851863861084,
+          0.013481885194778442
+        ]
+      },
+      "exposure_gain": [
+        1.0218547582626343,
+        1.0113567113876343,
+        1.0
+      ]
+    },
+    {
+      "scene_id": "indirect_0003",
+      "usable": true,
+      "physics_ok": true,
+      "scene_preservation_psnr": 37.174571703173356,
+      "scene_preserved": true,
+      "panel_target_color_coverage": 1.0,
+      "panel_recolored": true,
+      "panel_hue_deg": 359.5119639325349,
+      "panel_hue_error_deg": 2.334189913618957,
+      "panel_color_exact": true,
+      "tint_angle_deg": 19.551170678241483,
+      "strength_ratio": 0.5222858911231169,
+      "falloff_error": 0.17439277493756647,
+      "tint_rgb_by_band": {
+        "near": [
+          0.044021088629961014,
+          -0.05472419783473015,
+          0.010703107342123985
+        ],
+        "middle": [
+          0.02316868305206299,
+          -0.03140991926193237,
+          0.008241236209869385
+        ],
+        "far": [
+          0.0075772907584905624,
+          -0.010603168979287148,
+          0.0030258800834417343
+        ]
+      },
+      "exposure_gain": [
+        0.9561353921890259,
+        0.9769710302352905,
+        0.9477282166481018
+      ]
+    }
+  ]
+}

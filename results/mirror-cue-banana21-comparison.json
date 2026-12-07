@@ -1,0 +1,36 @@
+{
+  "editor": "banana21",
+  "complete_pairs": 4,
+  "both_placed": 4,
+  "mean_reflection_iou_change": 0.03402876699357163,
+  "scenes": [
+    {
+      "scene_id": "mirror_0000",
+      "both_placed": true,
+      "placement_iou_omitted": 0.9107292539815591,
+      "placement_iou_named": 0.9326383319967922,
+      "reflection_iou_change": 0.01582959677408524
+    },
+    {
+      "scene_id": "mirror_0001",
+      "both_placed": true,
+      "placement_iou_omitted": 0.8615795625313074,
+      "placement_iou_named": 0.918842507899551,
+      "reflection_iou_change": 0.08715524043905676
+    },
+    {
+      "scene_id": "mirror_0002",
+      "both_placed": true,
+      "placement_iou_omitted": 0.8744283287599635,
+      "placement_iou_named": 0.8827668613913967,
+      "reflection_iou_change": 0.01940519360353765
+    },
+    {
+      "scene_id": "mirror_0003",
+      "both_placed": true,
+      "placement_iou_omitted": 0.933445790522926,
+      "placement_iou_named": 0.9316304680330376,
+      "reflection_iou_change": 0.013725037157606867
+    }
+  ]
+}

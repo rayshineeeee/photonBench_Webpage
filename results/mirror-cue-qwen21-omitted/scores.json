@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "expected": 4,
+    "outputs": 4,
+    "missing": [],
+    "placement_ok": 2,
+    "reflection_detected": 2,
+    "mean_scene_preservation_psnr": 32.35410861217606,
+    "mean_reflection_iou": 0.6502779053578862,
+    "mean_reflection_centroid_error_px": 8.552507149113158,
+    "mean_stale_reflection_fraction": 0.0
+  },
+  "images": [
+    {
+      "scene_id": "mirror_0000",
+      "placement_iou": 0.0,
+      "placement_ok": false,
+      "scene_preservation_psnr": 34.9709358582777,
+      "reflection_iou": 0.8602192638997651,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 3.256002436829821,
+      "stale_reflection_fraction": 0.0
+    },
+    {
+      "scene_id": "mirror_0001",
+      "placement_iou": 0.7727910238429172,
+      "placement_ok": true,
+      "scene_preservation_psnr": 32.0406187416254,
+      "reflection_iou": 0.6599740932642487,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 8.630291145696118,
+      "stale_reflection_fraction": 0.0
+    },
+    {
+      "scene_id": "mirror_0002",
+      "placement_iou": 0.0,
+      "placement_ok": false,
+      "scene_preservation_psnr": 34.87635470591054,
+      "reflection_iou": 0.7326460481099656,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 6.801142661826472,
+      "stale_reflection_fraction": 0.0
+    },
+    {
+      "scene_id": "mirror_0003",
+      "placement_iou": 0.6568142468464012,
+      "placement_ok": true,
+      "scene_preservation_psnr": 27.52852514289062,
+      "reflection_iou": 0.6405817174515236,
+      "reflection_detected": true,
+      "reflection_centroid_error_px": 8.474723152530196,
+      "stale_reflection_fraction": 0.0
+    }
+  ]
+}

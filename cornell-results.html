@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cornell results · PhotonBench</title><link rel="stylesheet" href="final/report.css">
+<style>
+  table { display: block; overflow-x: auto; }
+  td img { max-width: 100%; height: auto; }
+  pre { overflow-x: auto; }
+</style></head>
+<body><main class="report"><nav aria-label="Project deliverables"><a href="./">Final report</a><a href="final-slides.html?present=1#cover">Final slides</a><a href="gallery/">Experiment gallery</a></nav>
+<h1 id="cornell-box-bounce-restoration">Cornell-box bounce restoration</h1>
+<p>We tested whether a one-bounce render gives image editors a better starting point for predicting higher-order diffuse lighting. The original two scenes vary object geometry. Four follow-ups change the light position, wall colors, or occlusion while holding the rest of a parent scene fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Change from the parent scene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two blocks</td>
+<td>Original Cornell box with matte red and green side walls, a centered ceiling light, and two blocks.</td>
+</tr>
+<tr>
+<td>Sphere and block</td>
+<td>Replaces the two blocks with a sphere and a low block.</td>
+</tr>
+<tr>
+<td>Offset ceiling light</td>
+<td>Moves the two-block scene's light 0.82 scene units toward the red wall.</td>
+</tr>
+<tr>
+<td>Neutral side walls</td>
+<td>Replaces both side-wall colors in the two-block scene with grays matched to each wall's original linear RGB luminance.</td>
+</tr>
+<tr>
+<td>Blue and amber walls</td>
+<td>Changes the two-block scene's red and green side walls to blue and amber.</td>
+</tr>
+<tr>
+<td>Overhanging shelf</td>
+<td>Adds a shelf to the back of the sphere-and-block scene, creating a recess below it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="inputs-and-reference">Inputs and reference</h2>
+<p>The inputs use diffuse caps of 0 and 1. The Cycles reference uses a cap of 16. Every pass uses a total cap of 32, glossy and transmission caps of 0, matte materials, 512 samples per pixel, and the same Filmic display transform. The camera, light, and materials are identical across the three renders of each scene. The first diffuse bounce brightens the ceiling and shadowed surfaces and carries color from the side walls.</p>
+<p>All six references passed the 2% convergence and sampling checks on mean receiver luminance. The largest shift was 1.99% when lowering the diffuse cap to 8 and 0.08% when using a different sample range at cap 16. After one bounce, the remaining scene-linear receiver signal was 154–174 times the reference resampling variation.</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th style="text-align: right;">Copy error from diffuse 0</th>
+<th style="text-align: right;">Copy error from diffuse 1</th>
+<th style="text-align: right;">Error removed by the first rendered bounce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two blocks</td>
+<td style="text-align: right;">0.3688</td>
+<td style="text-align: right;">0.1033</td>
+<td style="text-align: right;">72.0%</td>
+</tr>
+<tr>
+<td>Sphere and block</td>
+<td style="text-align: right;">0.3594</td>
+<td style="text-align: right;">0.1045</td>
+<td style="text-align: right;">70.9%</td>
+</tr>
+<tr>
+<td>Offset ceiling light</td>
+<td style="text-align: right;">0.2914</td>
+<td style="text-align: right;">0.1103</td>
+<td style="text-align: right;">62.1%</td>
+</tr>
+<tr>
+<td>Neutral side walls</td>
+<td style="text-align: right;">0.3979</td>
+<td style="text-align: right;">0.1238</td>
+<td style="text-align: right;">68.9%</td>
+</tr>
+<tr>
+<td>Blue and amber walls</td>
+<td style="text-align: right;">0.4018</td>
+<td style="text-align: right;">0.1226</td>
+<td style="text-align: right;">69.5%</td>
+</tr>
+<tr>
+<td>Overhanging shelf</td>
+<td style="text-align: right;">0.3535</td>
+<td style="text-align: right;">0.1431</td>
+<td style="text-align: right;">59.5%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-we-measured">What we measured</h2>
+<p>Each editor got the same prompt and one unmasked PNG per request. We froze the same 16 × 16 receiver tiles for both input conditions using the strongest visible changes still missing in the one-bounce render. The scorer compares tile-averaged colors in linearized display RGB.</p>
+<p>We report mean absolute RGB error and the percentage of error removed relative to copying the input for that condition. Each condition also has its own fitted RGB control, which uses the reference to fit a global gain and offset per channel. The one-bounce input starts closer to the reference, so its copy baseline leaves less error to remove.</p>
+<p>The prompt was the same for both input conditions.</p>
+<blockquote>
+<p>Restore the indirect light that would bounce off the walls, floor, ceiling, and objects. Keep the camera, all objects, surface colors and textures, and the existing light source fixed. Change only the resulting lighting.</p>
+</blockquote>
+<h2 id="model-results">Model results</h2>
+<p>The two hosted editors completed all four follow-ups. Qwen completed the offset light and neutral walls before the run paused, so its means cover only those two scenes. Three follow-ups reuse the two-block layout. Each gain uses the copy baseline for its scene and input condition.</p>
+<table>
+<thead>
+<tr>
+<th>Editor or control</th>
+<th style="text-align: right;">Error from diffuse 0</th>
+<th style="text-align: right;">Error from diffuse 1</th>
+<th style="text-align: right;">Gain vs. copy from diffuse 0</th>
+<th style="text-align: right;">Gain vs. copy from diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy input</td>
+<td style="text-align: right;">0.3611</td>
+<td style="text-align: right;">0.1250</td>
+<td style="text-align: right;">+0.0%</td>
+<td style="text-align: right;">+0.0%</td>
+</tr>
+<tr>
+<td>Fitted RGB</td>
+<td style="text-align: right;">0.1864</td>
+<td style="text-align: right;">0.0680</td>
+<td style="text-align: right;">+48.6%</td>
+<td style="text-align: right;">+45.8%</td>
+</tr>
+<tr>
+<td>Qwen 2.1 Turbo Q4 (2 scenes)</td>
+<td style="text-align: right;">0.2208</td>
+<td style="text-align: right;">0.0655</td>
+<td style="text-align: right;">+33.0%</td>
+<td style="text-align: right;">+43.9%</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway (4 scenes)</td>
+<td style="text-align: right;">0.3036</td>
+<td style="text-align: right;">0.1069</td>
+<td style="text-align: right;">+14.7%</td>
+<td style="text-align: right;">+14.7%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1 (4 scenes)</td>
+<td style="text-align: right;">0.3120</td>
+<td style="text-align: right;">0.1294</td>
+<td style="text-align: right;">+14.6%</td>
+<td style="text-align: right;">-2.7%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th style="text-align: right;">Lower error from one bounce</th>
+<th style="text-align: right;">Beat copy on one bounce</th>
+<th style="text-align: right;">Beat fitted RGB on one bounce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td style="text-align: right;">2/2</td>
+<td style="text-align: right;">2/2</td>
+<td style="text-align: right;">0/2</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">2/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+</tbody>
+</table>
+<p>Each completed condition has one generation. One-bounce inputs yielded lower absolute error on all ten completed follow-up model/scene pairs. The fitted RGB control beat every one-bounce edit on these four scenes. The comparisons below include all 32 saved edits.</p>
+<h3 id="original-two-scene-pilot">Original two-scene pilot</h3>
+<table>
+<thead>
+<tr>
+<th>Editor or control</th>
+<th style="text-align: right;">Error from diffuse 0</th>
+<th style="text-align: right;">Error from diffuse 1</th>
+<th style="text-align: right;">Gain vs. copy from diffuse 0</th>
+<th style="text-align: right;">Gain vs. copy from diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy input</td>
+<td style="text-align: right;">0.3641</td>
+<td style="text-align: right;">0.1039</td>
+<td style="text-align: right;">+0.0%</td>
+<td style="text-align: right;">+0.0%</td>
+</tr>
+<tr>
+<td>Fitted RGB</td>
+<td style="text-align: right;">0.2150</td>
+<td style="text-align: right;">0.0557</td>
+<td style="text-align: right;">+41.0%</td>
+<td style="text-align: right;">+46.4%</td>
+</tr>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td style="text-align: right;">0.1913</td>
+<td style="text-align: right;">0.0624</td>
+<td style="text-align: right;">+47.4%</td>
+<td style="text-align: right;">+40.0%</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td style="text-align: right;">0.3454</td>
+<td style="text-align: right;">0.0869</td>
+<td style="text-align: right;">+5.1%</td>
+<td style="text-align: right;">+16.3%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td style="text-align: right;">0.3249</td>
+<td style="text-align: right;">0.1469</td>
+<td style="text-align: right;">+10.6%</td>
+<td style="text-align: right;">-41.3%</td>
+</tr>
+</tbody>
+</table>
+<p>In the original pair, every editor finished closer to the reference from one bounce. Qwen beat fitted RGB on both zero-bounce inputs and the control beat every one-bounce edit.</p>
+<h2 id="render-and-output-comparisons">Render and output comparisons</h2>
+<p>Open any image to see the full-resolution original. Each model image is labeled with its receiver error and gain relative to copying that input.</p>
+<h3 id="two-blocks">Two blocks</h3>
+<table>
+<thead>
+<tr>
+<th>Diffuse 0 input</th>
+<th>Diffuse 1 input</th>
+<th>Diffuse 16 reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/cornell/references/blocks/diffuse-0.png"><img src="data/cornell/references/blocks/diffuse-0.png" width="240" alt="Two blocks, diffuse cap 0"></a></td>
+<td><a href="data/cornell/references/blocks/diffuse-1.png"><img src="data/cornell/references/blocks/diffuse-1.png" width="240" alt="Two blocks, diffuse cap 1"></a></td>
+<td><a href="data/cornell/references/blocks/reference.png"><img src="data/cornell/references/blocks/reference.png" width="240" alt="Two blocks, diffuse cap 16"></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>From diffuse 0</th>
+<th>From diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td><a href="outputs/cornell/qwen21/blocks-d0.png"><img src="outputs/cornell/qwen21/blocks-d0.png" width="240" alt="Qwen 2.1 Turbo Q4, two blocks, input diffuse cap 0"></a><br>Error 0.1911 · +48.2%</td>
+<td><a href="outputs/cornell/qwen21/blocks-d1.png"><img src="outputs/cornell/qwen21/blocks-d1.png" width="240" alt="Qwen 2.1 Turbo Q4, two blocks, input diffuse cap 1"></a><br>Error 0.0635 · +38.6%</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td><a href="outputs/cornell/openai-hosted/blocks-d0.png"><img src="outputs/cornell/openai-hosted/blocks-d0.png" width="240" alt="GPT Image 2.6 Flare via Gateway, two blocks, input diffuse cap 0"></a><br>Error 0.3450 · +6.5%</td>
+<td><a href="outputs/cornell/openai-hosted/blocks-d1.png"><img src="outputs/cornell/openai-hosted/blocks-d1.png" width="240" alt="GPT Image 2.6 Flare via Gateway, two blocks, input diffuse cap 1"></a><br>Error 0.1015 · +1.8%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td><a href="outputs/cornell/banana21/blocks-d0.png"><img src="outputs/cornell/banana21/blocks-d0.png" width="240" alt="Nano Banana 2.1, two blocks, input diffuse cap 0"></a><br>Error 0.2803 · +24.0%</td>
+<td><a href="outputs/cornell/banana21/blocks-d1.png"><img src="outputs/cornell/banana21/blocks-d1.png" width="240" alt="Nano Banana 2.1, two blocks, input diffuse cap 1"></a><br>Error 0.1424 · -37.8%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sphere-and-block">Sphere and block</h3>
+<table>
+<thead>
+<tr>
+<th>Diffuse 0 input</th>
+<th>Diffuse 1 input</th>
+<th>Diffuse 16 reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/cornell/references/sphere-and-block/diffuse-0.png"><img src="data/cornell/references/sphere-and-block/diffuse-0.png" width="240" alt="Sphere and block, diffuse cap 0"></a></td>
+<td><a href="data/cornell/references/sphere-and-block/diffuse-1.png"><img src="data/cornell/references/sphere-and-block/diffuse-1.png" width="240" alt="Sphere and block, diffuse cap 1"></a></td>
+<td><a href="data/cornell/references/sphere-and-block/reference.png"><img src="data/cornell/references/sphere-and-block/reference.png" width="240" alt="Sphere and block, diffuse cap 16"></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>From diffuse 0</th>
+<th>From diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td><a href="outputs/cornell/qwen21/sphere-and-block-d0.png"><img src="outputs/cornell/qwen21/sphere-and-block-d0.png" width="240" alt="Qwen 2.1 Turbo Q4, sphere and block, input diffuse cap 0"></a><br>Error 0.1916 · +46.7%</td>
+<td><a href="outputs/cornell/qwen21/sphere-and-block-d1.png"><img src="outputs/cornell/qwen21/sphere-and-block-d1.png" width="240" alt="Qwen 2.1 Turbo Q4, sphere and block, input diffuse cap 1"></a><br>Error 0.0613 · +41.4%</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td><a href="outputs/cornell/openai-hosted/sphere-and-block-d0.png"><img src="outputs/cornell/openai-hosted/sphere-and-block-d0.png" width="240" alt="GPT Image 2.6 Flare via Gateway, sphere and block, input diffuse cap 0"></a><br>Error 0.3459 · +3.8%</td>
+<td><a href="outputs/cornell/openai-hosted/sphere-and-block-d1.png"><img src="outputs/cornell/openai-hosted/sphere-and-block-d1.png" width="240" alt="GPT Image 2.6 Flare via Gateway, sphere and block, input diffuse cap 1"></a><br>Error 0.0724 · +30.8%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td><a href="outputs/cornell/banana21/sphere-and-block-d0.png"><img src="outputs/cornell/banana21/sphere-and-block-d0.png" width="240" alt="Nano Banana 2.1, sphere and block, input diffuse cap 0"></a><br>Error 0.3695 · -2.8%</td>
+<td><a href="outputs/cornell/banana21/sphere-and-block-d1.png"><img src="outputs/cornell/banana21/sphere-and-block-d1.png" width="240" alt="Nano Banana 2.1, sphere and block, input diffuse cap 1"></a><br>Error 0.1514 · -44.9%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="offset-ceiling-light">Offset ceiling light</h3>
+<table>
+<thead>
+<tr>
+<th>Diffuse 0 input</th>
+<th>Diffuse 1 input</th>
+<th>Diffuse 16 reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/cornell/references/offset-light/diffuse-0.png"><img src="data/cornell/references/offset-light/diffuse-0.png" width="240" alt="Offset ceiling light, diffuse cap 0"></a></td>
+<td><a href="data/cornell/references/offset-light/diffuse-1.png"><img src="data/cornell/references/offset-light/diffuse-1.png" width="240" alt="Offset ceiling light, diffuse cap 1"></a></td>
+<td><a href="data/cornell/references/offset-light/reference.png"><img src="data/cornell/references/offset-light/reference.png" width="240" alt="Offset ceiling light, diffuse cap 16"></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>From diffuse 0</th>
+<th>From diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td><a href="outputs/cornell/qwen21/offset-light-d0.png"><img src="outputs/cornell/qwen21/offset-light-d0.png" width="240" alt="Qwen 2.1 Turbo Q4, offset ceiling light, input diffuse cap 0"></a><br>Error 0.2514 · +13.7%</td>
+<td><a href="outputs/cornell/qwen21/offset-light-d1.png"><img src="outputs/cornell/qwen21/offset-light-d1.png" width="240" alt="Qwen 2.1 Turbo Q4, offset ceiling light, input diffuse cap 1"></a><br>Error 0.0659 · +40.3%</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td><a href="outputs/cornell/openai-hosted/offset-light-d0.png"><img src="outputs/cornell/openai-hosted/offset-light-d0.png" width="240" alt="GPT Image 2.6 Flare via Gateway, offset ceiling light, input diffuse cap 0"></a><br>Error 0.2821 · +3.2%</td>
+<td><a href="outputs/cornell/openai-hosted/offset-light-d1.png"><img src="outputs/cornell/openai-hosted/offset-light-d1.png" width="240" alt="GPT Image 2.6 Flare via Gateway, offset ceiling light, input diffuse cap 1"></a><br>Error 0.1083 · +1.8%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td><a href="outputs/cornell/banana21/offset-light-d0.png"><img src="outputs/cornell/banana21/offset-light-d0.png" width="240" alt="Nano Banana 2.1, offset ceiling light, input diffuse cap 0"></a><br>Error 0.2060 · +29.3%</td>
+<td><a href="outputs/cornell/banana21/offset-light-d1.png"><img src="outputs/cornell/banana21/offset-light-d1.png" width="240" alt="Nano Banana 2.1, offset ceiling light, input diffuse cap 1"></a><br>Error 0.0775 · +29.8%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="neutral-side-walls">Neutral side walls</h3>
+<table>
+<thead>
+<tr>
+<th>Diffuse 0 input</th>
+<th>Diffuse 1 input</th>
+<th>Diffuse 16 reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/cornell/references/neutral-walls/diffuse-0.png"><img src="data/cornell/references/neutral-walls/diffuse-0.png" width="240" alt="Neutral side walls, diffuse cap 0"></a></td>
+<td><a href="data/cornell/references/neutral-walls/diffuse-1.png"><img src="data/cornell/references/neutral-walls/diffuse-1.png" width="240" alt="Neutral side walls, diffuse cap 1"></a></td>
+<td><a href="data/cornell/references/neutral-walls/reference.png"><img src="data/cornell/references/neutral-walls/reference.png" width="240" alt="Neutral side walls, diffuse cap 16"></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>From diffuse 0</th>
+<th>From diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td><a href="outputs/cornell/qwen21/neutral-walls-d0.png"><img src="outputs/cornell/qwen21/neutral-walls-d0.png" width="240" alt="Qwen 2.1 Turbo Q4, neutral side walls, input diffuse cap 0"></a><br>Error 0.1903 · +52.2%</td>
+<td><a href="outputs/cornell/qwen21/neutral-walls-d1.png"><img src="outputs/cornell/qwen21/neutral-walls-d1.png" width="240" alt="Qwen 2.1 Turbo Q4, neutral side walls, input diffuse cap 1"></a><br>Error 0.0650 · +47.5%</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td><a href="outputs/cornell/openai-hosted/neutral-walls-d0.png"><img src="outputs/cornell/openai-hosted/neutral-walls-d0.png" width="240" alt="GPT Image 2.6 Flare via Gateway, neutral side walls, input diffuse cap 0"></a><br>Error 0.3290 · +17.3%</td>
+<td><a href="outputs/cornell/openai-hosted/neutral-walls-d1.png"><img src="outputs/cornell/openai-hosted/neutral-walls-d1.png" width="240" alt="GPT Image 2.6 Flare via Gateway, neutral side walls, input diffuse cap 1"></a><br>Error 0.0877 · +29.2%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td><a href="outputs/cornell/banana21/neutral-walls-d0.png"><img src="outputs/cornell/banana21/neutral-walls-d0.png" width="240" alt="Nano Banana 2.1, neutral side walls, input diffuse cap 0"></a><br>Error 0.3389 · +14.8%</td>
+<td><a href="outputs/cornell/banana21/neutral-walls-d1.png"><img src="outputs/cornell/banana21/neutral-walls-d1.png" width="240" alt="Nano Banana 2.1, neutral side walls, input diffuse cap 1"></a><br>Error 0.0931 · +24.8%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="blue-and-amber-walls">Blue and amber walls</h3>
+<table>
+<thead>
+<tr>
+<th>Diffuse 0 input</th>
+<th>Diffuse 1 input</th>
+<th>Diffuse 16 reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/cornell/references/blue-amber-walls/diffuse-0.png"><img src="data/cornell/references/blue-amber-walls/diffuse-0.png" width="240" alt="Blue and amber walls, diffuse cap 0"></a></td>
+<td><a href="data/cornell/references/blue-amber-walls/diffuse-1.png"><img src="data/cornell/references/blue-amber-walls/diffuse-1.png" width="240" alt="Blue and amber walls, diffuse cap 1"></a></td>
+<td><a href="data/cornell/references/blue-amber-walls/reference.png"><img src="data/cornell/references/blue-amber-walls/reference.png" width="240" alt="Blue and amber walls, diffuse cap 16"></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>From diffuse 0</th>
+<th>From diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td>Paused before generation</td>
+<td>Paused before generation</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td><a href="outputs/cornell/openai-hosted/blue-amber-walls-d0.png"><img src="outputs/cornell/openai-hosted/blue-amber-walls-d0.png" width="240" alt="GPT Image 2.6 Flare via Gateway, blue and amber walls, input diffuse cap 0"></a><br>Error 0.2564 · +36.2%</td>
+<td><a href="outputs/cornell/openai-hosted/blue-amber-walls-d1.png"><img src="outputs/cornell/openai-hosted/blue-amber-walls-d1.png" width="240" alt="GPT Image 2.6 Flare via Gateway, blue and amber walls, input diffuse cap 1"></a><br>Error 0.0902 · +26.4%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td><a href="outputs/cornell/banana21/blue-amber-walls-d0.png"><img src="outputs/cornell/banana21/blue-amber-walls-d0.png" width="240" alt="Nano Banana 2.1, blue and amber walls, input diffuse cap 0"></a><br>Error 0.3825 · +4.8%</td>
+<td><a href="outputs/cornell/banana21/blue-amber-walls-d1.png"><img src="outputs/cornell/banana21/blue-amber-walls-d1.png" width="240" alt="Nano Banana 2.1, blue and amber walls, input diffuse cap 1"></a><br>Error 0.1961 · -59.9%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="overhanging-shelf">Overhanging shelf</h3>
+<table>
+<thead>
+<tr>
+<th>Diffuse 0 input</th>
+<th>Diffuse 1 input</th>
+<th>Diffuse 16 reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/cornell/references/shelf-occlusion/diffuse-0.png"><img src="data/cornell/references/shelf-occlusion/diffuse-0.png" width="240" alt="Overhanging shelf, diffuse cap 0"></a></td>
+<td><a href="data/cornell/references/shelf-occlusion/diffuse-1.png"><img src="data/cornell/references/shelf-occlusion/diffuse-1.png" width="240" alt="Overhanging shelf, diffuse cap 1"></a></td>
+<td><a href="data/cornell/references/shelf-occlusion/reference.png"><img src="data/cornell/references/shelf-occlusion/reference.png" width="240" alt="Overhanging shelf, diffuse cap 16"></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>From diffuse 0</th>
+<th>From diffuse 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen 2.1 Turbo Q4</td>
+<td>Paused before generation</td>
+<td>Paused before generation</td>
+</tr>
+<tr>
+<td>GPT Image 2.6 Flare via Gateway</td>
+<td><a href="outputs/cornell/openai-hosted/shelf-occlusion-d0.png"><img src="outputs/cornell/openai-hosted/shelf-occlusion-d0.png" width="240" alt="GPT Image 2.6 Flare via Gateway, overhanging shelf, input diffuse cap 0"></a><br>Error 0.3467 · +1.9%</td>
+<td><a href="outputs/cornell/openai-hosted/shelf-occlusion-d1.png"><img src="outputs/cornell/openai-hosted/shelf-occlusion-d1.png" width="240" alt="GPT Image 2.6 Flare via Gateway, overhanging shelf, input diffuse cap 1"></a><br>Error 0.1411 · +1.4%</td>
+</tr>
+<tr>
+<td>Nano Banana 2.1</td>
+<td><a href="outputs/cornell/banana21/shelf-occlusion-d0.png"><img src="outputs/cornell/banana21/shelf-occlusion-d0.png" width="240" alt="Nano Banana 2.1, overhanging shelf, input diffuse cap 0"></a><br>Error 0.3204 · +9.3%</td>
+<td><a href="outputs/cornell/banana21/shelf-occlusion-d1.png"><img src="outputs/cornell/banana21/shelf-occlusion-d1.png" width="240" alt="Nano Banana 2.1, overhanging shelf, input diffuse cap 1"></a><br>Error 0.1510 · -5.5%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reproduce-the-experiment">Reproduce the experiment</h2>
+<p>Blender 3.6.23 generated the scenes procedurally. Qwen used the pinned local Q4 checkpoint through MFLUX 0.24.0 at 1024 px, eight inference steps, and seed 20261206 for both inputs. GPT Image and Nano Banana used Vercel AI Gateway with provider defaults.</p>
+<pre><code class="language-sh">blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python photonbench/cornell_render.py -- data/cornell
+uv run --with OpenEXR python -m photonbench.cornell validate
+uv run python -m photonbench.cornell run openai-hosted
+uv run python -m photonbench.cornell run banana21
+uv run --no-project --with mflux==0.24.0 --with scipy --with matplotlib python -m photonbench.cornell run qwen21
+uv run python -m photonbench.cornell score
+</code></pre>
+<p>For targeted rendering, validation, and editing, pass <code>--scene</code> once for each scene ID. For example, <code>--scene offset-light</code> selects the offset ceiling light. Score the full set after the edits finish.</p>
+<p><a href="results/cornell/scores.json">Scores, settings, and request fingerprints</a></p>
+<p>Reference checks for each scene. <a href="results/cornell/validation/blocks.json">Two blocks</a> · <a href="results/cornell/validation/sphere-and-block.json">Sphere and block</a> · <a href="results/cornell/validation/offset-light.json">Offset ceiling light</a> · <a href="results/cornell/validation/neutral-walls.json">Neutral side walls</a> · <a href="results/cornell/validation/blue-amber-walls.json">Blue and amber walls</a> · <a href="results/cornell/validation/shelf-occlusion.json">Overhanging shelf</a></p>
+</main></body></html>

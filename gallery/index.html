@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment gallery · PhotonBench</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script type="module" src="gallery.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        PhotonBench
+      </a>
+      <a class="report-link" href="../experiment-report.html">Experiment report <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>Experiment gallery</h1>
+        <p>Compare rendered lighting, reference images, and saved model edits.</p>
+      </div>
+      <p class="archive-count" id="archive-count" hidden></p>
+    </div>
+
+    <p id="status" role="status">Loading rendered scenes…</p>
+
+    <div class="workspace" id="workspace" hidden>
+      <aside class="sidebar">
+        <h2 class="sidebar-heading">Experiments</h2>
+        <nav aria-label="Experiments" id="experiments"></nav>
+      </aside>
+
+      <div class="content">
+        <section aria-labelledby="experiment-title">
+          <header class="experiment-heading">
+            <div>
+              <h2 id="experiment-title"></h2>
+              <p id="experiment-description"></p>
+            </div>
+            <div class="segmented" role="group" aria-label="Comparison view">
+              <button type="button" id="side-mode" aria-pressed="true">Side by side</button>
+              <button type="button" id="wipe-mode" aria-pressed="false">Wipe</button>
+            </div>
+          </header>
+
+          <div class="scene-navigation">
+            <div class="scene-list" id="scenes" role="group" aria-label="Scenes"></div>
+            <div class="stepper" aria-label="Browse scenes" role="group">
+              <button class="icon-button" type="button" id="previous" aria-label="Previous scene"><span class="chevron left" aria-hidden="true"></span></button>
+              <span id="scene-position" aria-live="polite"></span>
+              <button class="icon-button" type="button" id="next" aria-label="Next scene"><span class="chevron" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <div id="viewer"></div>
+          <div class="scene-notes" id="scene-notes" hidden>
+            <a id="maps" href="../">View error maps <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <section class="output-section" aria-labelledby="output-title">
+          <header class="output-heading">
+            <div>
+              <h2 id="output-title">Model outputs</h2>
+              <p id="output-description"></p>
+            </div>
+            <div class="segmented" id="groups" role="group" aria-label="Model output condition" hidden></div>
+          </header>
+          <section class="prompt-panel" id="prompt" aria-labelledby="prompt-title" hidden>
+            <div class="prompt-heading">
+              <h3 id="prompt-title">Model prompt</h3>
+              <div class="segmented prompt-choices" id="prompt-choices" role="group" aria-label="Prompt variants" hidden></div>
+            </div>
+            <p id="prompt-text" aria-live="polite"></p>
+          </section>
+          <div class="outputs" id="outputs"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-heading">
+      <div>
+        <h2 id="lightbox-title"></h2>
+        <p id="lightbox-detail"></p>
+      </div>
+      <form method="dialog">
+        <button class="icon-button close" aria-label="Close image">×</button>
+      </form>
+    </div>
+    <img id="lightbox-image" alt="">
+    <section class="lightbox-prompt" id="lightbox-prompt" aria-labelledby="lightbox-prompt-title" hidden>
+      <h3 id="lightbox-prompt-title">Recorded model prompt</h3>
+      <p id="lightbox-prompt-text"></p>
+    </section>
+    <a id="lightbox-original" href="../" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a>
+  </dialog>
+</body>
+</html>
