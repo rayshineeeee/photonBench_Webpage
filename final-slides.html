@@ -20,6 +20,7 @@
   .slide .intro { margin: .7cqw 0 1.6cqw; }
   .slide .comparison { gap: 1.05cqw; margin: 1.6cqw 0; }
   .slide .comparison img { max-height: 27cqw; }
+  .slide .prompt-card { display: grid; align-content: center; box-sizing: border-box; aspect-ratio: 1; max-height: 27cqw; margin: 0 auto; padding: 2cqw; background: #edf0ed; border-radius: .35cqw; font-size: 1.6cqw; line-height: 1.4; }
   .slide .comparison figcaption { font-weight: 500; }
   .renderer-example { display: grid; grid-template-columns: 55% 1fr; gap: 3cqw; align-items: start; margin: 2.6cqw 0; }
   .renderer-example .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
@@ -47,6 +48,19 @@
   .methods div { display: grid; grid-template-columns: 25% 1fr; gap: 2cqw; padding: 1.7cqw 0; border-top: 1px solid var(--rule); }
   .methods dt { font-weight: 650; }
   .methods dd { margin: 0; }
+  .wrap-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4cqw; margin-top: 2.2cqw; }
+  .wrap-grid h3 { margin: 0 0 1.4cqw; padding-bottom: .8cqw; border-bottom: 1px solid var(--rule); font-size: 1.8cqw; }
+  .insights { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.3cqw; }
+  .insights li { display: grid; grid-template-columns: 14cqw 1fr; gap: 1.6cqw; align-items: center; }
+  .insights img, .mini-bars { width: 14cqw; height: 10cqw; object-fit: cover; border-radius: .4cqw; }
+  .insights p { margin: 0; font-size: 1.65cqw; line-height: 1.4; }
+  .mini-bars { box-sizing: border-box; display: grid; grid-template-columns: auto 1fr; align-content: center; gap: .55cqw .7cqw; padding: 1.1cqw; background: #edf0ed; font-size: 1.2cqw; }
+  .mini-bars i { align-self: center; height: 1.5cqw; width: calc(var(--v) * 100%); min-width: 2px; background: var(--accent); border-radius: .2cqw; }
+  .fixes { margin: 0; display: grid; gap: 1.3cqw; }
+  .fixes div { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1cqw; padding: 1.5cqw 1.3cqw; background: #edf0ed; border-radius: .4cqw; font-size: 1.5cqw; line-height: 1.3; }
+  .fixes div::after { content: "→"; grid-column: 2; grid-row: 1; color: var(--secondary); }
+  .fixes dt { grid-column: 1; grid-row: 1; color: var(--secondary); }
+  .fixes dd { grid-column: 3; grid-row: 1; margin: 0; font-weight: 650; }
   .slide .benchmark-caption { margin: 0 0 .75cqw; font-size: 1.45cqw; }
   .benchmark { margin: 0 0 1.55cqw; max-width: 78cqw; font-size: 1.4cqw; line-height: 1.2; }
   .benchmark > div { display: grid; grid-template-columns: 21cqw 1fr; gap: 1.2cqw; align-items: center; margin-bottom: .45cqw; }
@@ -135,6 +149,17 @@
     <p>We render the fitted sphere in the original scene to get its expected shadow.</p>
   </section>
 
+  <section class="slide" id="insertion" aria-labelledby="insertion-title">
+    <h2 id="insertion-title">Sphere insertion</h2>
+    <div class="comparison">
+      <figure><img src="data/insert/insert_0000/input.png" alt="Two spheres in the original scene with a known camera and light"><figcaption>Our original render</figcaption></figure>
+      <figure><blockquote class="prompt-card">"Add a green sphere resting on the floor of this scene, in an empty area. Keep the camera, the existing objects and the lighting exactly the same."</blockquote><figcaption>Prompt</figcaption></figure>
+      <figure><img src="outputs/codex-imagegen/insert/insert_0000.png" alt="ImageGen adds a green sphere with a cast shadow"><figcaption><a href="gallery/?experiment=insert&amp;scene=insert_0000" target="_blank" rel="noopener">ImageGen edit</a></figcaption></figure>
+    </div>
+    <p><strong>Task.</strong> We give the editor our render and ask it to add a green sphere on the floor. The model chooses where the sphere goes and how big it is.</p>
+    <p><strong>Question.</strong> Does the new sphere cast the shadow our light would produce? There is no single answer image, because the right shadow depends on where the model put the sphere.</p>
+  </section>
+
   <section class="slide" id="insertion-workflow" aria-labelledby="insertion-workflow-title">
     <h2 id="insertion-workflow-title">How sphere insertion works</h2>
     <ol class="insertion-steps" role="list">
@@ -154,7 +179,7 @@
         <h3>3 · Read the edit</h3>
         <img src="outputs/codex-imagegen/insert/insert_0000.png" alt="ImageGen adds a green sphere and a shadow">
         <span class="step-arrow" aria-hidden="true">→</span>
-        <p>We find the new green outline and mark floor pixels the model darkened.</p>
+        <p>We match the sphere to the nearest palette color, so a lime green still counts. We mark floor pixels the model darkened.</p>
       </li>
       <li>
         <h3>4 · Fit and re-render</h3>
@@ -170,18 +195,7 @@
         </dl>
       </li>
     </ol>
-    <p>We compute the expected shadow for the position and size the model chose.</p>
-  </section>
-
-  <section class="slide" id="insertion" aria-labelledby="insertion-title">
-    <h2 id="insertion-title">Sphere insertion</h2>
-    <div class="comparison">
-      <figure><img src="data/insert/insert_0000/input.png" alt="Two spheres in the original scene with a known camera and light"><figcaption>Our original render</figcaption></figure>
-      <figure><img src="outputs/codex-imagegen/insert/insert_0000.png" alt="ImageGen adds a green sphere with a cast shadow"><figcaption><a href="gallery/?experiment=insert&amp;scene=insert_0000" target="_blank" rel="noopener">ImageGen edit and prompt</a></figcaption></figure>
-      <figure><img src="results/codex-imagegen-insert/overlays/insert_0000.jpg" alt="A white line shows the fitted silhouette and blue marks the missing shadow"><figcaption>Expected and drawn shadow masks</figcaption></figure>
-    </div>
-    <p><strong>Methods.</strong> With the original camera, we search for the floor position and radius that best match the green sphere's outline. We render its shadow under the original light and compare it with the floor pixels ImageGen darkened.</p>
-    <p><strong>Findings.</strong> The sphere fit scored 0.98 IoU. The shadow passed with <strong>0.54 IoU</strong> and <strong>5.9°</strong> of direction error. It needed at least 0.50 IoU and at most 15° of error.</p>
+    <p><strong>Across models.</strong> Shadows passed for Nano Banana in <strong>6/6</strong> eligible edits, FIBO 4/5, ImageGen 3/6 and FLUX 2/4. FLUX also changed existing objects in half its edits.</p>
   </section>
 
   <section class="slide" id="mirror" aria-labelledby="mirror-title">
@@ -191,8 +205,8 @@
       <figure><img src="final/mirror-imagegen.jpg" alt="ImageGen moves the sphere to yellow and leaves its reflection on blue"><figcaption>ImageGen</figcaption></figure>
       <figure><img src="final/mirror-imagegen-overlay.jpg" alt="Red marks the old reflection and blue marks the missing reflection"><figcaption>Reflection masks</figcaption></figure>
     </div>
-    <p><strong>Methods.</strong> We check the sphere's placement before scoring its reflection. We divide the area the two masks share by the area either mask covers.</p>
-    <p><strong>Findings.</strong> Placement scored 0.64 and passed the 0.50 cutoff. The reflection scored <strong>0.00</strong>. ImageGen left <strong>95.9%</strong> of the old reflection in place.</p>
+    <p><strong>Across models.</strong> Nano Banana placed the sphere in all four scenes, and its reflections matched at <strong>0.95</strong> IoU. ImageGen placed it every time but averaged 0.62, once leaving 96% of the old reflection behind. FIBO placed it in 2 of 4 scenes and FLUX in none.</p>
+    <p><strong>Takeaway.</strong> Moving an object is easy; moving its reflection is not. Naming the mirror in the prompt raised ImageGen's reflection IoU from <strong>0.20</strong> to <strong>0.52</strong>.</p>
   </section>
 
   <section class="slide" id="color-spill" aria-labelledby="color-spill-title">
@@ -202,8 +216,8 @@
       <figure><img src="final/indirect-target.jpg" alt="Blue panel tints the nearby white floor in the ray-traced reference"><figcaption>Ray-traced reference</figcaption></figure>
       <figure><img src="final/indirect-imagegen.jpg" alt="ImageGen recolors the panel and adds blue spill beside it"><figcaption>ImageGen</figcaption></figure>
     </div>
-    <p><strong>Methods.</strong> We subtract the direct render from the full render and compare the tint in three strips of floor at different distances from the panel.</p>
-    <p><strong>Findings.</strong> Closest to the panel, ImageGen's tint was <strong>6.7°</strong> from the reference tint direction and <strong>81%</strong> as strong.</p>
+    <p><strong>Across models.</strong> Nano Banana, ImageGen and FIBO passed <strong>4/4</strong> recolors. FLUX passed 3/4; its failure drew a tint 1.77× too strong.</p>
+    <p><strong>Takeaway.</strong> Color bleeding onto the floor right next to the edited object is a local effect, and models reproduce it reliably.</p>
   </section>
 
   <section class="slide" id="cornell" aria-labelledby="cornell-title">
@@ -214,12 +228,23 @@
       <figure><img src="outputs/cornell/banana21/blocks-d1.png" alt="Nano Banana's edit of the one-bounce input"><figcaption>Nano Banana from Diffuse 1</figcaption></figure>
       <figure><img src="data/cornell/references/blocks/reference.png" alt="Cycles reference with a diffuse cap of 16"><figcaption>Diffuse 16 reference</figcaption></figure>
     </div>
-    <p><strong>Methods.</strong> We compare how much each tile brightens or darkens in the edit and in the Diffuse 16 reference, relative to the input. We score how closely those patterns match.</p>
-    <p><strong>Findings.</strong> From one bounce, Nano Banana led the editors in spatial correlation at <strong>0.385</strong>. A fitted RGB adjustment had the lowest color error and scored <strong>−0.416</strong> for spatial correlation.</p>
+    <p><strong>Across models.</strong> From a direct-only render, editors' brightness changes correlated 0.52–0.70 with the reference. From one bounce, that fell to <strong>0.39</strong> for Nano Banana, 0.07 for GPT Image and 0.01 for Qwen. No editor beat a global color fit on color error.</p>
+    <p><strong>Takeaway.</strong> Models can brighten a dark scene, but they can't predict where higher-order bounced light lands. Under the shelf, the edits left the recess too dark.</p>
+  </section>
+
+  <section class="slide" id="relighting" aria-labelledby="relighting-title">
+    <h2 id="relighting-title">Why we dropped relighting</h2>
+    <div class="comparison">
+      <figure><img src="final/relight-input.jpg" alt="Three objects lit from the front right, with shadows falling back and to the left"><figcaption>Input: light at front right</figcaption></figure>
+      <figure><img src="final/relight-target.jpg" alt="The same objects lit from behind, with shadows falling toward the camera"><figcaption>Ray-traced target: light behind</figcaption></figure>
+      <figure><img src="final/relight-imagegen-overlay.jpg" alt="ImageGen draws a glowing light between the objects; red marks shadows that run far past the green target outlines"><figcaption>ImageGen vs. target shadows</figcaption></figure>
+    </div>
+    <p><strong>Challenge.</strong> We prompted models to move the light, but they often placed it somewhere we didn't intend. ImageGen added a visible light low in the scene, so its shadows run far too long.</p>
+    <p><strong>What we saw.</strong> Stronger models redrew the shadows. Weaker ones barely changed them: FIBO kept <strong>99.5%</strong> of the original shadow.</p>
   </section>
 
   <section class="slide" id="conclusion" aria-labelledby="conclusion-title">
-    <h2 id="conclusion-title">Findings</h2>
+    <h2 id="conclusion-title">Results across models</h2>
     <p class="benchmark-caption" id="benchmark-caption"><strong>Cornell one-bounce.</strong> Mean spatial correlation on the four shared scenes. Higher is better.</p>
     <dl class="benchmark" aria-labelledby="benchmark-caption">
       <div aria-hidden="true"><dt></dt><dd><span class="benchmark-axis"><span>−0.5</span><span>0</span><span>+0.5</span></span></dd></div>
@@ -251,15 +276,35 @@
     <p class="benchmark-note" id="benchmark-note">Each editor ran the same 22 cases. Shadow passes use eligible edits. Mirror IoU uses edits that passed placement. <a href="gallery/?experiment=mirror&amp;scene=mirror_0000">Browse edits</a></p>
   </section>
 
-  <section class="slide" id="challenges" aria-labelledby="challenges-title">
-    <h2 id="challenges-title">Challenges</h2>
-    <dl class="methods">
-      <div><dt>Scenes</dt><dd>We tried a classroom first. Cornell boxes let us change one thing at a time, like the light position.</dd></div>
-      <div><dt>Metric</dt><dd>A global color adjustment can lower tile error. We use spatial correlation to check where the bounced light goes.</dd></div>
-      <div><dt>Brightness and color variance</dt><dd>We correct for overall brightness before scoring shadows and use a neutral patch to account for color shifts in the spill test.</dd></div>
-      <div><dt>Thresholds</dt><dd>We checked pass thresholds with controlled edits. We widened the hue cutoff after it missed a lime-green sphere.</dd></div>
-    </dl>
+  <section class="slide" id="takeaways" aria-labelledby="takeaways-title">
+    <h2 id="takeaways-title">Conclusion</h2>
+    <div class="wrap-grid">
+      <div>
+        <h3>What we learned about editors</h3>
+        <ul class="insights">
+          <li><img src="final/indirect-imagegen.jpg" style="object-position: 50% 85%" alt="ImageGen's blue panel tints the nearby floor"><p><strong>Local effects work.</strong> Shadows and nearby color spill passed in most edits.</p></li>
+          <li><img src="final/mirror-imagegen-overlay.jpg" alt="The sphere moved but its reflection stayed behind"><p><strong>Non-local effects break.</strong> Reflections stay behind; distant bounced light lands wrong.</p></li>
+          <li>
+            <div class="mini-bars" role="img" aria-label="Share of the original shadow left after relighting: ImageGen 1%, FLUX 90%, FIBO 99.5%">
+              <span>ImageGen</span><i style="--v: .01"></i>
+              <span>FLUX</span><i style="--v: .90"></i>
+              <span>FIBO</span><i style="--v: .995"></i>
+            </div>
+            <p><strong>Small models barely relight.</strong> FLUX and FIBO kept most of the old shadow.</p>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3>Limits and next steps</h3>
+        <dl class="fixes">
+          <div><dt>Clean matte renders</dt><dd>Add textures, gloss, real photos</dd></div>
+          <div><dt>One sample per case</dt><dd>More seeds, human labels</dd></div>
+          <div><dt>Relighting prompts were ambiguous</dt><dd>Mark the new light position on the image</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
+
   </div>
 
   <div class="deck-controls" id="controls" hidden>
